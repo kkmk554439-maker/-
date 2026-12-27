@@ -1,0 +1,98 @@
+[
+  {
+    "id": "dbxv2-cusa05350",
+    "title": "DRAGON BALL XENOVERSE 2",
+    "platform": "PS4",
+    "cusa": "CUSA05350",
+    "region": "USA",
+    "game_version": "01.54",
+    "patch_version": "v2.0",
+    "file_size": "24.8 MB",
+    "sha256": "002c66ba97a0c1ef17e737f4495d35942bfd448917b27047e96e5d7a25570e2b",
+    "status": "completed",
+    "progress": 100,
+    "cover": "images/cover-dbxv2.svg",
+    "screenshots": [
+      "images/shot-1.svg",
+      "images/shot-2.svg"
+    ],
+    "description_ar": "تعريب شامل لقوائم اللعبة واللوبي والمهارات والأدوات والأزياء والتمائم والشخصيات (37,237 نصاً فريداً / 42 ملف .msg) مع تشكيل عربي متوافق واتجاه RTL.",
+    "description_en": "Complete Arabic localization for menus, lobby, skills, items, costumes, Super Souls, and characters (37,237 unique strings / 42 .msg files) with RTL shaping.",
+    "install_steps_ar": [
+      "تأكد من تثبيت اللعبة الأساسية (CUSA05350) والتحديث المتوافق 01.54.",
+      "انسخ ملف باتش التعريب (.pkg) إلى فلاش USB مهيأ بنظام exFAT.",
+      "ثبّت الباتش عبر GoldHEN ثم أعد تشغيل اللعبة."
+    ],
+    "install_steps_en": [
+      "Ensure the base game (CUSA05350) and compatible update 01.54 are installed.",
+      "Copy the localization patch (.pkg) to an exFAT USB drive.",
+      "Install via GoldHEN and launch the game."
+    ],
+    "notes_ar": "ملفات القصة والحوارات (449 ملفاً) ليست مشمولة في هذا الإصدار. الخطوط الأصلية .iggy لم تُعدّل؛ يرجى التبليغ في التعليقات عن ظهور الحروف.",
+    "notes_en": "Story and dialogue files (449 files) are not included in this release. Original .iggy fonts are unmodified; please report glyph rendering in comments.",
+    "download_url": "https://example.com/patches/dbxv2-ar-v2.pkg",
+    "support_url": "https://ko-fi.com/"
+  },
+  {
+    "id": "dishonored-cusa02218",
+    "title": "Dishonored: Definitive Edition",
+    "platform": "PS4",
+    "cusa": "CUSA02218",
+    "region": "EUR",
+    "game_version": "01.00",
+    "patch_version": "v0.9-beta",
+    "file_size": "18.4 MB",
+    "sha256": "",
+    "status": "wip",
+    "progress": 65,
+    "cover": "images/cover-dishonored.svg",
+    "screenshots": [
+      "images/shot-1.svg",
+      "images/shot-3.svg"
+    ],
+    "description_ar": "نسخة تجريبية لتعريب القوائم والملاحظات والرسائل الأساسية في لعبة Dishonored على PS4.",
+    "description_en": "Beta Arabic localization patch covering menus, UI, and core in-game notes for Dishonored on PS4.",
+    "install_steps_ar": [
+      "تحقق من رمز المنطقة الأوروبية EUR (CUSA02218).",
+      "ثبّت ملف الباتش بصيغة .pkg عبر GoldHEN فوق النسخة الأساسية."
+    ],
+    "install_steps_en": [
+      "Verify your EUR region code (CUSA02218).",
+      "Install the .pkg patch over the base game using GoldHEN."
+    ],
+    "notes_ar": "قيد التطوير — بعض المهام الجانبية ما زالت بالإنجليزية. شاركنا أي خطأ في التعليقات.",
+    "notes_en": "Work in progress — some side-mission notes remain in English. Report any issues in the comments.",
+    "download_url": "",
+    "support_url": "https://ko-fi.com/"
+  },
+  {
+    "id": "sparking-zero-demo",
+    "title": "DRAGON BALL: Sparking! ZERO",
+    "platform": "PS4",
+    "cusa": "CUSA99999",
+    "region": "JPN",
+    "game_version": "01.00",
+    "patch_version": "v0.1-alpha",
+    "file_size": "12.0 MB",
+    "sha256": "",
+    "status": "wip",
+    "progress": 20,
+    "cover": "images/cover-sparking.svg",
+    "screenshots": [
+      "images/shot-2.svg",
+      "images/shot-3.svg"
+    ],
+    "description_ar": "مشروع تجريبي مستقبلي لاستخراج ومواءمة تعريب واجهة اللعبة (Unreal Engine 5).",
+    "description_en": "Upcoming experimental project for extracting and porting Arabic UI localization (Unreal Engine 5).",
+    "install_steps_ar": [
+      "هذا الإدخال تجريبي فقط لعرض حالة المشروع ولا يتوفر له رابط تحميل بعد."
+    ],
+    "install_steps_en": [
+      "This entry is a placeholder preview; no download link is available yet."
+    ],
+    "notes_ar": "ملاحظة: بورت PS4 غير رسمي ويحتاج التحقق من هيكل ملفات .pak / .utoc / .ucas.",
+    "notes_en": "Note: Unofficial PS4 port; requires .pak / .utoc / .ucas structure verification.",
+    "download_url": "",
+    "support_url": "https://ko-fi.com/"
+  }
+]
