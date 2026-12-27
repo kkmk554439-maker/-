@@ -24,6 +24,7 @@
         <a class="nav-link" href="#chat" data-i18n="navChat">الشات المباشر</a>
         <a class="nav-link" href="#guide" data-i18n="navGuide">طريقة التركيب</a>
         <a class="nav-link" href="#support" data-i18n="navSupport">الدعم</a>
+        <a id="admin-nav-link" class="nav-link" href="#admin" data-i18n="navAdmin">لوحة الإدارة</a>
       </nav>
 
       <div class="header-actions">
@@ -138,6 +139,14 @@
         </div>
       </div>
     </section>
+    <section id="admin" class="section">
+      <div class="container">
+        <div class="panel">
+          <h2 style="margin-top:0;" data-i18n="adminTitle">لوحة إدارة الموقع</h2>
+          <div id="admin-content"></div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -180,6 +189,7 @@
   <script src="i18n.js" defer></script>
   <script src="auth.js" defer></script>
   <script src="chat.js" defer></script>
+  <script src="admin.js" defer></script>
   <script src="app.js" defer></script>
 </body>
 </html>

@@ -10,8 +10,10 @@ window.APP = {
     this.bindControls();
     window.AUTH.init();
     window.CHAT.init();
+    await this.loadSiteSettings();
     await this.loadGames();
     this.renderGames();
+    if (window.ADMIN) window.ADMIN.init();
 
     document.addEventListener("i18n:changed", () => {
       this.applySiteConfig();
@@ -103,12 +105,50 @@ window.APP = {
     }
   },
 
+  isValidDownloadUrl(url) {
+    if (!url || typeof url !== "string") return false;
+    try {
+      const parsed = new URL(url.trim());
+      return parsed.protocol === "https:" || parsed.protocol === "http:";
+    } catch (_) {
+      return false;
+    }
+  },
+
+  async loadSiteSettings() {
+    if (!window.AUTH.configured) return;
+    const { data, error } = await window.AUTH.client
+      .from("site_settings")
+      .select("site_name_ar, site_name_en, support_url, discord_url, github_url")
+      .eq("id", 1)
+      .maybeSingle();
+    if (error || !data) return;
+    const cfg = window.SITE_CONFIG || {};
+    if (data.site_name_ar) cfg.siteNameAr = data.site_name_ar;
+    if (data.site_name_en) cfg.siteNameEn = data.site_name_en;
+    cfg.supportUrl = data.support_url || cfg.supportUrl;
+    cfg.discordUrl = data.discord_url || cfg.discordUrl;
+    cfg.githubUrl = data.github_url || cfg.githubUrl;
+    this.applySiteConfig();
+  },
+
   async loadGames() {
+    if (window.AUTH.configured) {
+      const { data, error } = await window.AUTH.client
+        .from("games")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false });
+      if (!error && Array.isArray(data)) {
+        this.games = data;
+        return;
+      }
+    }
     try {
       const res = await fetch("games.json", { cache: "no-store" });
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      this.games = Array.isArray(data) ? data : [];
+      this.games = Array.isArray(data) ? data.filter((g) => g.published === true) : [];
     } catch (err) {
       console.warn("Could not load games.json:", err);
       this.games = [];
@@ -151,7 +191,7 @@ window.APP = {
     if (!list.length) {
       const p = document.createElement("p");
       p.className = "muted";
-      p.textContent = window.I18N.t("noResults");
+      p.textContent = this.games.length ? window.I18N.t("noResults") : window.I18N.t("noPublishedGames");
       grid.appendChild(p);
       return;
     }
@@ -316,20 +356,21 @@ window.APP = {
     actions.style.flexWrap = "wrap";
     actions.style.marginBottom = "1rem";
 
-    if (g.download_url) {
+    if (this.isValidDownloadUrl(g.download_url)) {
       const dl = document.createElement("a");
       dl.className = "btn btn-success";
-      dl.href = g.download_url;
+      dl.href = g.download_url.trim();
       dl.target = "_blank";
       dl.rel = "noopener noreferrer";
       dl.textContent = window.I18N.t("downloadPkgBtn");
       actions.appendChild(dl);
     } else {
-      const dlDisabled = document.createElement("span");
-      dlDisabled.className = "btn btn-outline";
-      dlDisabled.style.opacity = "0.7";
-      dlDisabled.textContent = window.I18N.t("noDownloadYet");
-      actions.appendChild(dlDisabled);
+      const dlBtn = document.createElement("button");
+      dlBtn.type = "button";
+      dlBtn.className = "btn btn-outline";
+      dlBtn.textContent = window.I18N.t("downloadUnavailable");
+      dlBtn.addEventListener("click", () => this.toast(window.I18N.t("downloadUnavailable"), "error"));
+      actions.appendChild(dlBtn);
     }
 
     const supportHref = g.support_url || (window.SITE_CONFIG && window.SITE_CONFIG.supportUrl);
