@@ -35,6 +35,9 @@ window.APP = {
     this.applySiteConfig();
     this.bindControls();
     window.AUTH.init();
+    if (new URLSearchParams(window.location.search).get("login") === "1" && window.AUTH.openModal) {
+      window.setTimeout(() => window.AUTH.openModal("login"), 0);
+    }
     window.CHAT.init();
     await this.loadSiteSettings();
     await Promise.all([this.loadGames(), this.loadCheatsCount(), this.loadFpsRailData()]);
@@ -523,6 +526,30 @@ window.APP = {
     }
   },
 
+  teamName(g, isAr = true) {
+    const direct = g.translator || g.author || g.source;
+    if (direct) return String(direct).trim();
+    const notes = isAr ? (g.notes_ar || g.notes_en || "") : (g.notes_en || g.notes_ar || "");
+    return String(notes)
+      .replace(/^\s*(?:فريق التعريب|المترجم|المصدر|Localization team|Translator|Source)\s*[:：]\s*/i, "")
+      .split(/\r?\n/)[0].trim();
+  },
+
+  variantLabel(g, isAr = true) {
+    const title = String(g.title || "");
+    const desc = String(g.description_ar || g.description_en || "");
+    const parts = [];
+    if (/60\s*FPS/i.test(title + " " + desc)) parts.push("+60FPS");
+    if (/دبلجة/.test(title + " " + desc)) parts.push(isAr ? "ترجمة + دبلجة" : "Translation + dubbing");
+    if (/شامل للثلاثية|الثلاثية بالكامل/.test(desc)) parts.push(isAr ? "الثلاثية كاملة" : "Full trilogy");
+    else if (/يشمل الجزء الأول فقط/.test(desc)) parts.push(isAr ? "الجزء الأول فقط" : "Part 1 only");
+    const team = this.teamName(g, isAr);
+    if (team && !title.toLowerCase().includes(team.toLowerCase())) parts.push(team);
+    if (g.patch_version) parts.push((isAr ? "باتش " : "Patch ") + g.patch_version);
+    if (g.file_size) parts.push(g.file_size);
+    return [...new Set(parts.filter(Boolean))].join(" · ");
+  },
+
   buildPortraitCard(g, topType = "") {
     const isAr = window.I18N.lang === "ar";
     const card = document.createElement("a");
@@ -572,7 +599,12 @@ window.APP = {
     meta.className = "pg-meta mono";
     meta.dir = "ltr";
     meta.textContent = [g.platform, g.region, g.game_version ? "v" + g.game_version : ""].filter(Boolean).join(" · ");
-    card.append(wrap, title, meta);
+    const variant = document.createElement("span");
+    variant.className = "pg-variant";
+    variant.dir = "auto";
+    variant.textContent = this.variantLabel(g, isAr);
+    card.setAttribute("aria-label", [g.title, meta.textContent, variant.textContent].filter(Boolean).join(" — "));
+    card.append(wrap, title, meta, variant);
     return card;
   },
 
@@ -700,7 +732,7 @@ window.APP = {
       if (status !== "all" && g.status !== status) return false;
       if (region !== "all" && g.region !== region) return false;
       if (q) {
-        const hay = `${g.title || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""}`.toLowerCase();
+        const hay = `${g.title || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""} ${g.game_version || ""} ${g.patch_version || ""} ${g.file_size || ""} ${g.notes_ar || ""} ${g.notes_en || ""} ${this.variantLabel(g, true)} ${this.variantLabel(g, false)}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -839,9 +871,10 @@ window.APP = {
       [window.I18N.t("compatPatchVer"), g.patch_version, false],
       [window.I18N.t("compatSize"), g.file_size, false]
     ];
-    if (g.sha256) rows.push([window.I18N.t("compatSha256"), g.sha256, true]);
     if (g.progress !== undefined && g.progress !== null && g.progress !== "") rows.push([window.I18N.t("detailProgress"), g.progress + "%", false]);
-    const translator = g.translator || g.author || g.source;
+    const variant = this.variantLabel(g, isAr);
+    if (variant) rows.push([isAr ? "تمييز هذه النسخة" : "This version", variant, false]);
+    const translator = this.teamName(g, isAr);
     if (translator) rows.push([window.I18N.t("detailTranslator"), translator, false]);
     if (g.file_name) rows.push([window.I18N.t("detailFileName"), g.file_name, true]);
     const firmware = g.firmware_required || g.required_firmware || g.required_system_or_hen;
@@ -1340,10 +1373,4 @@ document.addEventListener("DOMContentLoaded", () => {
     if (el) el.addEventListener("input", () => { window.APP.visibleCount = 24; });
     if (el) el.addEventListener("change", () => { window.APP.visibleCount = 24; });
   });
-  setTimeout(() => {
-    document.querySelectorAll(".mondiad-banner-wrap").forEach((w) => {
-      const filled = w.querySelector("iframe, img, a, ins") || w.textContent.trim().length > 0;
-      if (!filled) w.classList.add("mondiad-empty");
-    });
-  }, 6000);
 });

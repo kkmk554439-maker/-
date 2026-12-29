@@ -16,49 +16,101 @@
   <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
   <script async src="https://ss.hokmnd.com/banner.js"></script>
   <link rel="icon" href="/images/logo.jpg" />
+  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
-  <header class="site-header"><div class="container" style="display:flex;gap:1rem;align-items:center;padding:0.8rem 0;">
-    <a href="/" style="display:flex;gap:0.5rem;align-items:center;text-decoration:none;color:inherit;">
-      <img class="brand-logo" src="/images/logo.jpg" alt="عرب باتش" width="36" height="36" />
-      <strong>عرب باتش</strong>
-    </a>
-    <nav aria-label="التنقل الرئيسي" style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="/">التعريبات</a><a href="/fps">رفع الفريمات</a><a href="/cheats">شفرات HEN</a><a href="/guides">الدليل</a>
-    </nav>
-  </div></header>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <details class="static-menu">
+          <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
+          <nav class="static-menu-panel" aria-label="قائمة التنقل">
+            <a href="/">الرئيسية والتعريبات</a>
+            <a href="/fps">رفع الفريمات</a>
+            <a href="/cheats">شفرات HEN</a>
+            <a href="/guides">دليل التركيب</a>
+            <a href="/about">من نحن</a>
+          </nav>
+        </details>
+        <a class="brand" href="/"><img class="brand-logo" src="/images/logo.jpg" alt="عرب باتش" width="38" height="38" /><span>عرب باتش</span></a>
+      </div>
+      <nav class="main-nav" aria-label="التنقل الرئيسي">
+        <a class="nav-link" href="/">الرئيسية</a>
+        <a class="nav-link" href="/fps">الشفرات والفريمات</a>
+        <a class="nav-link" href="/cheats">شفرات HEN</a>
+        <a class="nav-link" href="/guides">الشروحات</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">🌙</button>
+        <a class="btn btn-primary btn-sm" href="/?login=1">دخول</a>
+      </div>
+    </div>
+  </header>
   <main class="static-page">
 
     <h1>دليل التركيب الكامل</h1>
-    <p class="muted-note">ملاحظة: لا توجد صور شرح مرفقة حالياً؛ الخطوات نصية. تختلف التفاصيل حسب إصدار النظام وأداة التثبيت، فاتبع دائماً ما يناسب جهازك.</p>
+    <p class="muted-note">الرسوم التالية توضيحية مبسّطة وليست لقطات شاشة من الجهاز. تختلف التفاصيل حسب إصدار النظام وأداة التثبيت، فاتبع دائماً ما يناسب جهازك.</p>
     <h2>قبل أن تبدأ (كل المنصات)</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: قبل أن تبدأ">
+      <div class="guide-figure-title">قبل أن تبدأ</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>طابق الرمز</strong><span>CUSA / PPSA</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>المنطقة والتحديث</strong><span>كما في صفحة الباتش</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>انسخ الحفظ</strong><span>نسخة احتياطية</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>قارن الحجم</strong><span>بعد التنزيل</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <ol class="guide-steps">
       <li>طابق رمز اللعبة CUSA/PPSA والمنطقة ورقم تحديث اللعبة مع صفحة الباتش تماماً.</li>
       <li>خذ نسخة احتياطية من ملف الحفظ قبل أي تعديل.</li>
-      <li>قارن حجم الملف وبصمة SHA-256 إن توفرت في صفحة الباتش بعد التنزيل.</li>
+      <li>قارن حجم الملف بعد التنزيل بالحجم المذكور في صفحة الباتش.</li>
     </ol>
     <h2>تركيب باتش تعريب على PS4</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: تركيب باتش PS4">
+      <div class="guide-figure-title">تركيب باتش PS4</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>اللعبة والتحديث</strong><span>المطابقان للرمز</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>ملف PKG</strong><span>على USB بصيغة exFAT</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>التثبيت</strong><span>Package Installer</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>التشغيل</strong><span>افتح اللعبة وجرّب</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <ol class="guide-steps">
       <li>تأكد من تثبيت اللعبة الأساسية والتحديث المطابق تماماً لرمز CUSA المذكور في صفحة الباتش.</li>
-      <li>حمّل ملف الباتش بصيغة .pkg وتأكد من مطابقة بصمة SHA-256 إن توفرت.</li>
+      <li>حمّل ملف الباتش بصيغة .pkg وقارن حجمه بالحجم المذكور في صفحة الباتش.</li>
       <li>انسخ ملف الباتش إلى جذر فلاش USB مهيأ بنظام exFAT.</li>
       <li>افتح GoldHEN / Package Installer على جهاز PS4 وثبّت الباتش.</li>
       <li>شغّل اللعبة واستمتع بالتعريب. إن واجهت أي مشكلة، أبلغ عنها في قسم التعليقات.</li>
     </ol>
     <h2>تركيب باتش تعريب على PS5</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: تركيب باتش PS5">
+      <div class="guide-figure-title">تركيب باتش PS5</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>طابق PPSA</strong><span>ورقم التحديث</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>انسخ الحفظ</strong><span>قبل التعديل</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>ملف PKG</strong><span>من صفحة الباتش</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>طريقة متوافقة</strong><span>مع إصدار نظامك</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <p>طابق رمز PPSA ورقم تحديث اللعبة مع صفحة الباتش، وخذ نسخة احتياطية من ملف الحفظ، ثم ثبّت ملف .pkg بالطريقة المتوافقة مع إصدار نظام جهازك وأداة التثبيت التي تستخدمها. تختلف الخطوات حسب إصدار النظام، فلا تستخدم طريقة مخصصة لإصدار مختلف.</p>
     <h2>تفعيل شفرات HEN</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: تفعيل شفرات HEN">
+      <div class="guide-figure-title">تفعيل شفرات HEN</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>نسخة الحفظ</strong><span>أولاً</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>طابق الرمز</strong><span>ورقم التحديث</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>شفرة واحدة</strong><span>في كل مرة</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>جرّب</strong><span>ثم أكمل بحذر</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <p>احفظ نسخة احتياطية من ملف الحفظ أولاً، وطابق رمز CUSA/PPSA ورقم التحديث تماماً من <a href="/cheats">صفحة الشفرات</a>، ثم فعّل الشفرة من الأداة المتوافقة مع جهازك. فعّل شفرة واحدة في كل مرة حتى تعرف سبب أي مشكلة.</p>
     <h2>باتشات رفع الفريمات FPS</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: باتشات رفع الفريمات">
+      <div class="guide-figure-title">باتشات رفع الفريمات</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>اختر الباتش</strong><span>المطابق لـ AppVer</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>انسخ الحفظ</strong><span>قبل التفعيل</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>فعّل الأداة</strong><span>GoldHEN / Itemzflow</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>اختبر</strong><span>الأداء والثبات</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <p>من <a href="/fps">صفحة رفع الفريمات</a> اختر الباتش المطابق لرمز اللعبة ورقم التحديث (AppVer)، وفعّله عبر GoldHEN أو Itemzflow حسب ما يدعمه جهازك، بعد نسخ ملف الحفظ احتياطياً.</p>
     <h2>النسخ الاحتياطي وإلغاء التثبيت</h2>
+    <figure class="guide-figure" aria-label="رسم توضيحي: النسخ الاحتياطي وإلغاء التثبيت">
+      <div class="guide-figure-title">النسخ الاحتياطي وإلغاء التثبيت</div>
+      <ol class="guide-visual-steps"><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">1</text></svg><strong>انسخ الحفظ</strong><span>إلى مكان آمن</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">2</text></svg><strong>احذف الباتش</strong><span>بياناته فقط</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">3</text></svg><strong>أعد التحديث</strong><span>الرسمي المتوافق</span></li><li><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="24" cy="24" r="21" fill="#0ea5e9"/><text x="24" y="31" text-anchor="middle" font-size="20" font-weight="800" fill="#fff">4</text></svg><strong>حافظ</strong><span>على اللعبة والحفظ</span></li></ol>
+      <figcaption>رسم توضيحي مبسّط — ليس لقطة شاشة من الجهاز.</figcaption>
+    </figure>
     <p>قبل أي تعديل انسخ ملف الحفظ إلى مكان آمن. لإلغاء باتش، احذف بيانات الباتش/التحديث من إعدادات الجهاز بالطريقة الخاصة بمنصتك ثم أعد تثبيت التحديث الرسمي المتوافق إن لزم، ولا تحذف اللعبة الأساسية أو ملف الحفظ إلا بعد التأكد من النسخة الاحتياطية.</p>
     <h2>حل المشكلات الشائعة</h2>
     <ul>
       <li>لم يظهر التعريب: تحقق من CUSA/PPSA والمنطقة ورقم التحديث، وأن الباتش ثُبّت بعد تحديث اللعبة المطابق.</li>
       <li>اللعبة لا تعمل بعد الشفرة/باتش FPS: عطّلهما مؤقتاً، واستعد نسخة الحفظ الاحتياطية إن لزم.</li>
-      <li>حجم الملف مختلف عن المذكور: أعد التنزيل وقارن SHA-256 إن توفرت.</li>
+      <li>حجم الملف مختلف عن المذكور: أعد التنزيل من رابط صفحة الباتش.</li>
       <li>بقيت المشكلة: أبلغ عن الرابط من صفحة الباتش مع ذكر رقم التحديث وإصدار النظام.</li>
     </ul>
 
@@ -70,5 +122,7 @@
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a>
     </nav>
   </div></footer>
+  <script src="/static-header.js" defer></script>
+  <script src="/ad-collapse.js" defer></script>
 </body>
 </html>

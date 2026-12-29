@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">عرب باتش</title>
+  <desc id="desc">شعار نصي بديل لعرب باتش: درع وجناحان بألوان سماوية وبنفسجية.</desc>
+  <defs>
+    <linearGradient id="wing" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset=".55" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#a855f7"/>
+    </linearGradient>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1e293b"/>
+      <stop offset="1" stop-color="#020617"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="72" fill="#050914"/>
+  <g fill="url(#wing)" stroke="#bae6fd" stroke-width="5" stroke-linejoin="round">
+    <path d="M238 188 72 92l42 72-58-18 66 62-54-8 82 62 88-34z"/>
+    <path d="M274 188l166-96-42 72 58-18-66 62 54-8-82 62-88-34z"/>
+  </g>
+  <path d="M256 92l104 42v112c0 76-42 132-104 170C194 378 152 322 152 246V134z" fill="url(#shield)" stroke="url(#wing)" stroke-width="10" stroke-linejoin="round"/>
+  <g fill="none" stroke="#67e8f9" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M205 166l36 34 15-58 15 58 36-34-12 78-39 48-39-48z" fill="#0f172a"/>
+    <path d="M218 246l38 34 38-34M256 280v54"/>
+  </g>
+  <circle cx="232" cy="220" r="8" fill="#22d3ee"/>
+  <circle cx="280" cy="220" r="8" fill="#22d3ee"/>
+  <text x="256" y="438" text-anchor="middle" font-family="Arial, sans-serif" font-size="58" font-weight="800" fill="#e0f2fe" stroke="#0284c7" stroke-width="2">عرب باتش</text>
+</svg>

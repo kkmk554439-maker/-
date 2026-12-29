@@ -467,6 +467,27 @@ async function loadPatchGames(env, request) {
   if (games.length) patchGamesCache = { ts: now, games };
   return games;
 }
+function patchTeamName(g) {
+  const direct = g.translator || g.author || g.source;
+  if (direct) return String(direct).trim();
+  return String(g.notes_ar || g.notes_en || "")
+    .replace(/^\s*(?:فريق التعريب|المترجم|المصدر|Localization team|Translator|Source)\s*[:：]\s*/i, "")
+    .split(/\r?\n/)[0].trim();
+}
+function patchVariantLabel(g) {
+  const title = String(g.title || "");
+  const desc = String(g.description_ar || g.description_en || "");
+  const parts = [];
+  if (/60\s*FPS/i.test(title + " " + desc)) parts.push("+60FPS");
+  if (/دبلجة/.test(title + " " + desc)) parts.push("ترجمة + دبلجة");
+  if (/شامل للثلاثية|الثلاثية بالكامل/.test(desc)) parts.push("الثلاثية كاملة");
+  else if (/يشمل الجزء الأول فقط/.test(desc)) parts.push("الجزء الأول فقط");
+  const team = patchTeamName(g);
+  if (team && !title.toLowerCase().includes(team.toLowerCase())) parts.push(team);
+  if (g.patch_version) parts.push("باتش " + g.patch_version);
+  if (g.file_size) parts.push(g.file_size);
+  return [...new Set(parts.filter(Boolean))].join(" · ");
+}
 function patchPageHtml(g) {
   const slug = patchSlug(g);
   const canon = `${SITE_ORIGIN}/patch/${slug}`;
@@ -479,8 +500,8 @@ function patchPageHtml(g) {
     ["تحديث اللعبة المطلوب", g.game_version], ["إصدار الباتش", g.patch_version],
     ["حجم الملف", g.file_size], ["الحالة", g.status === "wip" ? "قيد التطوير" : "مكتمل"],
     ["نسبة الإنجاز", g.progress !== undefined && g.progress !== null && g.progress !== "" ? g.progress + "%" : ""],
-    ["SHA-256", g.sha256],
-    ["المترجم / المصدر", g.translator || g.author || g.source],
+    ["تمييز هذه النسخة", patchVariantLabel(g)],
+    ["المترجم / المصدر", patchTeamName(g)],
     ["اسم الملف", g.file_name],
     ["إصدار النظام / HEN المطلوب", g.firmware_required || g.required_firmware || g.required_system_or_hen],
     ["آخر تحديث", g.updated_at ? String(g.updated_at).slice(0, 10) : ""],
@@ -517,18 +538,41 @@ function patchPageHtml(g) {
   <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
   <script async src="https://ss.hokmnd.com/banner.js"></script>
   <link rel="icon" href="/images/logo.jpg" />
+  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/style.css" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
-  <header class="site-header"><div class="container" style="display:flex;gap:1rem;align-items:center;padding:0.8rem 0;">
-    <a href="/" style="display:flex;gap:0.5rem;align-items:center;text-decoration:none;color:inherit;">
-      <img class="brand-logo" src="/images/logo.jpg" alt="عرب باتش" width="36" height="36" /><strong>عرب باتش</strong>
-    </a>
-    <nav aria-label="التنقل الرئيسي" style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="/">التعريبات</a><a href="/fps">رفع الفريمات</a><a href="/cheats">شفرات HEN</a><a href="/guides">الدليل</a>
-    </nav>
-  </div></header>
+  <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-start">
+          <details class="static-menu">
+            <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
+            <nav class="static-menu-panel" aria-label="قائمة التنقل">
+              <a href="/">الرئيسية والتعريبات</a>
+              <a href="/fps">رفع الفريمات</a>
+              <a href="/cheats">شفرات HEN</a>
+              <a href="/guides">دليل التركيب</a>
+              <a href="/about">من نحن</a>
+            </nav>
+          </details>
+          <a class="brand" href="/"><img class="brand-logo" src="/images/logo.jpg" alt="عرب باتش" width="38" height="38" /><span>عرب باتش</span></a>
+        </div>
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a class="nav-link" href="/">الرئيسية</a>
+          <a class="nav-link" href="/fps">الشفرات والفريمات</a>
+          <a class="nav-link" href="/cheats">شفرات HEN</a>
+          <a class="nav-link" href="/guides">الشروحات</a>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">🌙</button>
+          <a class="btn btn-primary btn-sm" href="/?login=1">دخول</a>
+        </div>
+      </div>
+    </header>
   <main class="static-page">
     <div class="patch-hero">
       <img src="${escHtml(cover)}" alt="غلاف لعبة ${escHtml(title)}" width="600" height="800" />
@@ -557,6 +601,8 @@ function patchPageHtml(g) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a>
     </nav>
   </div></footer>
+  <script src="/static-header.js" defer></script>
+  <script src="/ad-collapse.js" defer></script>
 </body>
 </html>`;
 }
@@ -582,6 +628,18 @@ async function handleSitemap(request, env) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+
+    // Database schema/migration files stay in the project and GitHub, never public assets.
+    if (url.pathname.toLowerCase().endsWith(".sql")) {
+      const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", request.url)));
+      if (nf.ok) {
+        return withSecurityHeaders(new Response(request.method === "HEAD" ? null : nf.body, {
+          status: 404,
+          headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+        }));
+      }
+      return withSecurityHeaders(new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } }));
+    }
 
     // Clean URLs: redirect *.html to extensionless (except admin + verification files)
     if (request.method === "GET" && url.pathname.endsWith(".html") && url.pathname !== "/admin.html" && !url.pathname.startsWith("/google")) {
@@ -1141,7 +1199,7 @@ export default {
         js: "text/javascript; charset=utf-8", json: "application/json; charset=utf-8",
         xml: "application/xml; charset=utf-8", txt: "text/plain; charset=utf-8",
         jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml",
-        ico: "image/x-icon", md: "text/markdown; charset=utf-8", sql: "text/plain; charset=utf-8" }[ext]
+        ico: "image/x-icon", md: "text/markdown; charset=utf-8" }[ext]
         || (ext === "" ? "text/html; charset=utf-8" : null);
       if (mime) {
         const headers = new Headers(assetRes.headers);

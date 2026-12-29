@@ -64,7 +64,7 @@
 
       <div class="header-actions">
         <form id="header-search-form" class="header-search-form">
-          <input id="header-search-input" aria-label="بحث" data-i18n-aria-label="headerSearchPlaceholder" class="header-search-input" type="search" data-i18n-placeholder="headerSearchPlaceholder" placeholder="ابحث باسم اللعبة أو CUSA..." />
+          <input id="header-search-input" aria-label="بحث" data-i18n-aria-label="headerSearchPlaceholder" class="header-search-input" type="search" data-i18n-placeholder="headerSearchPlaceholder" placeholder="ابحث بالاسم أو الرمز…" />
         </form>
         <button id="theme-toggle-btn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر" data-i18n-aria-label="themeToggleLabel">🌙</button>
         <button id="lang-toggle-btn" class="btn btn-outline btn-sm" type="button" data-i18n="langToggle">EN</button>
@@ -104,7 +104,7 @@
             <p id="hero-subtitle" class="hero-subtitle" data-i18n="heroSubtitle">عِش تفاصيل كل قصة بلغتك الأم — مكتبة مجتمعية مجانية لتعريبات PS4 وPS5 وشفرات رفع الفريمات مع شات مباشر وتعليقات اللاعبين.</p>
 
             <form id="hero-search-form" class="hero-search-form">
-              <input id="hero-search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="hero-search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم اللعبة أو رمز CUSA / PPSA..." />
+              <input id="hero-search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="hero-search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالاسم أو الرمز…" />
               <button class="btn btn-primary btn-sm" type="submit" data-i18n="searchBtn">بحث</button>
             </form>
 
@@ -192,7 +192,7 @@
         </div>
 
         <div class="filters-bar">
-          <input id="search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم اللعبة أو رمز CUSA / PPSA..." />
+          <input id="search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالاسم أو الرمز…" />
           <select id="filter-status" class="select" aria-label="الحالة" data-i18n-aria-label="filterStatusAll">
             <option value="all" data-i18n="filterStatusAll">الحالة: الكل</option>
             <option value="completed" data-i18n="filterStatusCompleted">مكتمل</option>
@@ -234,7 +234,7 @@
             <p class="muted" data-i18n="guideIntro">اتبع الخطوات التالية بدقة لتركيب باتش التعريب على جهاز PS4 المعدّل:</p>
             <ol class="guide-steps">
               <li data-i18n="guideStep1">تأكد من تثبيت اللعبة الأساسية والتحديث المطابق تماماً لرمز CUSA المذكور في صفحة الباتش.</li>
-              <li data-i18n="guideStep2">حمّل ملف الباتش بصيغة .pkg وتأكد من مطابقة بصمة SHA-256 إن توفرت.</li>
+              <li data-i18n="guideStep2">حمّل ملف الباتش بصيغة .pkg وقارن حجمه بالحجم المذكور في صفحة الباتش.</li>
               <li data-i18n="guideStep3">انسخ ملف الباتش إلى جذر فلاش USB مهيأ بنظام exFAT.</li>
               <li data-i18n="guideStep4">افتح GoldHEN / Package Installer على جهاز PS4 وثبّت الباتش.</li>
               <li data-i18n="guideStep5">شغّل اللعبة واستمتع بالتعريب. إن واجهت أي مشكلة، أبلغ عنها في قسم التعليقات.</li>
@@ -242,7 +242,7 @@
             <details class="guide-details"><summary>تركيب باتش تعريب على PS5</summary><p>طابق رمز PPSA ورقم تحديث اللعبة مع صفحة الباتش، وخذ نسخة احتياطية من ملف الحفظ، ثم ثبّت ملف .pkg بالطريقة المتوافقة مع إصدار نظام جهازك وأداة التثبيت التي تستخدمها. تختلف الخطوات حسب إصدار النظام، فلا تستخدم طريقة مخصصة لإصدار مختلف.</p></details>
             <details class="guide-details"><summary>تفعيل شفرات HEN وباتشات رفع الفريمات FPS</summary><p>احفظ نسخة احتياطية من ملف الحفظ أولاً، وطابق رمز CUSA/PPSA ورقم التحديث تماماً، ثم فعّل الشفرة أو باتش الأداء من الأداة المتوافقة مع جهازك. جرّب تعديلاً واحداً في كل مرة حتى تعرف سبب أي مشكلة.</p></details>
             <details class="guide-details"><summary>النسخ الاحتياطي وإلغاء التثبيت</summary><p>قبل أي تعديل انسخ ملف الحفظ إلى مكان آمن. لإلغاء باتش، احذف بيانات الباتش/التحديث من إعدادات الجهاز بالطريقة الخاصة بمنصتك ثم أعد تثبيت التحديث الرسمي المتوافق إن لزم، ولا تحذف اللعبة الأساسية أو ملف الحفظ إلا بعد التأكد من النسخة الاحتياطية.</p></details>
-            <details class="guide-details"><summary>حل المشكلات الشائعة</summary><p>إذا لم يظهر التعريب أو لم تعمل اللعبة: تحقق من رمز CUSA/PPSA والمنطقة ورقم التحديث، وأعد تنزيل الملف إذا كان حجمه مختلفاً عن المذكور، وقارن SHA-256 إن توفرت، وعطّل الشفرات وباتشات الأداء مؤقتاً لعزل السبب. إذا بقيت المشكلة أبلغ عن الرابط من صفحة الباتش مع ذكر رقم التحديث.</p></details>
+            <details class="guide-details"><summary>حل المشكلات الشائعة</summary><p>إذا لم يظهر التعريب أو لم تعمل اللعبة: تحقق من رمز CUSA/PPSA والمنطقة ورقم التحديث، وأعد تنزيل الملف إذا كان حجمه مختلفاً عن المذكور، وعطّل الشفرات وباتشات الأداء مؤقتاً لعزل السبب. إذا بقيت المشكلة أبلغ عن الرابط من صفحة الباتش مع ذكر رقم التحديث.</p></details>
             <p><a class="btn btn-outline btn-sm" href="/guides">فتح دليل التركيب الكامل</a></p>
             <div style="margin-top:1.1rem; display:flex; gap:0.5rem; flex-wrap:wrap;" id="support">
               <a id="support-whatsapp-link" class="btn btn-primary btn-sm" href="https://wa.me/message/2FCLHHIVGRHZO1" target="_blank" rel="noopener noreferrer" data-i18n="supportWhatsapp">تواصل معي واتساب</a>
@@ -349,5 +349,6 @@
   <script src="chat.js" defer></script>
   <script src="app.js" defer></script>
   <script src="ai-visitor.js" defer></script>
+  <script src="ad-collapse.js" defer></script>
 </body>
 </html>

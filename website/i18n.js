@@ -15,7 +15,7 @@ window.I18N_MESSAGES = {
     navGuide: "طريقة التركيب",
     navSupport: "الدعم",
     navAdmin: "لوحة الإدارة",
-    headerSearchPlaceholder: "ابحث باسم اللعبة أو CUSA...",
+    headerSearchPlaceholder: "ابحث بالاسم أو الرمز…",
     searchBtn: "بحث",
     heroChipPatches: "التعريبات",
     heroChipFps: "الشفرات 60FPS",
@@ -85,7 +85,7 @@ window.I18N_MESSAGES = {
     statPS5Label: "باتش PS5",
     statCheatsLabel: "إدخال شفرات HEN",
 
-    searchPlaceholder: "ابحث باسم اللعبة أو رمز CUSA / PPSA...",
+    searchPlaceholder: "ابحث بالاسم أو الرمز…",
     filterStatusAll: "الحالة: الكل",
     filterStatusCompleted: "مكتمل",
     filterStatusWip: "قيد التطوير",
@@ -140,8 +140,8 @@ window.I18N_MESSAGES = {
     gameCheatsLinkBtn: "⚡ شفرات HEN لهذه اللعبة ↗",
     cheatsWarningTitle: "تنبيه أمان مهم قبل الاستخدام",
     cheatsWarningBody: "احفظ نسخة احتياطية من ملف الحفظ (Save Data) قبل تفعيل أي شفرة أو باتش فريمات، وتأكد من مطابقة رمز CUSA/PPSA ورقم تحديث اللعبة تماماً.",
-    cheatsSearchPlaceholder: "ابحث باسم اللعبة، رمز CUSA، أو عنوان الشفرة...",
-    cheatsVersionPlaceholder: "التحديث (مثال: 01.00)",
+    cheatsSearchPlaceholder: "ابحث بالاسم أو الرمز…",
+    cheatsVersionPlaceholder: "التحديث: 01.00",
     cheatTypeAll: "النوع: الكل",
     cheatTypeFps: "رفع فريمات 60FPS",
     cheatTypeCheat: "شفرات غش",
@@ -206,7 +206,7 @@ window.I18N_MESSAGES = {
     guideTitle: "طريقة تركيب باتش التعريب (.pkg)",
     guideIntro: "اتبع الخطوات التالية بدقة لتركيب باتش التعريب على جهاز PS4 المعدّل:",
     guideStep1: "تأكد من تثبيت اللعبة الأساسية والتحديث المطابق تماماً لرمز CUSA المذكور في صفحة الباتش.",
-    guideStep2: "حمّل ملف الباتش بصيغة .pkg وتأكد من مطابقة بصمة SHA-256 إن توفرت.",
+    guideStep2: "حمّل ملف الباتش بصيغة .pkg وقارن حجمه بالحجم المذكور في صفحة الباتش.",
     guideStep3: "انسخ ملف الباتش إلى جذر فلاش USB مهيأ بنظام exFAT.",
     guideStep4: "افتح GoldHEN / Package Installer على جهاز PS4 وثبّت الباتش.",
     guideStep5: "شغّل اللعبة واستمتع بالتعريب. إن واجهت أي مشكلة، أبلغ عنها في قسم التعليقات.",
@@ -370,7 +370,7 @@ window.I18N_MESSAGES = {
     navGuide: "Install Guide",
     navSupport: "Support",
     navAdmin: "Admin Panel",
-    headerSearchPlaceholder: "Search game or CUSA...",
+    headerSearchPlaceholder: "Search name or code…",
     searchBtn: "Search",
     heroChipPatches: "Patches",
     heroChipFps: "60FPS Mods",
@@ -440,7 +440,7 @@ window.I18N_MESSAGES = {
     statPS5Label: "PS5 Patches",
     statCheatsLabel: "HEN cheat entries",
 
-    searchPlaceholder: "Search by game title or CUSA / PPSA code...",
+    searchPlaceholder: "Search name or code…",
     filterStatusAll: "Status: All",
     filterStatusCompleted: "Completed",
     filterStatusWip: "In Progress",
@@ -495,8 +495,8 @@ window.I18N_MESSAGES = {
     gameCheatsLinkBtn: "⚡ HEN Cheats for this game ↗",
     cheatsWarningTitle: "Backup Warning Before Using Cheats",
     cheatsWarningBody: "Always back up your Save Data before enabling any cheat code or 60FPS patch, and verify your exact CUSA/PPSA code and update version.",
-    cheatsSearchPlaceholder: "Search game title, CUSA code, or cheat name...",
-    cheatsVersionPlaceholder: "Update (e.g. 01.00)",
+    cheatsSearchPlaceholder: "Search name or code…",
+    cheatsVersionPlaceholder: "Update: 01.00",
     cheatTypeAll: "Type: All",
     cheatTypeFps: "60FPS Unlock",
     cheatTypeCheat: "Cheats",
@@ -561,7 +561,7 @@ window.I18N_MESSAGES = {
     guideTitle: "How to Install a .pkg Patch",
     guideIntro: "Follow these steps carefully to install the Arabic patch on a jailbroken PS4:",
     guideStep1: "Make sure the base game and exact compatible update matching the CUSA code are installed.",
-    guideStep2: "Download the .pkg patch file and verify its SHA-256 checksum if provided.",
+    guideStep2: "Download the .pkg patch file and compare its size with the size shown on the patch page.",
     guideStep3: "Copy the .pkg file to the root of an exFAT-formatted USB drive.",
     guideStep4: "Open GoldHEN / Package Installer on your PS4 and install the patch.",
     guideStep5: "Launch the game and enjoy. If you spot any issue, report it in the comments.",
@@ -765,7 +765,8 @@ window.I18N = {
     });
 
     document.querySelectorAll("[data-i18n-aria-label]").forEach((el) => {
-      el.setAttribute("aria-label", this.t(el.getAttribute("data-i18n-aria-label")));
+      const vars = { site: this.siteName(), max: (window.SITE_CONFIG && window.SITE_CONFIG.CHAT_MAX_LENGTH) || 500 };
+      el.setAttribute("aria-label", this.t(el.getAttribute("data-i18n-aria-label"), vars));
     });
 
     document.dispatchEvent(new CustomEvent("i18n:changed", { detail: { lang: this.lang } }));

@@ -64,7 +64,7 @@
 
       <div class="header-actions">
         <form id="header-search-form" class="header-search-form">
-          <input id="header-search-input" aria-label="بحث" data-i18n-aria-label="headerSearchPlaceholder" class="header-search-input" type="search" data-i18n-placeholder="headerSearchPlaceholder" placeholder="ابحث باسم اللعبة أو CUSA..." />
+          <input id="header-search-input" aria-label="بحث" data-i18n-aria-label="headerSearchPlaceholder" class="header-search-input" type="search" data-i18n-placeholder="headerSearchPlaceholder" placeholder="ابحث بالاسم أو الرمز…" />
         </form>
         <button id="theme-toggle-btn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر" data-i18n-aria-label="themeToggleLabel">🌙</button>
         <button id="lang-toggle-btn" class="btn btn-outline btn-sm" type="button" data-i18n="langToggle">EN</button>
@@ -116,13 +116,13 @@
       </div>
 
       <div class="filters-bar" style="grid-template-columns: 2fr 1fr 1fr;">
-        <input id="fps-search" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم اللعبة أو رمز CUSA / PPSA..." />
+        <input id="fps-search" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث بالاسم أو الرمز…" />
         <select id="fps-type-filter" class="select" aria-label="النوع" data-i18n-aria-label="cheatTypeAll">
           <option value="all" id="fps-opt-all">النوع: الكل</option>
           <option value="fps" id="fps-opt-fps">رفع الفريمات (60FPS / 120FPS)</option>
           <option value="other" id="fps-opt-other">تحسينات أخرى ودقة</option>
         </select>
-        <input id="fps-version-filter" aria-label="بحث" data-i18n-aria-label="cheatsVersionPlaceholder" class="input" type="search" data-i18n-placeholder="cheatsVersionPlaceholder" placeholder="التحديث (مثال: 01.09)" />
+        <input id="fps-version-filter" aria-label="بحث" data-i18n-aria-label="cheatsVersionPlaceholder" class="input" type="search" data-i18n-placeholder="cheatsVersionPlaceholder" placeholder="التحديث: 01.09" />
       </div>
 
       <div id="fps-grid" class="hc-grid">
@@ -210,5 +210,6 @@
   <script src="app.js" defer></script>
   <script src="fps.js" defer></script>
   <script src="ai-visitor.js" defer></script>
+  <script src="ad-collapse.js" defer></script>
 </body>
 </html>

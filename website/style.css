@@ -1227,7 +1227,7 @@ html[dir="ltr"] .hero-stack-card:nth-child(3) {
 .dl-link-host { font-size: 0.74rem; color: var(--text-muted); }
 
 .screenshots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.65rem; margin-bottom: 1rem; }
-.screenshot-thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: zoom-in; }
+.screenshot-thumb { width: 100%; height: auto; max-height: 320px; aspect-ratio: auto; object-fit: contain; background: var(--bg-input); border-radius: var(--radius-sm); border: 1px solid var(--border); cursor: zoom-in; }
 .lightbox-img { max-width: 100%; max-height: 82vh; border-radius: var(--radius-sm); }
 
 /* Cheat Cards & Detail Modal */
@@ -1556,7 +1556,7 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
 .rail-track { padding-inline: 4px; padding-top: 6px; }
 .load-more-wrap { text-align: center; margin: 1.5rem 0; }
 .mondiad-banner-wrap { display: flex; justify-content: center; align-items: center; min-height: 90px; margin: 1.5rem auto; max-width: 100%; overflow: hidden; }
-.mondiad-banner-wrap.mondiad-empty { min-height: 0; margin: 0; }
+.mondiad-banner-wrap.mondiad-empty, .mondiad-banner-wrap.ad-empty, .ad-slot.ad-empty { display: none !important; min-height: 0; margin: 0; }
 .ad-slot:not(.hidden) { min-height: 90px; }
 .guide-details { border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem; margin-top: 0.6rem; }
 .guide-details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
@@ -1569,3 +1569,39 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
 @media (max-width: 640px) { .patch-hero { grid-template-columns: 1fr; } .patch-hero img { max-width: 280px; } }
 .mono, .hc-id, .compat-table .mono { unicode-bidi: isolate; direction: ltr; }
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* Follow-up 2026-12-30: variant labels + illustrated guide */
+.pg-variant { display: block; margin-top: 0.18rem; font-size: 0.72rem; line-height: 1.45; color: var(--muted, #8a93a6); overflow-wrap: anywhere; }
+.guide-figure { margin: 1rem 0 1.35rem; padding: 1rem; border: 1px solid var(--border); border-radius: 18px; background: #0b1220; color: #f8fafc; }
+.guide-figure-title { text-align: center; font-size: 1.15rem; font-weight: 800; margin-bottom: 0.85rem; }
+.guide-visual-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.65rem; }
+.guide-visual-steps li { min-width: 0; padding: 0.8rem 0.55rem; border: 1px solid rgba(45,212,191,.45); border-radius: 14px; background: #172033; text-align: center; overflow-wrap: anywhere; }
+.guide-visual-steps svg { display: block; width: 42px; height: 42px; margin: 0 auto 0.45rem; }
+.guide-visual-steps strong, .guide-visual-steps span { display: block; }
+.guide-visual-steps strong { font-size: 0.95rem; line-height: 1.45; }
+.guide-visual-steps span { margin-top: 0.2rem; font-size: 0.82rem; line-height: 1.5; color: #cbd5e1; }
+.guide-figure figcaption { margin-top: 0.7rem; font-size: 0.85rem; color: #94a3b8; text-align: center; }
+@media (max-width: 640px) { .guide-visual-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .guide-figure { padding: 0.8rem; } }
+.static-page { overflow-wrap: break-word; }
+.static-page img, .static-page svg { max-width: 100%; }
+@media (max-width: 640px) {
+  .static-page { padding-inline: 0.85rem; }
+  .guide-figure { margin-inline: -0.15rem; }
+  .compat-table th, .compat-table td { padding: 0.5rem; }
+}
+
+/* Browser-check follow-up 2026-12-30 */
+.static-menu { position: relative; }
+.static-menu > summary { list-style: none; }
+.static-menu > summary::-webkit-details-marker { display: none; }
+.static-menu-panel { position: absolute; top: calc(100% + 0.55rem); inset-inline-start: 0; z-index: 70; min-width: 220px; padding: 0.55rem; border: 1px solid var(--border); border-radius: 14px; background: var(--bg-elev); box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.static-menu-panel a { padding: 0.65rem 0.75rem; border-radius: 9px; font-weight: 700; }
+.static-menu-panel a:hover { background: var(--accent-soft); }
+@media (max-width: 640px) {
+  body { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  .ai-fab { width: 44px; height: 44px; min-width: 44px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; font-size: 1.05rem; opacity: 0.94; }
+  .ai-drawer { bottom: calc(64px + env(safe-area-inset-bottom)); }
+  .header-inner { gap: 0.45rem; }
+  .brand { font-size: 1rem; }
+  .header-actions .btn-sm { padding-inline: 0.65rem; }
+}
