@@ -1,7 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
-  <rect width="800" height="450" fill="#0c1220"/>
-  <rect x="40" y="40" width="720" height="370" rx="16" fill="#172033" stroke="#2d3b55" stroke-width="2"/>
-  <rect x="110" y="120" width="580" height="90" rx="14" fill="#0ea5e9" fill-opacity="0.16" stroke="#38bdf8"/>
-  <text x="400" y="175" text-anchor="middle" fill="#bae6fd" font-family="Segoe UI, Arial, sans-serif" font-size="24" font-weight="700">PS4 Patch Preview</text>
-  <text x="400" y="315" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600">Screenshot Placeholder 3</text>
-</svg>
