@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+Disallow: /admin
+
+Sitemap: https://ps4-arabic.05350-patch.workers.dev/sitemap.xml

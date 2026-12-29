@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ps4-arabic",
+  "main": "worker.js",
+  "compatibility_date": "2026-12-07",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "website",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": true
+  }
+}

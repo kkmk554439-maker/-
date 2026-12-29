@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
+  <script async src="https://ss.hokmnd.com/banner.js"></script>
+  <link rel="canonical" href="https://ps4-arabic.05350-patch.workers.dev/" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="description" content="عرب باتش — منصة مجتمعية مجانية لتحميل باتشات تعريب ألعاب PS4 وPS5 (.pkg فقط)، وباتشات رفع الفريمات 60FPS، ومكتبة شفرات الغش HEN مع شات مباشر." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://ps4-arabic.05350-patch.workers.dev/" />
+  <meta property="og:title" content="عرب باتش — تعريبات ألعاب PS4 وPS5 والشفرات والفريمات" />
+  <meta property="og:description" content="مكتبة مجانية لباتشات تعريب ألعاب PlayStation (.pkg فقط) وشفرات 60FPS وأرشيف HEN Cheats." />
+  <meta property="og:image" content="https://ps4-arabic.05350-patch.workers.dev/images/logo.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="عرب باتش — تعريبات ألعاب PS4 وPS5 والشفرات والفريمات" />
+  <meta name="twitter:description" content="باتشات تعريب ألعاب PlayStation (.pkg فقط) وباتشات رفع الفريمات 60FPS." />
+  <meta name="twitter:image" content="https://ps4-arabic.05350-patch.workers.dev/images/logo.jpg" />
+  <link rel="icon" type="image/jpeg" href="images/logo.jpg" />
+  <title>عرب باتش — تعريبات ألعاب PS4 وPS5 والشفرات والفريمات</title>
+  <script>
+    (function () {
+      try {
+        var s = localStorage.getItem("arabpatch_theme");
+        var t = (s === "light" || s === "dark") ? s : "light";
+        document.documentElement.setAttribute("data-theme", t);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.121.0/dist/umd/supabase.min.js" defer></script>
+</head>
+<body data-page-title="pageTitle">
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-start">
+        <button id="drawer-open-btn" class="icon-btn" type="button" aria-label="القائمة">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+        <a class="brand" href="/">
+          <img class="brand-logo" src="images/logo.jpg" alt="عرب باتش" />
+          <span class="brand-mark hidden" aria-hidden="true">ع</span>
+          <span id="site-name">عرب باتش</span>
+        </a>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="/" data-i18n="navHome">الرئيسية</a>
+        <a class="nav-link" href="#rail-ps5" data-i18n="platformPS5">PS5</a>
+        <a class="nav-link" href="#rail-ps4" data-i18n="platformPS4">PS4</a>
+        <a class="nav-link" href="/fps" data-i18n="navFps">الشفرات والفريمات</a>
+        <a class="nav-link" href="/cheats" data-i18n="navCheats">شفرات HEN</a>
+        <a class="nav-link" href="#guide" data-i18n="navGuides">الشروحات</a>
+      </nav>
+
+      <div class="header-actions">
+        <form id="header-search-form" class="header-search-form">
+          <input id="header-search-input" aria-label="بحث" data-i18n-aria-label="headerSearchPlaceholder" class="header-search-input" type="search" data-i18n-placeholder="headerSearchPlaceholder" placeholder="ابحث باسم اللعبة أو CUSA..." />
+        </form>
+        <button id="theme-toggle-btn" class="icon-btn" type="button" title="تبديل المظهر" aria-label="تبديل المظهر" data-i18n-aria-label="themeToggleLabel">🌙</button>
+        <button id="lang-toggle-btn" class="btn btn-outline btn-sm" type="button" data-i18n="langToggle">EN</button>
+        <button id="auth-open-btn" class="btn btn-primary btn-sm" type="button" data-i18n="loginBtn">دخول</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Slide-in Side Drawer -->
+  <div id="drawer-backdrop" class="drawer-backdrop hidden"></div>
+  <aside id="side-drawer" class="side-drawer hidden" aria-label="Site menu">
+    <div class="drawer-head">
+      <strong data-i18n="brandTitle">عرب باتش</strong>
+      <button id="drawer-close-btn" class="icon-btn" type="button" aria-label="Close">×</button>
+    </div>
+    <a class="drawer-link active" href="/" data-i18n="drawerHome">🏠 الرئيسية</a>
+    <a class="drawer-link" href="#rail-ps5" data-i18n="drawerPs5">🎮 تعريبات PS5</a>
+    <a class="drawer-link" href="#rail-ps4" data-i18n="drawerPs4">🎮 تعريبات PS4</a>
+    <a class="drawer-link" href="#catalog" data-i18n="drawerAllPatches">📚 كل التعريبات</a>
+    <a class="drawer-link" href="/fps" data-i18n="drawerFps">⚡ باتشات رفع الفريمات (60FPS)</a>
+    <a class="drawer-link" href="/cheats" data-i18n="drawerCheats">🧩 مكتبة شفرات HEN</a>
+    <div class="drawer-sep"></div>
+    <a class="drawer-link" href="#guide" data-i18n="drawerGuides">📖 الشروحات وطريقة التركيب</a>
+    <a class="drawer-link" href="#chat" data-i18n="drawerChat">💬 الشات العام والمجتمع</a>
+    <a class="drawer-link" href="#request-modal" data-open-request="request" data-i18n="drawerRequest">📩 طلب تعريب / إبلاغ عن رابط</a>
+    <a class="drawer-link" href="https://wa.me/message/2FCLHHIVGRHZO1" target="_blank" rel="noopener noreferrer" data-i18n="drawerWhatsapp">🟢 دعم واتساب</a>
+  </aside>
+
+  <main>
+    <!-- Hero Split Section -->
+    <section class="hero-split">
+      <div class="container">
+        <div class="hero-split-grid">
+          <div class="hero-split-copy">
+            <span id="hero-badge" class="hero-badge" data-i18n="heroBadge">باتشات تعريب فقط (.pkg) • PS4 & PS5</span>
+            <h1 id="hero-title" data-i18n="heroTitle">باتشات تعريب ألعاب PS4 وPS5</h1>
+            <p id="hero-subtitle" class="hero-subtitle" data-i18n="heroSubtitle">عِش تفاصيل كل قصة بلغتك الأم — مكتبة مجتمعية مجانية لتعريبات PS4 وPS5 وشفرات رفع الفريمات مع شات مباشر وتعليقات اللاعبين.</p>
+
+            <form id="hero-search-form" class="hero-search-form">
+              <input id="hero-search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="hero-search-input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم اللعبة أو رمز CUSA / PPSA..." />
+              <button class="btn btn-primary btn-sm" type="submit" data-i18n="searchBtn">بحث</button>
+            </form>
+
+            <div class="hero-chips">
+              <button class="hero-chip" type="button" data-quick-plat="PS5">PS5</button>
+              <button class="hero-chip" type="button" data-quick-plat="PS4">PS4</button>
+              <a class="hero-chip" href="#catalog" data-i18n="heroChipPatches">التعريبات</a>
+              <a class="hero-chip" href="/fps" data-i18n="heroChipFps">الشفرات 60FPS</a>
+              <button id="hero-ai-btn" class="hero-chip" type="button" data-i18n="heroChipAi">🤖 المساعد الذكي</button>
+            </div>
+
+            <div class="hero-mini-stats">
+              <span><strong id="hero-stat-total"><span class="skeleton skeleton-stat" aria-hidden="true"></span></strong><span data-i18n="statGamesLabel">لعبة معرّبة</span></span>
+              <span><strong id="hero-stat-ps4"><span class="skeleton skeleton-stat" aria-hidden="true"></span></strong><span data-i18n="statPS4Label">باتش PS4</span></span>
+              <span><strong id="hero-stat-ps5"><span class="skeleton skeleton-stat" aria-hidden="true"></span></strong><span data-i18n="statPS5Label">باتش PS5</span></span>
+              <span><strong id="hero-stat-cheats"><span class="skeleton skeleton-stat" aria-hidden="true"></span></strong><span data-i18n="statCheatsLabel">شفرة وباتش أداء</span></span>
+            </div>
+          </div>
+
+          <div id="hero-covers-stack" class="hero-stack" aria-label="Featured games"></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      <!-- Section Intro Banner: Patches -->
+      <div class="section-intro" data-i18n="introPatches">هذا القسم مخصّص لباتشات تعريب ألعاب PlayStation فقط (ملفات .pkg خفيفة لا تحتوي على اللعبة كاملة)، لتعريب القوائم والحوارات والقصص إلى اللغة العربية. تأكد من مطابقة رمز اللعبة (CUSA أو PPSA) ورقم التحديث قبل التركيب.</div>
+      <!-- Dynamic Ad Slot: hidden unless enabled in Admin Panel -->
+      <div id="top-ad-slot" class="ad-slot hidden" data-ad-slot="top-banner"></div>
+    </div>
+
+    <!-- Horizontal Scroll Rails -->
+    <section id="rail-trending" class="rail-section">
+      <div class="container">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-trending-title">🔥 الأكثر مشاهدة</h2>
+          <button type="button" class="rail-more" data-view-all="all" data-i18n="railMore">عرض الكل ←</button>
+        </div>
+        <div id="trending-rail" class="rail-track"></div>
+      </div>
+    </section>
+
+    <section id="rail-ps5" class="rail-section">
+      <div class="container">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-ps5-title">🎮 تعريبات PS5</h2>
+          <button type="button" class="rail-more" data-view-all="PS5" data-i18n="railMore">عرض الكل ←</button>
+        </div>
+        <div id="ps5-rail" class="rail-track"></div>
+      </div>
+    </section>
+
+    <section id="rail-ps4" class="rail-section">
+      <div class="container">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-ps4-title">🕹️ تعريبات PS4</h2>
+          <button type="button" class="rail-more" data-view-all="PS4" data-i18n="railMore">عرض الكل ←</button>
+        </div>
+        <div id="ps4-rail" class="rail-track"></div>
+      </div>
+    </section>
+
+    <section id="rail-fps" class="rail-section">
+      <div class="container">
+        <div class="rail-head">
+          <h2 class="rail-title" id="rail-fps-title">⚡ أحدث الشفرات ورفع الفريمات (60FPS)</h2>
+          <a class="rail-more" href="/fps" data-i18n="railMore">عرض الكل ←</a>
+        </div>
+        <div id="fps-rail" class="rail-track"></div>
+      </div>
+    </section>
+
+    <!-- Full Filterable Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 data-i18n="navGames">الألعاب</h2>
+          <span id="games-count" class="muted"></span>
+        </div>
+
+        <div class="tabs" id="platform-tabs" role="tablist" aria-label="Platform">
+          <button type="button" class="tab-btn active" data-platform="all" data-i18n="platformAll">الكل</button>
+          <button type="button" class="tab-btn" data-platform="PS4" data-i18n="platformPS4">PS4</button>
+          <button type="button" class="tab-btn" data-platform="PS5" data-i18n="platformPS5">PS5</button>
+        </div>
+
+        <div class="filters-bar">
+          <input id="search-input" aria-label="بحث" data-i18n-aria-label="searchPlaceholder" class="input" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="ابحث باسم اللعبة أو رمز CUSA / PPSA..." />
+          <select id="filter-status" class="select" aria-label="الحالة" data-i18n-aria-label="filterStatusAll">
+            <option value="all" data-i18n="filterStatusAll">الحالة: الكل</option>
+            <option value="completed" data-i18n="filterStatusCompleted">مكتمل</option>
+            <option value="wip" data-i18n="filterStatusWip">قيد التطوير</option>
+          </select>
+          <select id="filter-region" class="select" aria-label="المنطقة" data-i18n-aria-label="filterRegionAll">
+            <option value="all" data-i18n="filterRegionAll">المنطقة: الكل</option>
+            <option value="USA">USA</option>
+            <option value="EUR">EUR</option>
+            <option value="JPN">JPN</option>
+            <option value="ALL">ALL</option>
+          </select>
+          <select id="sort-select" class="select" aria-label="الترتيب" data-i18n-aria-label="sortNewest">
+            <option value="newest" data-i18n="sortNewest">الترتيب: الأحدث</option>
+            <option value="progress" data-i18n="sortProgress">الأعلى إنجازاً</option>
+            <option value="name" data-i18n="sortName">الاسم (أ-ي)</option>
+          </select>
+        </div>
+
+        <div id="games-grid" class="pg-grid">
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+          <div class="skeleton skeleton-card" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <div id="games-load-more-wrap" class="load-more-wrap"></div>
+    <!-- Guides + Community Live Chat -->
+    <section id="guide" class="section">
+      <div class="container">
+        <div class="community-grid">
+          <div class="panel">
+            <div class="section-intro section-intro-gold" style="margin-top:0;" data-i18n="introGuides">دليلك المبسّط لطريقة تركيب باتشات التعريب (.pkg)، وتفعيل شفرات الغش ورفع الفريمات، وحل أشهر الأخطاء الشائعة خطوة بخطوة.</div>
+            <h2 style="margin-top:0; font-size:1.25rem;" data-i18n="guideTitle">طريقة تركيب باتش التعريب (.pkg)</h2>
+            <p class="muted" data-i18n="guideIntro">اتبع الخطوات التالية بدقة لتركيب باتش التعريب على جهاز PS4 المعدّل:</p>
+            <ol class="guide-steps">
+              <li data-i18n="guideStep1">تأكد من تثبيت اللعبة الأساسية والتحديث المطابق تماماً لرمز CUSA المذكور في صفحة الباتش.</li>
+              <li data-i18n="guideStep2">حمّل ملف الباتش بصيغة .pkg وتأكد من مطابقة بصمة SHA-256 إن توفرت.</li>
+              <li data-i18n="guideStep3">انسخ ملف الباتش إلى جذر فلاش USB مهيأ بنظام exFAT.</li>
+              <li data-i18n="guideStep4">افتح GoldHEN / Package Installer على جهاز PS4 وثبّت الباتش.</li>
+              <li data-i18n="guideStep5">شغّل اللعبة واستمتع بالتعريب. إن واجهت أي مشكلة، أبلغ عنها في قسم التعليقات.</li>
+            </ol>
+            <details class="guide-details"><summary>تركيب باتش تعريب على PS5</summary><p>طابق رمز PPSA ورقم تحديث اللعبة مع صفحة الباتش، وخذ نسخة احتياطية من ملف الحفظ، ثم ثبّت ملف .pkg بالطريقة المتوافقة مع إصدار نظام جهازك وأداة التثبيت التي تستخدمها. تختلف الخطوات حسب إصدار النظام، فلا تستخدم طريقة مخصصة لإصدار مختلف.</p></details>
+            <details class="guide-details"><summary>تفعيل شفرات HEN وباتشات رفع الفريمات FPS</summary><p>احفظ نسخة احتياطية من ملف الحفظ أولاً، وطابق رمز CUSA/PPSA ورقم التحديث تماماً، ثم فعّل الشفرة أو باتش الأداء من الأداة المتوافقة مع جهازك. جرّب تعديلاً واحداً في كل مرة حتى تعرف سبب أي مشكلة.</p></details>
+            <details class="guide-details"><summary>النسخ الاحتياطي وإلغاء التثبيت</summary><p>قبل أي تعديل انسخ ملف الحفظ إلى مكان آمن. لإلغاء باتش، احذف بيانات الباتش/التحديث من إعدادات الجهاز بالطريقة الخاصة بمنصتك ثم أعد تثبيت التحديث الرسمي المتوافق إن لزم، ولا تحذف اللعبة الأساسية أو ملف الحفظ إلا بعد التأكد من النسخة الاحتياطية.</p></details>
+            <details class="guide-details"><summary>حل المشكلات الشائعة</summary><p>إذا لم يظهر التعريب أو لم تعمل اللعبة: تحقق من رمز CUSA/PPSA والمنطقة ورقم التحديث، وأعد تنزيل الملف إذا كان حجمه مختلفاً عن المذكور، وقارن SHA-256 إن توفرت، وعطّل الشفرات وباتشات الأداء مؤقتاً لعزل السبب. إذا بقيت المشكلة أبلغ عن الرابط من صفحة الباتش مع ذكر رقم التحديث.</p></details>
+            <p><a class="btn btn-outline btn-sm" href="/guides">فتح دليل التركيب الكامل</a></p>
+            <div style="margin-top:1.1rem; display:flex; gap:0.5rem; flex-wrap:wrap;" id="support">
+              <a id="support-whatsapp-link" class="btn btn-primary btn-sm" href="https://wa.me/message/2FCLHHIVGRHZO1" target="_blank" rel="noopener noreferrer" data-i18n="supportWhatsapp">تواصل معي واتساب</a>
+              <a id="support-kofi-link" class="btn btn-outline btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="supportKofi">ادعمنا عبر Ko-fi</a>
+              <a id="support-discord-link" class="btn btn-outline btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="supportDiscord">خادم ديسكورد</a>
+              <a id="support-github-link" class="btn btn-outline btn-sm hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="supportGithub">صفحة GitHub</a>
+            </div>
+          </div>
+
+          <div class="panel" id="chat">
+            <div class="section-intro" style="margin-top:0;" data-i18n="introChat">مساحة تواصل مباشرة مع مجتمع عرب باتش لطلب التعريبات، مشاركة تجربتك مع الباتشات، وطلب المساعدة من الأعضاء والمشرفين مع الالتزام بالاحترام المتبادل.</div>
+            <h2 style="margin-top:0; font-size:1.25rem;" data-i18n="chatTitle">الشات المباشر للمجتمع</h2>
+            <p class="muted" style="margin:0 0 0.7rem;" data-i18n="chatSubtitle">تحديث فوري بدون إعادة تحميل الصفحة — اسأل، ساعد، أو شارك تجربتك.</p>
+            <div id="chat-status-notice" class="hidden"></div>
+            <div id="chat-messages" class="messages-list"></div>
+            <form id="chat-form" class="chat-form">
+              <textarea id="chat-input" aria-label="رسالة" data-i18n-aria-label="chatPlaceholder" maxlength="500" disabled class="textarea" data-i18n-placeholder="chatPlaceholder" placeholder="اكتب رسالتك هنا..."></textarea>
+              <div class="chat-form-row">
+                <span id="chat-counter" class="muted mono">0/500</span>
+                <button id="chat-send-btn" type="submit" class="btn btn-primary btn-sm" data-i18n="sendBtn" disabled>إرسال</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Unified 3-Column Public Footer (No admin.html link) -->
+  <div class="mondiad-banner-wrap" aria-label="إعلان">
+    <div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div>
+  </div>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:0.6rem;">
+            <img class="brand-logo" src="images/logo.jpg" alt="عرب باتش" style="width:32px; height:32px;" />
+            <strong style="color:var(--text);" data-i18n="brandTitle">عرب باتش</strong>
+          </div>
+          <p style="margin:0; line-height:1.65;" data-i18n="footerDisclaimer">إخلاء مسؤولية: هذا الموقع يقدّم باتشات تعريب وملفات ترجمة وشفرات أداء فقط، ولا يستضيف أو يوزّع ملفات الألعاب الأصلية.</p>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColSections">الأقسام والمنصات</h4>
+          <div class="footer-links">
+            <a href="#catalog" data-i18n="footerLinkAllPatches">كل التعريبات</a>
+            <a href="#rail-ps5" data-i18n="footerLinkPs5">ألعاب PS5 المعرّبة</a>
+            <a href="#rail-ps4" data-i18n="footerLinkPs4">ألعاب PS4 المعرّبة</a>
+            <a href="/fps" data-i18n="footerLinkFps">رفع الفريمات (60FPS)</a>
+            <a href="/cheats" data-i18n="footerLinkCheats">شفرات HEN</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4 data-i18n="footerColSupport">التواصل والدعم</h4>
+          <div class="footer-links">
+            <a href="#guide" data-i18n="footerLinkGuides">الشروحات والتركيب</a>
+            <a href="#chat" data-i18n="footerLinkChat">الشات العام</a>
+            <a href="#request-modal" data-open-request="request" data-i18n="footerLinkRequest">طلب تعريب / إبلاغ عن رابط</a>
+            <a href="https://wa.me/message/2FCLHHIVGRHZO1" target="_blank" rel="noopener noreferrer" data-i18n="footerLinkWhatsapp">دعم واتساب</a>
+            <a href="/about" data-i18n="footerLinkAbout">من نحن</a>
+            <a href="/privacy" data-i18n="footerLinkPrivacy">سياسة الخصوصية</a>
+            <a href="/terms" data-i18n="footerLinkTerms">الشروط وإخلاء المسؤولية</a>
+            <a href="/guides" data-i18n="footerLinkGuidesPage">دليل التركيب الكامل</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span id="footer-rights"></span>
+        <span data-i18n="footerSubTag">مركز تعريبات PS4 وPS5 • ملفات .pkg فقط</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Game Details Modal -->
+  <div id="game-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="game-modal-title"></h3>
+        <button id="game-modal-close" class="btn btn-outline btn-sm" type="button" data-i18n="closeBtn">إغلاق</button>
+      </div>
+      <div id="game-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Auth / Profile Modal -->
+  <div id="auth-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal modal-sm">
+      <div class="modal-header">
+        <h3 id="auth-modal-title"></h3>
+        <button id="auth-close-btn" class="btn btn-outline btn-sm" type="button" data-i18n="closeBtn">إغلاق</button>
+      </div>
+      <div id="auth-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Screenshot Lightbox (image created dynamically on open so no empty src exists) -->
+  <div id="lightbox-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true"></div>
+
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <script src="config.js" defer></script>
+  <script src="i18n.js" defer></script>
+  <script src="auth.js" defer></script>
+  <script src="chat.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="ai-visitor.js" defer></script>
+</body>
+</html>

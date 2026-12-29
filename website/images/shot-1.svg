@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="800" height="450">
+  <rect width="800" height="450" fill="#0f172a"/>
+  <rect x="40" y="40" width="720" height="370" rx="16" fill="#1e293b" stroke="#334155" stroke-width="2"/>
+  <rect x="80" y="85" width="240" height="28" rx="8" fill="#6366f1"/>
+  <rect x="80" y="135" width="640" height="16" rx="6" fill="#334155"/>
+  <rect x="80" y="170" width="520" height="16" rx="6" fill="#334155"/>
+  <rect x="80" y="205" width="580" height="16" rx="6" fill="#334155"/>
+  <rect x="80" y="280" width="180" height="52" rx="12" fill="#22c55e" fill-opacity="0.2" stroke="#22c55e"/>
+  <text x="400" y="315" text-anchor="middle" fill="#cbd5e1" font-family="Segoe UI, Arial, sans-serif" font-size="22" font-weight="600">Screenshot Placeholder 1</text>
+</svg>
