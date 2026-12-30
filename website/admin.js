@@ -569,11 +569,21 @@ window.ADMIN = {
     status.className = "muted";
     status.style.fontSize = "0.85rem";
     status.style.marginTop = "0.55rem";
+    status.setAttribute("aria-live", "polite");
 
     let pendingNew = [];
 
+    const lastCheckText = () => {
+      const time = new Date().toLocaleTimeString(isAr ? "ar-SA" : "en-GB", {
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+      return isAr ? `آخر فحص: ${time}` : `Last checked: ${time}`;
+    };
+
     checkBtn.addEventListener("click", async () => {
       checkBtn.disabled = true;
+      checkBtn.textContent = isAr ? "جارٍ الفحص…" : "Scanning…";
       importBtn.classList.add("hidden");
       status.textContent = isAr ? "جارٍ فحص مكتبة HEN Cheats..." : "Scanning HEN Cheats catalog...";
       try {
@@ -624,13 +634,21 @@ window.ADMIN = {
             ? `إضافة ${pendingNew.length} لعبة/إصدار جديد تلقائياً`
             : `Auto-Import ${pendingNew.length} New Entries`;
           importBtn.classList.remove("hidden");
+          checkBtn.textContent = isAr
+            ? "تم الفحص ✓ وُجدت إصدارات جديدة — إعادة الفحص"
+            : "Scan complete ✓ New versions found — Scan again";
         } else {
           status.textContent += isAr ? " — مكتبتك محدّثة بالكامل!" : " — Your library is up to date!";
+          checkBtn.textContent = isAr
+            ? "تم الفحص ✓ مكتبتك محدّثة — إعادة الفحص"
+            : "Scan complete ✓ Library up to date — Scan again";
         }
+        status.textContent += ` (${lastCheckText()})`;
       } catch (err) {
         status.textContent = isAr
-          ? `تعذر الفحص: ${err.message || err}`
-          : `Scan failed: ${err.message || err}`;
+          ? `تعذر الفحص: ${err.message || err} (${lastCheckText()})`
+          : `Scan failed: ${err.message || err} (${lastCheckText()})`;
+        checkBtn.textContent = isAr ? "فشل الفحص — إعادة المحاولة" : "Scan failed — Try again";
       } finally {
         checkBtn.disabled = false;
       }
