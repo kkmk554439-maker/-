@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230i" />
+  <link rel="stylesheet" href="/style.css?v=20261230j" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -571,7 +571,7 @@ function patchPageHtml(g, catalogIds, allGames) {
             <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
             <nav class="static-menu-panel" aria-label="قائمة التنقل">
               <a href="/">الرئيسية والتعريبات</a>
-              <a href="/pc">تعريبات ألعاب PC</a>
+              <a href="/pc">تعريبات PC</a>
               <a href="/fps">رفع الفريمات</a>
               <a href="/cheats">شفرات HEN</a>
               <a href="/guides">دليل التركيب</a>
@@ -585,7 +585,7 @@ function patchPageHtml(g, catalogIds, allGames) {
           <a class="nav-link" href="/pc">PC</a>
           <a class="nav-link" href="/fps">الشفرات والفريمات</a>
           <a class="nav-link" href="/cheats">شفرات HEN</a>
-          <a class="nav-link" href="/guides">الشروحات</a>
+          <a class="nav-link" href="/guides">دليل التركيب</a>
         </nav>
         <div class="header-actions">
           <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">🌙</button>
@@ -622,8 +622,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230i" defer></script>
-  <script src="/ad-collapse.js?v=20261230i" defer></script>
+  <script src="/static-header.js?v=20261230j" defer></script>
+  <script src="/ad-collapse.js?v=20261230j" defer></script>
 </body>
 </html>`;
 }
@@ -721,7 +721,7 @@ function pcDetailHtml(g, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230i" />
+  <link rel="stylesheet" href="/style.css?v=20261230j" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -732,7 +732,7 @@ function pcDetailHtml(g, all) {
             <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
             <nav class="static-menu-panel" aria-label="قائمة التنقل">
               <a href="/">الرئيسية والتعريبات</a>
-              <a href="/pc">تعريبات ألعاب PC</a>
+              <a href="/pc">تعريبات PC</a>
               <a href="/fps">رفع الفريمات</a>
               <a href="/cheats">شفرات HEN</a>
               <a href="/guides">دليل التركيب</a>
@@ -746,7 +746,7 @@ function pcDetailHtml(g, all) {
           <a class="nav-link active" href="/pc">PC</a>
           <a class="nav-link" href="/fps">الشفرات والفريمات</a>
           <a class="nav-link" href="/cheats">شفرات HEN</a>
-          <a class="nav-link" href="/guides">الشروحات</a>
+          <a class="nav-link" href="/guides">دليل التركيب</a>
         </nav>
         <div class="header-actions">
           <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">🌙</button>
@@ -783,8 +783,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230i" defer></script>
-  <script src="/ad-collapse.js?v=20261230i" defer></script>
+  <script src="/static-header.js?v=20261230j" defer></script>
+  <script src="/ad-collapse.js?v=20261230j" defer></script>
 </body>
 </html>`;
 }
