@@ -71,6 +71,7 @@ window.I18N_MESSAGES = {
     platformAll: "الكل",
     platformPS4: "PS4",
     platformPS5: "PS5",
+    platformPC: "PC",
     downloadLinkNum: "رابط تحميل {n}",
     downloadSectionTitle: "روابط التحميل",
 
@@ -430,6 +431,7 @@ window.I18N_MESSAGES = {
     platformAll: "All",
     platformPS4: "PS4",
     platformPS5: "PS5",
+    platformPC: "PC",
     downloadLinkNum: "Download Link {n}",
     downloadSectionTitle: "Download Links",
 

@@ -1,6 +1,7 @@
 // منطق الموقع الرئيسي: الألعاب، البحث، الفلترة، القصة، الإعلانات الآمنة، الإحصائيات، والوضع الداكن/الفاتح
 window.APP = {
   games: [],
+  pcGames: [],
   fpsItems: [],
   cheatsCount: null,
   visibleCount: 24,
@@ -88,6 +89,7 @@ window.APP = {
       this.loadCheatsCount().then(() => this.updateHeroStats()).catch(() => {});
       await Promise.all([
         this.withTimeout(this.loadGames(), 8000),
+        this.withTimeout(this.loadPcGames(), 8000),
         this.withTimeout(this.loadFpsRailData(), 8000)
       ]);
     }
@@ -281,7 +283,7 @@ window.APP = {
     const cheatsEl = document.getElementById("hero-stat-cheats");
     if (!totalEl) return;
 
-    const total = this.games.length;
+    const total = this.games.length + this.pcGames.length;
     const ps4 = this.games.filter((g) => (g.platform || "PS4").toUpperCase() === "PS4").length;
     const ps5 = this.games.filter((g) => (g.platform || "").toUpperCase() === "PS5").length;
     totalEl.textContent = String(total);
@@ -596,6 +598,24 @@ window.APP = {
     hideDead("filter-status", new Set(this.games.map((g) => g.status).filter(Boolean)));
   },
 
+  async loadPcGames() {
+    try {
+      const res = await fetch("pc_games.json", { cache: "default" });
+      if (!res.ok) return;
+      const data = await res.json();
+      const arr = Array.isArray(data) ? data : (data && Array.isArray(data.games) ? data.games : []);
+      this.pcGames = arr.filter((g) => g && /^[a-z0-9-]+$/.test(g.slug || "") && g.title_en).map((g) => ({
+        _pc: true, slug: g.slug, title: g.title_en, title_ar: g.title_ar || "",
+        platform: "PC", cover: g.cover_local || "", game_version: g.game_version || "",
+        patch_version: g.patch_version || "", file_size: g.file_size || "",
+        created_at: g.added_at || "", updated_at: g.updated_at || "",
+        description_ar: g.description_ar || "", search: g.search || "",
+        words: g.words || g.total_words || 0, downloads: g.downloads || 0, badge: g.badge || ""
+      }));
+      this.renderGames(); this.updateHeroStats();
+    } catch (err) { console.warn("Could not load pc_games.json:", err); }
+  },
+
   async loadFpsRailData() {
     if (!document.getElementById("fps-rail") || this.fpsItems.length) return;
     try {
@@ -633,6 +653,13 @@ window.APP = {
   },
 
   variantLabel(g, isAr = true) {
+    if (g._pc) {
+      const parts = [];
+      if (g.title_ar && isAr) parts.push(g.title_ar);
+      if (g.words) parts.push(Number(g.words).toLocaleString(isAr ? "ar-SA-u-nu-latn" : "en-US") + (isAr ? " كلمة معرّبة" : " words translated"));
+      if (g.file_size) parts.push(g.file_size);
+      return parts.join(" · ");
+    }
     const title = String(g.title || "");
     const desc = String(g.description_ar || g.description_en || "");
     const parts = [];
@@ -651,8 +678,8 @@ window.APP = {
     const isAr = window.I18N.lang === "ar";
     const card = document.createElement("a");
     card.className = "pg-card";
-    card.href = this.patchUrl(g);
-    card.addEventListener("click", (e) => {
+    card.href = g._pc ? "/pc/" + g.slug : this.patchUrl(g);
+    if (!g._pc) card.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
       this.openGameModal(g);
@@ -823,12 +850,14 @@ window.APP = {
     const region = document.getElementById("filter-region")?.value || "all";
     const sort = document.getElementById("sort-select")?.value || "newest";
 
-    let list = this.games.filter((g) => {
+    const source = this.activePlatform === "PC" ? this.pcGames
+      : this.activePlatform === "all" ? [...this.games, ...this.pcGames] : this.games;
+    let list = source.filter((g) => {
       if (this.activePlatform !== "all" && (g.platform || "PS4").toUpperCase() !== this.activePlatform) return false;
       if (status !== "all" && g.status !== status) return false;
       if (region !== "all" && g.region !== region) return false;
       if (q) {
-        const hay = `${g.title || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""} ${g.game_version || ""} ${g.patch_version || ""} ${g.file_size || ""} ${g.notes_ar || ""} ${g.notes_en || ""} ${this.variantLabel(g, true)} ${this.variantLabel(g, false)}`;
+        const hay = `${g.title || ""} ${g.title_ar || ""} ${g.search || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""} ${g.game_version || ""} ${g.patch_version || ""} ${g.file_size || ""} ${g.notes_ar || ""} ${g.notes_en || ""} ${this.variantLabel(g, true)} ${this.variantLabel(g, false)}`;
         if (!this.matchesSearch(hay, q)) return false;
       }
       return true;
@@ -856,7 +885,7 @@ window.APP = {
     if (!list.length) {
       const p = document.createElement("p");
       p.className = "muted";
-      p.textContent = this.games.length ? window.I18N.t("noResults") : window.I18N.t("noPublishedGames");
+      p.textContent = (this.games.length || this.pcGames.length) ? window.I18N.t("noResults") : window.I18N.t("noPublishedGames");
       grid.appendChild(p);
       const lm0 = document.getElementById("games-load-more-wrap");
       if (lm0) lm0.textContent = "";
@@ -901,13 +930,6 @@ window.APP = {
     cover.style.marginBottom = "1rem";
     cover.onerror = () => { cover.onerror = null; cover.src = "images/cover-default.svg"; };
     body.appendChild(cover);
-    const permWrap = document.createElement("p");
-    const perm = document.createElement("a");
-    perm.href = this.patchUrl(g);
-    perm.textContent = "🔗 " + window.I18N.t("patchPageLink");
-    permWrap.appendChild(perm);
-    body.appendChild(permWrap);
-
     // Description
     const desc = document.createElement("p");
     desc.style.whiteSpace = "pre-line";
