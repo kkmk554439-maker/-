@@ -493,7 +493,7 @@ function patchVariantLabel(g) {
   if (g.file_size) parts.push(g.file_size);
   return [...new Set(parts.filter(Boolean))].join(" · ");
 }
-function patchPageHtml(g, catalogIds) {
+function patchPageHtml(g, catalogIds, allGames) {
   const slug = patchSlug(g);
   const canon = `${SITE_ORIGIN}/patch/${slug}`;
   const title = g.title || "باتش تعريب";
@@ -521,18 +521,28 @@ function patchPageHtml(g, catalogIds) {
   if (!links.length && safeHttpsUrl(g.download_url)) links.push({ label: new URL(safeHttpsUrl(g.download_url)).hostname.replace(/^www\./, ""), url: safeHttpsUrl(g.download_url) });
   const shots = (Array.isArray(g.screenshots) ? g.screenshots : []).map(safeHttpsUrl).filter(Boolean);
   const steps = Array.isArray(g.install_steps_ar) ? g.install_steps_ar : [];
+  const related = (Array.isArray(allGames) ? allGames : [])
+    .filter((x) => x && x.id !== g.id && String(x.platform || "").toUpperCase() === platform)
+    .slice(0, 8);
   const jsonLd = JSON.stringify({
-    "@context": "https://schema.org", "@type": "SoftwareApplication",
-    name: `${title} — باتش تعريب ${platform}`, applicationCategory: "GameApplication",
-    operatingSystem: platform, url: canon, image: cover, description: desc,
-    softwareVersion: g.patch_version || undefined
+    "@context": "https://schema.org", "@graph": [
+      { "@type": "SoftwareApplication", name: `${title} — باتش تعريب ${platform}`,
+        applicationCategory: "GameApplication", operatingSystem: platform, url: canon,
+        image: cover, description: desc, inLanguage: "ar",
+        softwareVersion: g.patch_version || undefined,
+        offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+      { "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "عرب باتش", item: SITE_ORIGIN + "/" },
+        { "@type": "ListItem", position: 2, name: "تعريبات " + platform, item: SITE_ORIGIN + "/#rail-" + platform.toLowerCase() },
+        { "@type": "ListItem", position: 3, name: "تعريب " + title, item: canon } ] }
+    ]
   }).replace(/</g, "\\u003c");
   return `<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>تعريب ${escHtml(title)} ${escHtml(platform)} (${escHtml(g.cusa || "")}) — عرب باتش</title>
+  <title>تحميل باتش تعريب ${escHtml(title)} ${escHtml(platform)} (${escHtml(g.cusa || "")}) — عرب باتش</title>
   <link rel="canonical" href="${canon}" />
   <meta property="og:locale" content="ar_AR" />
   <meta name="description" content="${escHtml(desc)}" />
@@ -598,6 +608,7 @@ function patchPageHtml(g, catalogIds) {
     ${shots.length ? `<h2>لقطات شاشة</h2><div class="screenshots-grid">${shots.map((s, i) => `<img class="screenshot-thumb" src="${escHtml(s)}" alt="${escHtml(title)} — لقطة شاشة ${i + 1}" width="1280" height="720" loading="lazy" />`).join("")}</div>` : ""}
     ${steps.length ? `<h2>خطوات التركيب</h2><ol class="guide-steps">${steps.map((s) => `<li>${escHtml(s)}</li>`).join("")}</ol>` : ""}
     ${g.notes_ar ? `<h2>ملاحظات</h2><p class="muted">${escHtml(g.notes_ar)}</p>` : ""}
+    ${related.length ? `<h2>تعريبات ${escHtml(platform)} أخرى</h2><ul>${related.map((x) => `<li><a href="/patch/${patchSlug(x)}">تعريب ${escHtml(x.title)} ${escHtml(platform)}</a></li>`).join("")}</ul>` : ""}
     <p><a href="/guides">دليل التركيب الكامل</a>${catalogIds && catalogIds.has(String(g.cusa || "").split(/[\s/,]+/)[0].toUpperCase()) ? ` · <a href="/cheats?q=${encodeURIComponent(String(g.cusa || "").split(/[\s/,]+/)[0])}">شفرات HEN لهذه اللعبة</a>` : ""} · <a href="/">كل التعريبات</a></p>
   </main>
   <div class="mondiad-banner-wrap" aria-label="إعلان"><div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div></div>
@@ -633,16 +644,24 @@ async function handlePatchRoute(request, env, slug) {
   const g = games.find((x) => patchSlug(x) === slug) || games.find((x) => slugify(x.title) === slug);
   if (!g) return null;
   const catalogIds = await loadCatalogIds(env, request);
-  return withSecurityHeaders(new Response(patchPageHtml(g, catalogIds), {
+  return withSecurityHeaders(new Response(patchPageHtml(g, catalogIds, games), {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   }));
 }
 async function handleSitemap(request, env) {
   const games = await loadPatchGames(env, request);
-  const urls = ["/", "/fps", "/cheats", "/guides", "/about", "/privacy", "/terms",
-    ...games.map((g) => "/patch/" + patchSlug(g))];
+  const staticUrls = ["/", "/fps", "/cheats", "/guides", "/about", "/privacy", "/terms"];
+  try {
+    const pc = await env.ASSETS.fetch(new Request(new URL("/pc.html", request.url)));
+    if (pc.ok) staticUrls.splice(3, 0, "/pc");
+  } catch (_) {}
+  const entries = [
+    ...staticUrls.map((u) => ({ loc: SITE_ORIGIN + u })),
+    ...games.map((g) => ({ loc: SITE_ORIGIN + "/patch/" + patchSlug(g),
+      lastmod: g.updated_at && !isNaN(Date.parse(g.updated_at)) ? String(g.updated_at).slice(0, 10) : "" }))
+  ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    urls.map((u) => `  <url><loc>${SITE_ORIGIN}${u}</loc></url>`).join("\n") + "\n</urlset>\n";
+    entries.map((e) => `  <url><loc>${e.loc}</loc>${e.lastmod ? `<lastmod>${e.lastmod}</lastmod>` : ""}</url>`).join("\n") + "\n</urlset>\n";
   return withSecurityHeaders(new Response(xml, {
     headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" }
   }));
