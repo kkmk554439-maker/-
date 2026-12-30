@@ -29,6 +29,13 @@ window.APP = {
     return null;
   },
 
+  withTimeout(promise, ms = 4000) {
+    return Promise.race([
+      Promise.resolve(promise),
+      new Promise((resolve) => setTimeout(() => resolve(null), ms))
+    ]).catch(() => null);
+  },
+
   async init() {
     this.initTheme();
     window.I18N.init();
@@ -39,8 +46,13 @@ window.APP = {
       window.setTimeout(() => window.AUTH.openModal("login"), 0);
     }
     window.CHAT.init();
-    await this.loadSiteSettings();
-    await Promise.all([this.loadGames(), this.loadCheatsCount(), this.loadFpsRailData()]);
+    // لا تحجب عرض المحتوى على Supabase: مهلة قصوى ثم عرض بالبيانات المحلية
+    this.withTimeout(this.loadSiteSettings(), 4000);
+    await Promise.all([
+      this.withTimeout(this.loadGames(), 8000),
+      this.withTimeout(this.loadCheatsCount(), 8000),
+      this.withTimeout(this.loadFpsRailData(), 8000)
+    ]);
     const urlQ = new URLSearchParams(window.location.search).get("q");
     const mainSearch = document.getElementById("search-input");
     if (urlQ && mainSearch) mainSearch.value = urlQ;
@@ -447,13 +459,16 @@ window.APP = {
 
   async loadSiteSettings() {
     if (!window.AUTH.configured) return;
-    let res = await window.AUTH.client
-      .from("site_settings")
-      .select("*")
-      .eq("id", 1)
-      .maybeSingle();
+    let res;
+    try {
+      res = await this.withTimeout(window.AUTH.client
+        .from("site_settings")
+        .select("*")
+        .eq("id", 1)
+        .maybeSingle(), 4000);
+    } catch (_) { return; }
 
-    if (res.error || !res.data) return;
+    if (!res || res.error || !res.data) return;
     this.settings = res.data;
     const cfg = window.SITE_CONFIG || {};
     if (res.data.site_name_ar) cfg.siteNameAr = res.data.site_name_ar;
@@ -470,11 +485,11 @@ window.APP = {
   async loadCheatsCount() {
     let customCount = 0;
     if (window.AUTH.configured) {
-      const { data, error } = await window.AUTH.client
+      const res = await this.withTimeout(window.AUTH.client
         .from("game_cheats")
         .select("id")
-        .eq("published", true);
-      if (!error && Array.isArray(data)) customCount = data.length;
+        .eq("published", true), 4000);
+      if (res && !res.error && Array.isArray(res.data)) customCount = res.data.length;
     }
     let catalogCount = 0;
     try {
@@ -488,15 +503,7 @@ window.APP = {
   },
 
   async loadGames() {
-    let remoteGames = [];
-    if (window.AUTH.configured) {
-      const { data, error } = await window.AUTH.client
-        .from("games")
-        .select("*")
-        .eq("published", true)
-        .order("created_at", { ascending: false });
-      if (!error && Array.isArray(data)) remoteGames = data;
-    }
+    // المحلي أولاً حتى تظهر البطاقات حتى لو بطؤ Supabase أو تعطل
     let localGames = [];
     try {
       const res = await fetch("games.json", { cache: "no-store" });
@@ -506,6 +513,16 @@ window.APP = {
       }
     } catch (err) {
       console.warn("Could not load games.json:", err);
+    }
+    this.games = localGames;
+    let remoteGames = [];
+    if (window.AUTH.configured) {
+      const res = await this.withTimeout(window.AUTH.client
+        .from("games")
+        .select("*")
+        .eq("published", true)
+        .order("created_at", { ascending: false }), 4000);
+      if (res && !res.error && Array.isArray(res.data)) remoteGames = res.data;
     }
     const merged = new Map();
     for (const g of localGames) merged.set(g.id, g);
