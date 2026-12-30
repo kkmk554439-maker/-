@@ -73,12 +73,14 @@
     document.querySelectorAll(SELECTOR).forEach(function (box) {
       if (box.classList.contains("hidden")) return;
       var state = containerState(box);
+      // Only touch the class list when it actually changes: classList.add/remove
+      // rewrites the class attribute even for a no-op, which retriggers the
+      // MutationObserver below in an endless microtask loop that freezes the page.
       if (state === "filled") {
-        box.classList.remove("mondiad-empty", "ad-empty");
-      } else if (state === "empty" || finalCheck) {
-        // At the final check, an unknown frame has had a long grace period
-        // and produced no inspectable creative, media, link, or text.
-        if (state === "empty") box.classList.add("ad-empty");
+        if (box.classList.contains("ad-empty")) box.classList.remove("ad-empty");
+        if (box.classList.contains("mondiad-empty")) box.classList.remove("mondiad-empty");
+      } else if (state === "empty") {
+        if (!box.classList.contains("ad-empty")) box.classList.add("ad-empty");
       }
     });
   }
@@ -88,7 +90,12 @@
       window.setTimeout(function () { evaluate(i === CHECKS.length - 1); }, delay);
     });
     if ("MutationObserver" in window) {
-      var observer = new MutationObserver(function () { evaluate(false); });
+      var scheduled = false;
+      var observer = new MutationObserver(function () {
+        if (scheduled) return;
+        scheduled = true;
+        window.setTimeout(function () { scheduled = false; evaluate(false); }, 250);
+      });
       document.querySelectorAll(SELECTOR).forEach(function (box) {
         observer.observe(box, { childList: true, subtree: true, attributes: true });
       });

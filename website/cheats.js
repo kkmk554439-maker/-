@@ -595,4 +595,4 @@ window.CHEATS = {
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => window.CHEATS.init());
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => window.CHEATS.init()); else window.CHEATS.init();

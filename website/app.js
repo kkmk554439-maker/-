@@ -515,6 +515,7 @@ window.APP = {
       console.warn("Could not load games.json:", err);
     }
     this.games = localGames;
+    if (localGames.length) { this.renderHeroStack(); this.renderRails(); this.renderGames(); this.updateHeroStats(); }
     let remoteGames = [];
     if (window.AUTH.configured) {
       const res = await this.withTimeout(window.AUTH.client
@@ -1383,11 +1384,13 @@ window.APP = {
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => {
+const __bootApp = () => {
   window.APP.init();
   ["search-input", "filter-status", "filter-region", "sort-select"].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener("input", () => { window.APP.visibleCount = 24; });
     if (el) el.addEventListener("change", () => { window.APP.visibleCount = 24; });
   });
-});
+};
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __bootApp);
+else __bootApp();

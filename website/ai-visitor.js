@@ -260,4 +260,4 @@ window.AI_VISITOR = {
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => window.AI_VISITOR.init());
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => window.AI_VISITOR.init()); else window.AI_VISITOR.init();

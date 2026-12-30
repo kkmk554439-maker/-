@@ -359,4 +359,4 @@ window.FPS = {
   }
 };
 
-document.addEventListener("DOMContentLoaded", () => window.FPS.init());
+if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", () => window.FPS.init()); else window.FPS.init();
