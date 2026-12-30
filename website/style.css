@@ -813,7 +813,7 @@ html[dir="ltr"] .hero-stack-card:nth-child(3) {
 
 .hc-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(175px, 100%), 1fr));
   gap: 1rem;
 }
 
@@ -1231,9 +1231,10 @@ html[dir="ltr"] .hero-stack-card:nth-child(3) {
 .lightbox-img { max-width: 100%; max-height: 82vh; border-radius: var(--radius-sm); }
 
 /* Cheat Cards & Detail Modal */
-.cheats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; }
-.cheat-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.05rem; display: flex; flex-direction: column; gap: 0.6rem; }
-.cheat-code-block { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.85rem; font-family: ui-monospace, monospace; font-size: 0.8rem; white-space: pre-wrap; max-height: 160px; overflow-y: auto; direction: ltr; text-align: left; margin: 0; }
+.cheats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(310px, 100%), 1fr)); gap: 1rem; align-items: start; }
+.cheat-card { background: var(--bg-elev); border: 1px solid var(--border); border-radius: var(--radius); padding: 0.9rem; display: flex; flex-direction: column; gap: 0.5rem; min-width: 0; overflow: hidden; }
+.cheat-card .game-title { font-size: 1.05rem; line-height: 1.45; margin: 0; overflow-wrap: anywhere; }
+.cheat-code-block { background: var(--bg-input); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 0.65rem 0.85rem; font-family: ui-monospace, monospace; font-size: 0.8rem; white-space: pre-wrap; overflow-wrap: anywhere; max-height: 104px; overflow-y: auto; direction: ltr; text-align: left; margin: 0; }
 .hc-detail-head { display: flex; gap: 1.1rem; align-items: flex-start; margin-bottom: 1rem; flex-wrap: wrap; }
 .hc-detail-cover { width: 145px; height: 145px; border-radius: 14px; object-fit: cover; border: 1px solid var(--border); flex-shrink: 0; }
 .hc-detail-info { flex: 1; min-width: 220px; }
@@ -1605,4 +1606,13 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
   .header-inner { gap: 0.45rem; }
   .brand { font-size: 1rem; }
   .header-actions .btn-sm { padding-inline: 0.65rem; }
+}
+
+/* Compact custom cheat cards on phones: no full-screen cards, no overlap */
+@media (max-width: 640px) {
+  .cheats-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .cheat-card { padding: 0.8rem; gap: 0.45rem; }
+  .cheat-card .game-title { font-size: 1rem; }
+  .cheat-code-block { max-height: 88px; font-size: 0.74rem; padding: 0.55rem 0.7rem; }
+  .hc-card { min-width: 0; }
 }
