@@ -1642,3 +1642,19 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
   .pc-filters { grid-template-columns: 1fr; }
   #pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 0.7rem; }
 }
+
+/* PC detail order matching arabpatch.com: badges, EN title, AR title, compat, download box */
+.pc-badges { display:flex; gap:0.5rem; flex-wrap:wrap; margin:0 0 0.6rem; }
+.pc-badge { padding:0.25rem 0.7rem; border-radius:999px; background:var(--bg-input); border:1px solid var(--border); font-size:0.8rem; font-weight:800; }
+.pc-badge-ok { color:var(--accent); border-color:var(--accent); }
+.pc-title-ar-big { margin:0.2rem 0 0.6rem; font-size:1.25rem; }
+.pc-compat-line { display:flex; gap:0.4rem 1.2rem; flex-wrap:wrap; font-size:0.92rem; }
+.pc-update-badge { display:inline-block; padding:0.3rem 0.8rem; border-radius:999px; background:var(--accent-soft); font-weight:800; font-size:0.85rem; }
+.pc-download-box { border:1px solid var(--border); border-radius:16px; padding:1rem; margin:1.2rem 0; background:var(--bg-input); }
+.pc-download-stats { display:flex; gap:0.4rem 1.4rem; flex-wrap:wrap; font-size:0.92rem; margin-bottom:0.8rem; }
+.pc-download-actions { display:flex; gap:0.6rem; flex-wrap:wrap; }
+.pc-shot { margin:0 0 1rem; }
+.pc-shot img { width:100%; max-width:560px; height:auto; border-radius:14px; }
+.pc-shot figcaption { color:var(--text-muted); font-size:0.88rem; margin-top:0.4rem; }
+.pc-totals { font-size:1rem; }
+.pc-words { margin:0; font-size:0.8rem; font-weight:800; color:var(--accent); }

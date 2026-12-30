@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230k" />
+  <link rel="stylesheet" href="/style.css?v=20261230l" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -622,8 +622,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230k" defer></script>
-  <script src="/ad-collapse.js?v=20261230k" defer></script>
+  <script src="/static-header.js?v=20261230l" defer></script>
+  <script src="/ad-collapse.js?v=20261230l" defer></script>
 </body>
 </html>`;
 }
@@ -721,7 +721,7 @@ function pcDetailHtml(g, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230k" />
+  <link rel="stylesheet" href="/style.css?v=20261230l" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -755,24 +755,38 @@ function pcDetailHtml(g, all) {
       </div>
     </header>
   <main class="static-page">
-    <div class="patch-hero">
+    <div class="patch-hero pc-detail-hero">
       <img src="${escHtml(cover)}" alt="غلاف تعريب ${escHtml(title)}" width="600" height="800" />
       <div>
-        <h1>تعريب ${escHtml(title)} — PC${titleAr ? ` <span dir="rtl">(${escHtml(titleAr)})</span>` : ""}</h1>
+        <p class="pc-badges"><span class="pc-badge">ألعاب الكمبيوتر</span> <span class="pc-badge pc-badge-ok">التعريب متاح</span></p>
+        <h1 dir="auto">${escHtml(title)}</h1>
+        ${titleAr ? `<h2 class="pc-title-ar-big">${escHtml(titleAr)}</h2>` : ""}
         <p style="white-space:pre-line;">${escHtml(descFull)}</p>
+        <p class="pc-compat-line">
+          ${g.game_version ? `<span>متوافق مع إصدار اللعبة <bdi>${escHtml(g.game_version)}</bdi></span>` : ""}
+          ${g.patch_version ? `<span>إصدار التعريب <bdi>${escHtml(g.patch_version)}</bdi></span>` : ""}
+          ${g.store ? `<span>متجر النسخة <bdi>${escHtml(g.store)}</bdi></span>` : ""}
+        </p>
+        ${g.badge ? `<p class="pc-update-badge">${escHtml(g.badge)}</p>` : ""}
         <p class="notice">⚠️ هذا باتش تعريب يُركّب على نسختك الأصلية من اللعبة، وليس اللعبة الكاملة. تأكد من توافق إصدار اللعبة ومتجر النسخة قبل التركيب، وخذ نسخة احتياطية من ملفات اللعبة.</p>
       </div>
     </div>
-    <h2>بيانات التوافق والتنزيل</h2>
-    <table class="compat-table"><tbody>
-      ${rows.map(([k, v]) => `<tr><th>${escHtml(k)}</th><td><span class="mono" dir="auto">${escHtml(v)}</span></td></tr>`).join("\n      ")}
-    </tbody></table>
-    <h2>تنزيل باتش التعريب</h2>
-    ${links.length ? `<ul>${links.map((l) => `<li><a class="patch-download-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">${escHtml(l.label)}</a></li>`).join("")}</ul>` : `<p>${escHtml(g.download_note || "رابط تنزيل باتش التعريب غير متاح حالياً. تابع هذه الصفحة، وسيُضاف الرابط هنا داخل عرب باتش عند توفره.")}</p>`}
-    ${g.includes && g.includes.length ? `<h2>وش يشمل التعريب؟</h2>${list(g.includes)}` : ""}
-    ${g.install_steps && g.install_steps.length ? `<h2>طريقة التركيب</h2>${steps(g.install_steps)}` : ""}
+    <section class="pc-download-box" aria-label="تنزيل التعريب">
+      <div class="pc-download-stats">
+        ${g.downloads ? `<span><strong>${Number(g.downloads).toLocaleString("en-US")}</strong> مرات تحميل التعريب</span>` : ""}
+        ${g.file_size ? `<span>ملف <strong dir="ltr">${escHtml(g.file_size)}</strong></span>` : ""}
+        ${g.updated_at ? `<span>آخر تحديث للتعريب: <strong>${escHtml(g.updated_at)}</strong></span>` : ""}
+      </div>
+      ${links.length ? `<div class="pc-download-actions">${links.map((l) => `<a class="btn btn-primary patch-download-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">⬇ ${escHtml(l.label)}</a>`).join("")}</div>` : `<p>${escHtml(g.download_note || "رابط تنزيل باتش التعريب غير متاح حالياً. تابع هذه الصفحة، وسيُضاف الرابط هنا داخل عرب باتش عند توفره.")}</p>`}
+      <p class="muted" style="margin:0.5rem 0 0;">تقدر تحمّل ملفات التركيب اليدوي الآن، وخطوات التركيب والإزالة تحت.</p>
+    </section>
+    ${g.screenshot_caption ? `<h2>صور التعريب داخل اللعبة</h2><figure class="pc-shot"><img src="${escHtml(cover)}" alt="تعريب ${escHtml(title)} داخل اللعبة" loading="lazy" /><figcaption>${escHtml(g.screenshot_caption)}</figcaption></figure>` : ""}
+    ${g.includes && g.includes.length ? `<h2>وش يشمل التعريب؟</h2>${list(g.includes)}<p class="pc-totals">${g.total_texts ? `<strong>${Number(g.total_texts).toLocaleString("en-US")}</strong> مجموع النصوص` : ""}${g.total_words ? ` · <strong>${Number(g.total_words).toLocaleString("en-US")}</strong> مجموع الكلمات` : ""}</p>` : ""}
+    ${g.install_steps && g.install_steps.length ? `<h2>طريقة التركيب</h2>${g.store === "Steam" ? `<p><strong>وين ألقى مجلد اللعبة؟</strong> إذا نسختك من Steam: من مكتبتك اضغط بزر الفأرة الأيمن على اسم اللعبة، اختر «إدارة» (Manage) ثم «استعراض الملفات المحلية» (Browse local files)، والمجلد اللي يفتح هو مجلد اللعبة المقصود في الخطوات.</p>` : ""}${steps(g.install_steps)}` : ""}
     ${g.remove_steps && g.remove_steps.length ? `<h2>طريقة الإزالة</h2>${steps(g.remove_steps)}` : ""}
-    ${g.changelog && g.changelog.length ? `<h2>وش آخر التحديثات للتعريب</h2>${list(g.changelog)}` : ""}
+    ${g.changelog && g.changelog.length ? `<h2>وش آخر التحديثات للتعريب</h2>${g.game_version ? `<p>متوافق مع إصدار اللعبة <bdi>${escHtml(g.game_version)}</bdi>${g.store ? ` · متجر النسخة <bdi>${escHtml(g.store)}</bdi>` : ""}</p>` : ""}${list(g.changelog)}` : ""}
+    <h2>دعم عرب باتش</h2>
+    <p>التعريبات مجانية للجميع، وإذا عجبك التعريب وحبيت تدعم المشروع فدعمك يسعدنا ويساعدنا نكمل.</p>
     ${related.length ? `<h2>تعريبات PC أخرى</h2><ul>${related.map((x) => `<li><a href="/pc/${x.slug}">تعريب ${escHtml(x.title_en)} PC</a></li>`).join("")}</ul>` : ""}
     <p><a href="/pc">كل تعريبات PC</a> · <a href="/guides">دليل التركيب الكامل</a> · <a href="/">كل التعريبات</a></p>
   </main>
@@ -783,8 +797,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230k" defer></script>
-  <script src="/ad-collapse.js?v=20261230k" defer></script>
+  <script src="/static-header.js?v=20261230l" defer></script>
+  <script src="/ad-collapse.js?v=20261230l" defer></script>
 </body>
 </html>`;
 }

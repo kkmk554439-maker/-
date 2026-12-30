@@ -169,11 +169,17 @@ window.PC = {
         tAr.textContent = g.title_ar;
         card.appendChild(tAr);
       }
+      if (g.words || g.total_words) {
+        const w = document.createElement("p");
+        w.className = "pc-words";
+        w.textContent = `${Number(g.words || g.total_words).toLocaleString(ar ? "ar-SA-u-nu-latn" : "en-US")} ${ar ? "كلمة معرّبة" : "words translated"}`;
+        card.appendChild(w);
+      }
       const meta = document.createElement("p");
       meta.className = "pc-meta";
       const parts = [];
-      if (g.downloads) parts.push(`⬇ ${Number(g.downloads).toLocaleString(ar ? "ar-SA-u-nu-latn" : "en-US")}`);
-      if (g.updated_at) parts.push((ar ? "آخر تحديث: " : "Updated: ") + this.fmtDate(g.updated_at));
+      if (g.updated_at) parts.push((ar ? "آخر تحديث للتعريب: " : "Updated: ") + this.fmtDate(g.updated_at));
+      if (g.downloads) parts.push(`⬇ ${Number(g.downloads).toLocaleString(ar ? "ar-SA-u-nu-latn" : "en-US")} ${ar ? "مرات تحميل التعريب" : "downloads"}`);
       meta.textContent = parts.join(" • ");
       const open = document.createElement("span");
       open.className = "pc-open";
