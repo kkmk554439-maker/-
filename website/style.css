@@ -1560,6 +1560,11 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
 .mondiad-banner-wrap { display: flex; justify-content: center; align-items: center; min-height: 0; margin: 0 auto; max-width: 100%; overflow: hidden; }
 .mondiad-banner-wrap.ad-filled { margin: 1.5rem auto; }
 .mondiad-banner-wrap.mondiad-empty, .mondiad-banner-wrap.ad-empty, .ad-slot.ad-empty { display: none !important; min-height: 0; margin: 0; }
+.adsterra-wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; min-height: 0; margin: 0 auto; max-width: 100%; overflow: hidden; text-align: center; }
+.adsterra-wrap.ad-filled { margin: 1.5rem auto; }
+.adsterra-wrap.ad-empty { display: none !important; min-height: 0; margin: 0; }
+.adsterra-native > div { width: 100%; max-width: 100%; }
+.adsterra-banner iframe { max-width: 100%; border: 0; }
 .guide-details { border: 1px solid var(--border); border-radius: 12px; padding: 0.7rem 1rem; margin-top: 0.6rem; }
 .guide-details summary { cursor: pointer; font-weight: 700; min-height: 44px; display: flex; align-items: center; }
 .static-page { max-width: 820px; margin: 0 auto; padding: 2rem 1rem 3rem; line-height: 1.9; }

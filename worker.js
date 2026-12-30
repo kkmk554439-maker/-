@@ -416,7 +416,7 @@ function withSecurityHeaders(response) {
   if (!headers.has("Strict-Transport-Security")) headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   if (!headers.has("Cross-Origin-Opener-Policy")) headers.set("Cross-Origin-Opener-Policy", "same-origin");
   if ((headers.get("Content-Type") || "").includes("text/html") && !headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.hokmnd.com https://*.klmmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com https://*.klmmnd.com; frame-src https://*.hokmnd.com https://*.klmmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.hokmnd.com https://*.klmmnd.com https://bellnewyork.org; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; media-src 'self' https://cdn.cloudvideosa.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com https://*.klmmnd.com https://bellnewyork.org; frame-src https://*.hokmnd.com https://*.klmmnd.com https://bellnewyork.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
   }
   return new Response(response.body, {
     status: response.status,
@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230p" />
+  <link rel="stylesheet" href="/style.css?v=20261230q" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -620,6 +620,10 @@ function patchPageHtml(g, catalogIds, allGames) {
     ${related.length ? `<h2>تعريبات ${escHtml(platform)} أخرى</h2><ul>${related.map((x) => `<li><a href="/patch/${patchSlug(x)}">تعريب ${escHtml(x.title)} ${escHtml(platform)}</a></li>`).join("")}</ul>` : ""}
     <p><a href="/guides">دليل التركيب الكامل</a>${catalogIds && catalogIds.has(String(g.cusa || "").split(/[\s/,]+/)[0].toUpperCase()) ? ` · <a href="/cheats?q=${encodeURIComponent(String(g.cusa || "").split(/[\s/,]+/)[0])}">شفرات HEN لهذه اللعبة</a>` : ""} · <a href="/">كل التعريبات</a></p>
   </main>
+  <div class="adsterra-wrap adsterra-native" aria-label="إعلان">
+<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/03cd6f86500584dbfb56ad6e6fba7de3"></script>
+<div id="container-03cd6f86500584dbfb56ad6e6fba7de3"></div>
+  </div>
   <div class="mondiad-banner-wrap" aria-label="إعلان"><div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div></div>
   <footer class="site-footer"><div class="container" style="padding:1.2rem 0;">
     <p>إخلاء مسؤولية: هذا الموقع يقدّم باتشات تعريب وملفات ترجمة وشفرات أداء فقط، ولا يستضيف أو يوزّع ملفات الألعاب الأصلية.</p>
@@ -627,8 +631,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230p" defer></script>
-  <script src="/ad-collapse.js?v=20261230p" defer></script>
+  <script src="/static-header.js?v=20261230q" defer></script>
+  <script src="/ad-collapse.js?v=20261230q" defer></script>
 </body>
 </html>`;
 }
@@ -726,7 +730,7 @@ function pcDetailHtml(g, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230p" />
+  <link rel="stylesheet" href="/style.css?v=20261230q" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -800,6 +804,10 @@ function pcDetailHtml(g, all) {
     ${related.length ? `<h2>تعريبات PC أخرى</h2><ul>${related.map((x) => `<li><a href="/pc/${x.slug}">تعريب ${escHtml(x.title_en)} PC</a></li>`).join("")}</ul>` : ""}
     <p><a href="/pc">كل تعريبات PC</a> · <a href="/guides">دليل التركيب الكامل</a> · <a href="/">كل التعريبات</a></p>
   </main>
+  <div class="adsterra-wrap adsterra-native" aria-label="إعلان">
+<script async fetchpriority="high" data-cfasync="false" src="https://bellnewyork.org/21/03cd6f86500584dbfb56ad6e6fba7de3"></script>
+<div id="container-03cd6f86500584dbfb56ad6e6fba7de3"></div>
+  </div>
   <div class="mondiad-banner-wrap" aria-label="إعلان"><div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div></div>
   <footer class="site-footer"><div class="container" style="padding:1.2rem 0;">
     <p>إخلاء مسؤولية: هذا الموقع يقدّم باتشات تعريب وملفات ترجمة وشفرات أداء فقط، ولا يستضيف أو يوزّع ملفات الألعاب الأصلية.</p>
@@ -807,8 +815,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230p" defer></script>
-  <script src="/ad-collapse.js?v=20261230p" defer></script>
+  <script src="/static-header.js?v=20261230q" defer></script>
+  <script src="/ad-collapse.js?v=20261230q" defer></script>
 </body>
 </html>`;
 }

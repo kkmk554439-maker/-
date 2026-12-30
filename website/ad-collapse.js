@@ -6,7 +6,7 @@
 // is still empty/unknown at the final check.
 (function () {
   "use strict";
-  var SELECTOR = ".mondiad-banner-wrap, .ad-slot";
+  var SELECTOR = ".mondiad-banner-wrap, .ad-slot, .adsterra-wrap";
   var CHECKS = [5000, 10000, 20000, 40000, 60000];
 
   function visible(el) {
