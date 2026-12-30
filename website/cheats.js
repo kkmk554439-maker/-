@@ -160,6 +160,7 @@ window.CHEATS = {
       if (this.activePlatform !== "all" && this.platformOf(e) !== this.activePlatform) return false;
       // Catalog entries match fps/performance by keywords found in their cheat names (kw).
       if ((type === "fps" || type === "performance") && !(e.kw || []).includes(type)) return false;
+      if (type === "cheat" && ((e.kw || []).includes("fps") || (e.kw || []).includes("performance"))) return false;
       if (ver && !e.vs.some((x) => String(x.v || "").toLowerCase().includes(ver))) return false;
       if (q && !this.matchesSearch(`${e.t || ""} ${e.id || ""}`, q)) return false;
       return true;

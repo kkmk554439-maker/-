@@ -1653,8 +1653,9 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
 .pc-download-box { border:1px solid var(--border); border-radius:16px; padding:1rem; margin:1.2rem 0; background:var(--bg-input); }
 .pc-download-stats { display:flex; gap:0.4rem 1.4rem; flex-wrap:wrap; font-size:0.92rem; margin-bottom:0.8rem; }
 .pc-download-actions { display:flex; gap:0.6rem; flex-wrap:wrap; }
-.pc-shot { margin:0 0 1rem; }
-.pc-shot img { width:100%; max-width:560px; height:auto; border-radius:14px; }
+.pc-shots { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr)); gap:1rem; margin-bottom:1rem; }
+.pc-shot { margin:0; min-width:0; }
+.pc-shot img { width:100%; height:auto; aspect-ratio:16/9; object-fit:cover; border-radius:14px; display:block; }
 .pc-shot figcaption { color:var(--text-muted); font-size:0.88rem; margin-top:0.4rem; }
 .pc-totals { font-size:1rem; }
 .pc-words { margin:0; font-size:0.8rem; font-weight:800; color:var(--accent); }

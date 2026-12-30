@@ -48,7 +48,7 @@
    "total_texts": 6671,
    "total_words": 99618,
    "updated_label": "تحديث 1.1.33502 + الإضافة | آخر تحديث للتعريب: 24 ديسمبر 2026",
-   "cover_local": "/images/pc/hollow-knight-silksong.svg",
+   "cover_local": "/images/pc/hollow-knight-silksong.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 32.7 MB",
@@ -57,7 +57,86 @@
      "file_size": "32.7 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/hollow-knight-silksong-v3.0.3/ArabPatch-Hollow-Knight-Silksong-Arabic-v3.0.3.zip"
+   "download_url": "https://downloads.arabpatch.com/hollow-knight-silksong-v3.0.3/ArabPatch-Hollow-Knight-Silksong-Arabic-v3.0.3.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-01.webp",
+     "alt": "القائمة الرئيسية بالعربي في إصدار اللعبة 1.1.33339",
+     "caption": "القائمة الرئيسية بالعربي في إصدار اللعبة 1.1.33339",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-02.webp",
+     "alt": "وجهات التنقل عبر طرق الأجراس",
+     "caption": "وجهات التنقل عبر طرق الأجراس",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-03.webp",
+     "alt": "وصف ضوء النسيج في شاشة الشارة",
+     "caption": "وصف ضوء النسيج في شاشة الشارة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-04.webp",
+     "alt": "خريطة فارلوم بأسماء المناطق بالعربي",
+     "caption": "خريطة فارلوم بأسماء المناطق بالعربي",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-05.webp",
+     "alt": "وصف الحرير في شاشة المقتنيات",
+     "caption": "وصف الحرير في شاشة المقتنيات",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-06.webp",
+     "alt": "صفحة كرستكرج في سجل المخلوقات",
+     "caption": "صفحة كرستكرج في سجل المخلوقات",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-07.webp",
+     "alt": "وصف حزمة الشظايا في متجر البلدة",
+     "caption": "وصف حزمة الشظايا في متجر البلدة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-08.webp",
+     "alt": "حوار تيب وبيل مع هورنت",
+     "caption": "حوار تيب وبيل مع هورنت",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-09.webp",
+     "alt": "وصف تمثال النساجة في قائمة التذكارات",
+     "caption": "وصف تمثال النساجة في قائمة التذكارات",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-10.webp",
+     "alt": "حوار بليني خبير الدبابيس",
+     "caption": "حوار بليني خبير الدبابيس",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight-silksong/shot-11.webp",
+     "alt": "وصف يخنة توت الطحالب في الماتيريوم",
+     "caption": "وصف يخنة توت الطحالب في الماتيريوم",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "hollow-knight",
@@ -102,7 +181,7 @@
    "total_texts": 3680,
    "total_words": 44576,
    "updated_label": "تحديث 1.5.12620 + الإضافات | آخر تحديث للتعريب: 30 ديسمبر 2026",
-   "cover_local": "/images/pc/hollow-knight.svg",
+   "cover_local": "/images/pc/hollow-knight.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 13.6 MB",
@@ -111,7 +190,58 @@
      "file_size": "13.6 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/hollow-knight-v2.0.2/ArabPatch-Hollow-Knight-Arabic-v2.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/hollow-knight-v2.0.2/ArabPatch-Hollow-Knight-Arabic-v2.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/hollow-knight/shot-01.webp",
+     "alt": "القائمة العربية مع نسبة التعريب في المنتصف أسفل خروج من اللعبة.",
+     "caption": "القائمة العربية مع نسبة التعريب في المنتصف أسفل خروج من اللعبة.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-02.webp",
+     "alt": "خريطة العالم بالعربية مع مفتاح الرموز وزر العلامات.",
+     "caption": "خريطة العالم بالعربية مع مفتاح الرموز وزر العلامات.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-03.webp",
+     "alt": "قائمة السفر بين محطات الخنفساء بأسماء عربية.",
+     "caption": "قائمة السفر بين محطات الخنفساء بأسماء عربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-04.webp",
+     "alt": "خريطة مدينة الدموع بأسماء المناطق بالعربية.",
+     "caption": "خريطة مدينة الدموع بأسماء المناطق بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-05.webp",
+     "alt": "خريطة هالونيست بأسماء مناطقها بالعربية.",
+     "caption": "خريطة هالونيست بأسماء مناطقها بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-06.webp",
+     "alt": "نص النصب التذكاري للفارس الأجوف معروض بالعربية.",
+     "caption": "نص النصب التذكاري للفارس الأجوف معروض بالعربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hollow-knight/shot-07.webp",
+     "alt": "متجر إيسيلدا يعرض الريشة ووصف تحديث الخريطة بالعربية.",
+     "caption": "متجر إيسيلدا يعرض الريشة ووصف تحديث الخريطة بالعربية.",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "phantom-blade-zero",
@@ -156,7 +286,7 @@
    "total_texts": 10856,
    "total_words": 123174,
    "updated_label": "مراعاة الثقافة الصينية + تحديث v1.0304629 | آخر تحديث للتعريب: 28 نوفمبر 2026",
-   "cover_local": "/images/pc/phantom-blade-zero.svg",
+   "cover_local": "/images/pc/phantom-blade-zero.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 3.5 MB",
@@ -165,7 +295,79 @@
      "file_size": "3.5 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/phantom-blade-zero-v3.1.0/ArabPatch-Phantom-Blade-Zero-Arabic-v3.1.0.zip"
+   "download_url": "https://downloads.arabpatch.com/phantom-blade-zero-v3.1.0/ArabPatch-Phantom-Blade-Zero-Arabic-v3.1.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-01.webp",
+     "alt": "التوأم الدموي ووصف النصلين وطريقة تنفيذ سلسلة هجمات شا تشي.",
+     "caption": "التوأم الدموي ووصف النصلين وطريقة تنفيذ سلسلة هجمات شا تشي.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-02.webp",
+     "alt": "سلاح دموي وتاريخه مع سول، مع وصف حركاته في شاشة الشخصية.",
+     "caption": "سلاح دموي وتاريخه مع سول، مع وصف حركاته في شاشة الشخصية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-03.webp",
+     "alt": "كتاب المنظمة وقواعدها وتاريخ تأسيسها في الأرشيف.",
+     "caption": "كتاب المنظمة وقواعدها وتاريخ تأسيسها في الأرشيف.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-04.webp",
+     "alt": "رسالة رد على طلب للمساعدة، بنصها العربي داخل الأرشيف.",
+     "caption": "رسالة رد على طلب للمساعدة، بنصها العربي داخل الأرشيف.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-05.webp",
+     "alt": "تسو شانغ وقصته مع سول في معرض الشخصيات.",
+     "caption": "تسو شانغ وقصته مع سول في معرض الشخصيات.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-06.webp",
+     "alt": "حارس الظلال ووصف هيئته وصلته بالمنظمة وأصحاب الأقنعة.",
+     "caption": "حارس الظلال ووصف هيئته وصلته بالمنظمة وأصحاب الأقنعة.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-07.webp",
+     "alt": "إعدادات الرسوميات وخيارات DLSS مع شرحها بالعربية.",
+     "caption": "إعدادات الرسوميات وخيارات DLSS مع شرحها بالعربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-08.webp",
+     "alt": "خريطة وادي ويبينغ كريك وأسماء أدوات التنقل بالعربية.",
+     "caption": "خريطة وادي ويبينغ كريك وأسماء أدوات التنقل بالعربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-09.webp",
+     "alt": "مقتنيات وادي ويبينغ كريك مع أسماء الفئات وعدّاداتها.",
+     "caption": "مقتنيات وادي ويبينغ كريك مع أسماء الفئات وعدّاداتها.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/phantom-blade-zero/shot-10.webp",
+     "alt": "مظهر بلاك سكار (هارب) ووصف العتاد وعدّاد الأيام المتبقية.",
+     "caption": "مظهر بلاك سكار (هارب) ووصف العتاد وعدّاد الأيام المتبقية.",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "songs-of-conquest",
@@ -210,7 +412,7 @@
    "total_texts": 20058,
    "total_words": 161853,
    "updated_label": "تحديث 1.10.0 + الإضافات | آخر تحديث للتعريب: 29 ديسمبر 2026",
-   "cover_local": "/images/pc/songs-of-conquest.svg",
+   "cover_local": "/images/pc/songs-of-conquest.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 86.6 MB",
@@ -219,7 +421,93 @@
      "file_size": "86.6 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/songs-of-conquest-v2.6.0/ArabPatch-Songs-of-Conquest-Arabic-v2.6.0.zip"
+   "download_url": "https://downloads.arabpatch.com/songs-of-conquest-v2.6.0/ArabPatch-Songs-of-Conquest-Arabic-v2.6.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/songs-of-conquest/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار أناشيد الفتح وحقوق تعريب عرب باتش.",
+     "caption": "القائمة الرئيسية بشعار أناشيد الفتح وحقوق تعريب عرب باتش.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-02.webp",
+     "alt": "الحملات القصصية ونبذات الممالك الأربع.",
+     "caption": "الحملات القصصية ونبذات الممالك الأربع.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-03.webp",
+     "alt": "وصف المهمة الثالثة وخيارات الصعوبة.",
+     "caption": "وصف المهمة الثالثة وخيارات الصعوبة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-04.webp",
+     "alt": "مقدمة سردية لرحلة سيسيليا عبر الغابة.",
+     "caption": "مقدمة سردية لرحلة سيسيليا عبر الغابة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-05.webp",
+     "alt": "حوار مع كشافة لوث عن وجهة رودريك.",
+     "caption": "حوار مع كشافة لوث عن وجهة رودريك.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-06.webp",
+     "alt": "تفاصيل قوات العدو ومستوى التهديد.",
+     "caption": "تفاصيل قوات العدو ومستوى التهديد.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-07.webp",
+     "alt": "توزيع القوات وخيارات بدء المعركة.",
+     "caption": "توزيع القوات وخيارات بدء المعركة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-08.webp",
+     "alt": "إحصاءات الوحدات ووصف قدرة الحراسة أثناء القتال.",
+     "caption": "إحصاءات الوحدات ووصف قدرة الحراسة أثناء القتال.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-09.webp",
+     "alt": "كتاب التعاويذ وتأثير رؤية ضبابية ومتطلبات إلقائها.",
+     "caption": "كتاب التعاويذ وتأثير رؤية ضبابية ومتطلبات إلقائها.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-10.webp",
+     "alt": "نتيجة المعركة وأعداد القوات المفقودة.",
+     "caption": "نتيجة المعركة وأعداد القوات المفقودة.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-11.webp",
+     "alt": "تجنيد القوات وإدارة حامية المستوطنة.",
+     "caption": "تجنيد القوات وإدارة حامية المستوطنة.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/songs-of-conquest/shot-12.webp",
+     "alt": "تكلفة ترقية المستوطنة والدخل ومواقع البناء.",
+     "caption": "تكلفة ترقية المستوطنة والدخل ومواقع البناء.",
+     "w": 640,
+     "h": 358
+    }
+   ]
   },
   {
    "slug": "sea-of-stars",
@@ -262,7 +550,7 @@
    "total_texts": 11531,
    "total_words": 73319,
    "updated_label": "تحديث 3.0.60151 + الإضافات | آخر تحديث للتعريب: 30 ديسمبر 2026",
-   "cover_local": "/images/pc/sea-of-stars.svg",
+   "cover_local": "/images/pc/sea-of-stars.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 39.9 MB",
@@ -271,7 +559,86 @@
      "file_size": "39.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/sea-of-stars-v2.0.1/ArabPatch-Sea-of-Stars-Arabic-v2.0.1.zip"
+   "download_url": "https://downloads.arabpatch.com/sea-of-stars-v2.0.1/ArabPatch-Sea-of-Stars-Arabic-v2.0.1.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/sea-of-stars/shot-01.webp",
+     "alt": "شعار بحر النجوم بالخط العربي أمام القمر",
+     "caption": "شعار بحر النجوم بالخط العربي أمام القمر",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-02.webp",
+     "alt": "شاشة اختيار قائد الفريق بين زيل وڤالير",
+     "caption": "شاشة اختيار قائد الفريق بين زيل وڤالير",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-03.webp",
+     "alt": "اسم بحيرة دوكاريا بالعربية في أعلى الشاشة",
+     "caption": "اسم بحيرة دوكاريا بالعربية في أعلى الشاشة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-04.webp",
+     "alt": "حوار قروي في بحيرة دوكاريا على ثلاثة أسطر عربية",
+     "caption": "حوار قروي في بحيرة دوكاريا على ثلاثة أسطر عربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-05.webp",
+     "alt": "حوار صاحب النزل مع خياري نعم ولا",
+     "caption": "حوار صاحب النزل مع خياري نعم ولا",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-06.webp",
+     "alt": "قائمة لعبة العجلات بأربعة خيارات عربية",
+     "caption": "قائمة لعبة العجلات بأربعة خيارات عربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-07.webp",
+     "alt": "حوار قروي يصف تجربته مع لعبة العجلات",
+     "caption": "حوار قروي يصف تجربته مع لعبة العجلات",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-08.webp",
+     "alt": "قائمة الإيقاف تظهر خيارات عربية وعنوان PAUSE",
+     "caption": "قائمة الإيقاف تظهر خيارات عربية وعنوان PAUSE",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-09.webp",
+     "alt": "إرشادات الصيد بالعربية مع رسوم العوامة ومفاتيح التحكم",
+     "caption": "إرشادات الصيد بالعربية مع رسوم العوامة ومفاتيح التحكم",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-10.webp",
+     "alt": "وصف ضربة اندفاع وقائمة المهارات العربية أثناء القتال",
+     "caption": "وصف ضربة اندفاع وقائمة المهارات العربية أثناء القتال",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/sea-of-stars/shot-11.webp",
+     "alt": "إشعار الفوز يعرض 352 نقطة خبرة وعدادًا منفصلًا للمستوى التالي",
+     "caption": "إشعار الفوز يعرض 352 نقطة خبرة وعدادًا منفصلًا للمستوى التالي",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "a-hat-in-time",
@@ -316,7 +683,7 @@
    "total_texts": 3907,
    "total_words": 29855,
    "updated_label": "اخر تحديث | آخر تحديث للتعريب: 13 ديسمبر 2026",
-   "cover_local": "/images/pc/a-hat-in-time.svg",
+   "cover_local": "/images/pc/a-hat-in-time.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 264 MB",
@@ -325,7 +692,51 @@
      "file_size": "264 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/a-hat-in-time-v1.0.2/ArabPatch-A-Hat-in-Time-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/a-hat-in-time-v1.0.2/ArabPatch-A-Hat-in-Time-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/a-hat-in-time/shot-01.webp",
+     "alt": "شاشة البداية بالشعار العربي وعبارة اضغط أي زر",
+     "caption": "شاشة البداية بالشعار العربي وعبارة اضغط أي زر",
+     "w": 640,
+     "h": 356
+    },
+    {
+     "src": "/images/pc/a-hat-in-time/shot-02.webp",
+     "alt": "نافذة تنبيه عربية فوق خلفية شخصية من اللعبة",
+     "caption": "نافذة تنبيه عربية فوق خلفية شخصية من اللعبة",
+     "w": 640,
+     "h": 355
+    },
+    {
+     "src": "/images/pc/a-hat-in-time/shot-03.webp",
+     "alt": "قائمة اللعب وملف الحفظ والإعدادات بالعربية",
+     "caption": "قائمة اللعب وملف الحفظ والإعدادات بالعربية",
+     "w": 640,
+     "h": 362
+    },
+    {
+     "src": "/images/pc/a-hat-in-time/shot-04.webp",
+     "alt": "قائمة إعدادات اللعب والرسومات والصوت والإدخال بالعربية",
+     "caption": "قائمة إعدادات اللعب والرسومات والصوت والإدخال بالعربية",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/a-hat-in-time/shot-05.webp",
+     "alt": "هات كيد داخل السفينة الفضائية مع اسم المنطقة بالعربية",
+     "caption": "هات كيد داخل السفينة الفضائية مع اسم المنطقة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/a-hat-in-time/shot-06.webp",
+     "alt": "قائمة التجهيزات واسم السفينة الفضائية بالعربية",
+     "caption": "قائمة التجهيزات واسم السفينة الفضائية بالعربية",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "tabletop-tavern",
@@ -367,7 +778,7 @@
    "total_texts": 4016,
    "total_words": 25757,
    "updated_label": "تحديث 1.11.7 | آخر تحديث للتعريب: 16 نوفمبر 2026",
-   "cover_local": "/images/pc/tabletop-tavern.svg",
+   "cover_local": "/images/pc/tabletop-tavern.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 187.2 MB",
@@ -376,7 +787,86 @@
      "file_size": "187.2 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/tabletop-tavern-v2.0.0/ArabPatch-Tabletop-Tavern-Arabic-v2.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/tabletop-tavern-v2.0.0/ArabPatch-Tabletop-Tavern-Arabic-v2.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/tabletop-tavern/shot-01.webp",
+     "alt": "القائمة الرئيسية وشعارا حانة ألعاب الطاولة وصدع السحر بالعربية.",
+     "caption": "القائمة الرئيسية وشعارا حانة ألعاب الطاولة وصدع السحر بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-02.webp",
+     "alt": "مجموعة الوحدات ووصف تأثير مضاد الضخامة.",
+     "caption": "مجموعة الوحدات ووصف تأثير مضاد الضخامة.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-03.webp",
+     "alt": "شجرة الترقيات ومقدار الشهرة المكتسبة.",
+     "caption": "شجرة الترقيات ومقدار الشهرة المكتسبة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-04.webp",
+     "alt": "خيارات الرسوميات ودقة العرض ومعدل التحديث.",
+     "caption": "خيارات الرسوميات ودقة العرض ومعدل التحديث.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-05.webp",
+     "alt": "صفقة الساحرة ووصف الحدث وخيارات القرار.",
+     "caption": "صفقة الساحرة ووصف الحدث وخيارات القرار.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-06.webp",
+     "alt": "دخول البلدة وقتال الحامية ومكافآت المواجهة.",
+     "caption": "دخول البلدة وقتال الحامية ومكافآت المواجهة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-07.webp",
+     "alt": "المتجر وأسعار المعدات والمستهلكات.",
+     "caption": "المتجر وأسعار المعدات والمستهلكات.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-08.webp",
+     "alt": "تجهيز الجيش للمعركة وإحصاءات الوحدة وتأثير الضباب.",
+     "caption": "تجهيز الجيش للمعركة وإحصاءات الوحدة وتأثير الضباب.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-09.webp",
+     "alt": "نتيجة معركة وخيارات حفظ الإعادة ومشاهدتها.",
+     "caption": "نتيجة معركة وخيارات حفظ الإعادة ومشاهدتها.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-10.webp",
+     "alt": "تقرير الانتصار على الحامية وخسائر الجيش.",
+     "caption": "تقرير الانتصار على الحامية وخسائر الجيش.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/tabletop-tavern/shot-11.webp",
+     "alt": "غنائم البلدة وخيارات المعدات وتجنيد الوحدات.",
+     "caption": "غنائم البلدة وخيارات المعدات وتجنيد الوحدات.",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "cuphead",
@@ -422,7 +912,7 @@
    "total_texts": 1305,
    "total_words": 6756,
    "updated_label": "تحديث 1.3.4 + الإضافة | آخر تحديث للتعريب: 29 نوفمبر 2026",
-   "cover_local": "/images/pc/cuphead.svg",
+   "cover_local": "/images/pc/cuphead.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 8 MB",
@@ -431,7 +921,93 @@
      "file_size": "8 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/cuphead-v0.1.7/ArabPatch-Cuphead-Arabic-v0.1.7.zip"
+   "download_url": "https://downloads.arabpatch.com/cuphead-v0.1.7/ArabPatch-Cuphead-Arabic-v0.1.7.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/cuphead/shot-01.webp",
+     "alt": "التجهيز والأسلحة في رأس الكوب بالعربية",
+     "caption": "التجهيز والأسلحة في رأس الكوب بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-02.webp",
+     "alt": "عنوان مواجهة ريبي وكروكس بالعربية",
+     "caption": "عنوان مواجهة ريبي وكروكس بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-03.webp",
+     "alt": "تدريب الآنسة تشاليس بالعربية",
+     "caption": "تدريب الآنسة تشاليس بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-04.webp",
+     "alt": "حوار على جزيرة المحبرة بالعربية",
+     "caption": "حوار على جزيرة المحبرة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-05.webp",
+     "alt": "اختيار الانتقال بين الجزر بالعربية",
+     "caption": "اختيار الانتقال بين الجزر بالعربية",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/cuphead/shot-06.webp",
+     "alt": "تدريب القفز والاندفاع بالعربية",
+     "caption": "تدريب القفز والاندفاع بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-07.webp",
+     "alt": "وصف البسكويت الأثيري في قائمة الحلي",
+     "caption": "وصف البسكويت الأثيري في قائمة الحلي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-08.webp",
+     "alt": "بطاقة رأس الكوب وخيارات التجهيز",
+     "caption": "بطاقة رأس الكوب وخيارات التجهيز",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/cuphead/shot-09.webp",
+     "alt": "بطاقة مرحلة حماقات الغابة بالعربية",
+     "caption": "بطاقة مرحلة حماقات الغابة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-10.webp",
+     "alt": "متجر بوركريند مع وصف سلاح الشحنة بالعربية",
+     "caption": "متجر بوركريند مع وصف سلاح الشحنة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-11.webp",
+     "alt": "حوار الفتى بائع الصحف بالعربية",
+     "caption": "حوار الفتى بائع الصحف بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/cuphead/shot-12.webp",
+     "alt": "شاشة إضافة The Delicious Last Course مع رسالة عربية",
+     "caption": "شاشة إضافة The Delicious Last Course مع رسالة عربية",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "total-war-shogun-2-complete-edition",
@@ -477,7 +1053,7 @@
    "total_texts": 47654,
    "total_words": 508075,
    "updated_label": "دققت منها شوي | آخر تحديث للتعريب: 23 أكتوبر 2026",
-   "cover_local": "/images/pc/total-war-shogun-2-complete-edition.svg",
+   "cover_local": "/images/pc/total-war-shogun-2-complete-edition.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 22.3 MB",
@@ -486,7 +1062,72 @@
      "file_size": "22.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/total-war-shogun-2-complete-edition-v1.0.2/ArabPatch-Total-War-Shogun-2-Complete-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/total-war-shogun-2-complete-edition-v1.0.2/ArabPatch-Total-War-Shogun-2-Complete-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-01.webp",
+     "alt": "شاشة ما قبل المعركة بالعربية، مع القوات والقادة والتضاريس والمقاطعة.",
+     "caption": "شاشة ما قبل المعركة بالعربية، مع القوات والقادة والتضاريس والمقاطعة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-02.webp",
+     "alt": "تفاصيل شخصية وموسوعة ساموراي كاتانا شيمازو باللغة العربية.",
+     "caption": "تفاصيل شخصية وموسوعة ساموراي كاتانا شيمازو باللغة العربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-03.webp",
+     "alt": "شجرة إتقان الفنون ووصف خبرة السيف ومكافآتها بالعربية.",
+     "caption": "شجرة إتقان الفنون ووصف خبرة السيف ومكافآتها بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-04.webp",
+     "alt": "ملخص عشيرة شيمازو وشروط النصر والمهام والدبلوماسية بالعربية.",
+     "caption": "ملخص عشيرة شيمازو وشروط النصر والمهام والدبلوماسية بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-05.webp",
+     "alt": "سجلات عشيرة شيمازو وإحصاءات المعارك والوحدات والعملاء بالعربية.",
+     "caption": "سجلات عشيرة شيمازو وإحصاءات المعارك والوحدات والعملاء بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-06.webp",
+     "alt": "المالية والضرائب والإيرادات والمصروفات والدخل المتوقع بالعربية.",
+     "caption": "المالية والضرائب والإيرادات والمصروفات والدخل المتوقع بالعربية.",
+     "w": 640,
+     "h": 823
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-07.webp",
+     "alt": "مشهد قتال عند أسوار حصن مع رايات الوحدات وبطاقاتها.",
+     "caption": "مشهد قتال عند أسوار حصن مع رايات الوحدات وبطاقاتها.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-08.webp",
+     "alt": "شجرة إتقان الفنون، مع نافذة خبرة السيف ونصها العربي ومكافآت البحث.",
+     "caption": "شجرة إتقان الفنون، مع نافذة خبرة السيف ونصها العربي ومكافآت البحث.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/total-war-shogun-2-complete-edition/shot-09.webp",
+     "alt": "لوحة عشيرة شيمازو وشروط النصر، مع فقرة مهمة أسياد فن الكينجوتسو بالعربية.",
+     "caption": "لوحة عشيرة شيمازو وشروط النصر، مع فقرة مهمة أسياد فن الكينجوتسو بالعربية.",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "monster-train-2",
@@ -528,7 +1169,7 @@
    "total_texts": 11866,
    "total_words": 82487,
    "updated_label": "تحديث 16171 | آخر تحديث للتعريب: 16 نوفمبر 2026",
-   "cover_local": "/images/pc/monster-train-2.svg",
+   "cover_local": "/images/pc/monster-train-2.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 207.3 MB",
@@ -537,7 +1178,79 @@
      "file_size": "207.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/monster-train-2-v1.5.0/ArabPatch-Monster-Train-2-Arabic-v1.5.0.zip"
+   "download_url": "https://downloads.arabpatch.com/monster-train-2-v1.5.0/ArabPatch-Monster-Train-2-Arabic-v1.5.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/monster-train-2/shot-01.webp",
+     "alt": "شعار قطار الوحوش 2 في شاشة البداية",
+     "caption": "شعار قطار الوحوش 2 في شاشة البداية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-02.webp",
+     "alt": "معركة داخل القطار مع تلميحات العدو وأسماء البطاقات",
+     "caption": "معركة داخل القطار مع تلميحات العدو وأسماء البطاقات",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-03.webp",
+     "alt": "بطاقة جست كوز مع شرح تقدّم وبسالة",
+     "caption": "بطاقة جست كوز مع شرح تقدّم وبسالة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-04.webp",
+     "alt": "بطاقتا فيل ومضيف الدرع في كومة الاستهلاك",
+     "caption": "بطاقتا فيل ومضيف الدرع في كومة الاستهلاك",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-05.webp",
+     "alt": "كومة السحب مع بطاقة مُشعل النار وتلميح بيريجل",
+     "caption": "كومة السحب مع بطاقة مُشعل النار وتلميح بيريجل",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-06.webp",
+     "alt": "تفاصيل سيراف وتأثيرات الغضب وضعف القتال القريب",
+     "caption": "تفاصيل سيراف وتأثيرات الغضب وضعف القتال القريب",
+     "w": 640,
+     "h": 629
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-07.webp",
+     "alt": "خريطة بوابات السماء مع أسماء المحطات والتجار",
+     "caption": "خريطة بوابات السماء مع أسماء المحطات والتجار",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-08.webp",
+     "alt": "سجل البطاقات مع مرشحات العشيرة والنوع والندرة",
+     "caption": "سجل البطاقات مع مرشحات العشيرة والنوع والندرة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-09.webp",
+     "alt": "سجل التقدم ورتبة العهد ومستويات العشائر",
+     "caption": "سجل التقدم ورتبة العهد ومستويات العشائر",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/monster-train-2/shot-10.webp",
+     "alt": "إعدادات اللعبة وفيها خيار اللغة وتبويبات الصوت والرسوميات",
+     "caption": "إعدادات اللعبة وفيها خيار اللغة وتبويبات الصوت والرسوميات",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "super-mario-odyssey",
@@ -576,7 +1289,7 @@
    "total_texts": 5163,
    "total_words": 32199,
    "updated_label": "تحديث 1.4.1 | آخر تحديث للتعريب: 5 ديسمبر 2026",
-   "cover_local": "/images/pc/super-mario-odyssey.svg",
+   "cover_local": "/images/pc/super-mario-odyssey.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 1.9 MB",
@@ -585,7 +1298,51 @@
      "file_size": "1.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/super-mario-odyssey-v1.0.0/ArabPatch-Super-Mario-Odyssey-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/super-mario-odyssey-v1.0.0/ArabPatch-Super-Mario-Odyssey-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-01.webp",
+     "alt": "شاشة البداية بالعربية وخيار الوضع المساعد في سوبر ماريو أوديسي",
+     "caption": "شاشة البداية بالعربية وخيار الوضع المساعد في سوبر ماريو أوديسي",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-02.webp",
+     "alt": "باوزر وبيتش في مشهد من القصة مع حوار عربي",
+     "caption": "باوزر وبيتش في مشهد من القصة مع حوار عربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-03.webp",
+     "alt": "ماريو في مملكة القبعات مع إرشادات تحكم وقائمة وخريطة بالعربية",
+     "caption": "ماريو في مملكة القبعات مع إرشادات تحكم وقائمة وخريطة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-04.webp",
+     "alt": "قائمة إيقاف سوبر ماريو أوديسي بخيارات المتابعة والحفظ ودليل الحركات بالعربية",
+     "caption": "قائمة إيقاف سوبر ماريو أوديسي بخيارات المتابعة والحفظ ودليل الحركات بالعربية",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-05.webp",
+     "alt": "لقاء ماريو وكابي على الجسر مع فقاعة حوار عربية",
+     "caption": "لقاء ماريو وكابي على الجسر مع فقاعة حوار عربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/super-mario-odyssey/shot-06.webp",
+     "alt": "كابي يتحدث إلى ماريو مع نص عربي من سطرين",
+     "caption": "كابي يتحدث إلى ماريو مع نص عربي من سطرين",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "song-of-horror",
@@ -625,7 +1382,7 @@
    "total_texts": 13149,
    "total_words": 111790,
    "updated_label": "آخر تحديث + جميع الإضافات | آخر تحديث للتعريب: 29 نوفمبر 2026",
-   "cover_local": "/images/pc/song-of-horror.svg",
+   "cover_local": "/images/pc/song-of-horror.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 1.2 MB",
@@ -634,7 +1391,65 @@
      "file_size": "1.2 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/song-of-horror-v1.0.2/ArabPatch-Song-of-Horror-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/song-of-horror-v1.0.2/ArabPatch-Song-of-Horror-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/song-of-horror/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي لأنشودة الرعب",
+     "caption": "القائمة الرئيسية والشعار العربي لأنشودة الرعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-02.webp",
+     "alt": "إعدادات أنشودة الرعب بالعربية مع اختيار English",
+     "caption": "إعدادات أنشودة الرعب بالعربية مع اختيار English",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-03.webp",
+     "alt": "قائمة إيقاف أنشودة الرعب بالعربية",
+     "caption": "قائمة إيقاف أنشودة الرعب بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-04.webp",
+     "alt": "شاشة الحلقات العربية وملخص بداية أنشودة الرعب",
+     "caption": "شاشة الحلقات العربية وملخص بداية أنشودة الرعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-05.webp",
+     "alt": "سرد عربي في شقة دانيال بأنشودة الرعب",
+     "caption": "سرد عربي في شقة دانيال بأنشودة الرعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-06.webp",
+     "alt": "نص تفاعل عربي عن المصباح اليدوي في أنشودة الرعب",
+     "caption": "نص تفاعل عربي عن المصباح اليدوي في أنشودة الرعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-07.webp",
+     "alt": "تعليق عربي على صور دانيال وصوفي",
+     "caption": "تعليق عربي على صور دانيال وصوفي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/song-of-horror/shot-08.webp",
+     "alt": "سرد عربي أمام جريدة عن سيباستيان ب. هاشر",
+     "caption": "سرد عربي أمام جريدة عن سيباستيان ب. هاشر",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "heroes-of-might-and-magic-olden-era",
@@ -677,7 +1492,7 @@
    "total_texts": 12313,
    "total_words": 109810,
    "updated_label": "دققت شيء بسيط منها | آخر تحديث للتعريب: 28 أكتوبر 2026",
-   "cover_local": "/images/pc/heroes-of-might-and-magic-olden-era.svg",
+   "cover_local": "/images/pc/heroes-of-might-and-magic-olden-era.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 405.1 MB",
@@ -686,7 +1501,72 @@
      "file_size": "405.1 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/heroes-of-might-and-magic-olden-era-v1.0.2/ArabPatch-Heroes-of-Might-and-Magic-Olden-Era-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/heroes-of-might-and-magic-olden-era-v1.0.2/ArabPatch-Heroes-of-Might-and-Magic-Olden-Era-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-01.webp",
+     "alt": "القائمة الرئيسية العربية ورسالة الوصول المبكر",
+     "caption": "القائمة الرئيسية العربية ورسالة الوصول المبكر",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-02.webp",
+     "alt": "اختيار نمط اللعب مع أوصاف عربية",
+     "caption": "اختيار نمط اللعب مع أوصاف عربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-03.webp",
+     "alt": "اختيار نموذج الخريطة وتفاصيله بالعربية",
+     "caption": "اختيار نموذج الخريطة وتفاصيله بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-04.webp",
+     "alt": "اختيار الفصيل وشرح معبده بالعربية",
+     "caption": "اختيار الفصيل وشرح معبده بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-05.webp",
+     "alt": "اختيار البطل مع وصف القدرة بالعربية",
+     "caption": "اختيار البطل مع وصف القدرة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-06.webp",
+     "alt": "شرح الموارد ودرجة الصعوبة بالعربية",
+     "caption": "شرح الموارد ودرجة الصعوبة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-07.webp",
+     "alt": "شجرة بناء المدينة بأسماء عربية",
+     "caption": "شجرة بناء المدينة بأسماء عربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-08.webp",
+     "alt": "تلميح مبنى مع تكاليف وترقيات بالعربية",
+     "caption": "تلميح مبنى مع تكاليف وترقيات بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/heroes-of-might-and-magic-olden-era/shot-09.webp",
+     "alt": "نافذة ترقية المخلوقات وإحصاءاتها بالعربية",
+     "caption": "نافذة ترقية المخلوقات وإحصاءاتها بالعربية",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "shinobi-art-of-vengeance",
@@ -730,7 +1610,7 @@
    "total_texts": 1631,
    "total_words": 10238,
    "updated_label": "إصدار اللعبة أخر تحديث من ستيم 22016198 | آخر تحديث للتعريب: 17 نوفمبر 2026",
-   "cover_local": "/images/pc/shinobi-art-of-vengeance.svg",
+   "cover_local": "/images/pc/shinobi-art-of-vengeance.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 564.9 MB",
@@ -739,7 +1619,93 @@
      "file_size": "564.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/shinobi-art-of-vengeance-v1.0.5/ArabPatch-Shinobi-Art-of-Vengeance-Arabic-v1.0.5.zip"
+   "download_url": "https://downloads.arabpatch.com/shinobi-art-of-vengeance-v1.0.5/ArabPatch-Shinobi-Art-of-Vengeance-Arabic-v1.0.5.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-01.webp",
+     "alt": "شعار شينوبي بالعربية",
+     "caption": "شعار شينوبي بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-02.webp",
+     "alt": "القائمة الرئيسية",
+     "caption": "القائمة الرئيسية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-03.webp",
+     "alt": "تحذير الحساسية للضوء",
+     "caption": "تحذير الحساسية للضوء",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-04.webp",
+     "alt": "إعدادات اللغة",
+     "caption": "إعدادات اللغة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-05.webp",
+     "alt": "اختيار الصعوبة",
+     "caption": "اختيار الصعوبة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-06.webp",
+     "alt": "قرية أوبورو",
+     "caption": "قرية أوبورو",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-07.webp",
+     "alt": "مقدمة القصة",
+     "caption": "مقدمة القصة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-08.webp",
+     "alt": "حوار ناوكو",
+     "caption": "حوار ناوكو",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-09.webp",
+     "alt": "ناوكو وموساشي",
+     "caption": "ناوكو وموساشي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-10.webp",
+     "alt": "حديث توموي عن التدريب",
+     "caption": "حديث توموي عن التدريب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-11.webp",
+     "alt": "خريطة المراحل الإضافية",
+     "caption": "خريطة المراحل الإضافية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shinobi-art-of-vengeance/shot-12.webp",
+     "alt": "معلومات قرية أوبورو",
+     "caption": "معلومات قرية أوبورو",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "gravity-rush-2",
@@ -790,8 +1756,80 @@
    "total_texts": 20172,
    "total_words": 111549,
    "updated_label": "تحديث 1.11 + رابط البورت | آخر تحديث للتعريب: 28 ديسمبر 2026",
-   "cover_local": "/images/pc/gravity-rush-2.svg",
-   "download_url": "https://downloads.arabpatch.com/gravity-rush-2-v2.0.0/ArabPatch-Gravity-Rush-2-Arabic-v2.0.0.zip"
+   "cover_local": "/images/pc/gravity-rush-2.webp",
+   "download_url": "https://downloads.arabpatch.com/gravity-rush-2-v2.0.0/ArabPatch-Gravity-Rush-2-Arabic-v2.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/gravity-rush-2/shot-01.webp",
+     "alt": "عنوان الفصل الأول في اندفاع الجاذبية 2 بالعربية",
+     "caption": "عنوان الفصل الأول في اندفاع الجاذبية 2 بالعربية",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-02.webp",
+     "alt": "حوار ليزا وكات داخل فقاعات القصص المصورة بالعربية",
+     "caption": "حوار ليزا وكات داخل فقاعات القصص المصورة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-03.webp",
+     "alt": "سرد عربي عن عاصفة الجاذبية وعوالم الصدع",
+     "caption": "سرد عربي عن عاصفة الجاذبية وعوالم الصدع",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-04.webp",
+     "alt": "حوار عربي في مستوطنة بانغا داخل القصص المصورة",
+     "caption": "حوار عربي في مستوطنة بانغا داخل القصص المصورة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-05.webp",
+     "alt": "حوار عربي عن فقدان بدلة الجاذبية وتسديد الديون",
+     "caption": "حوار عربي عن فقدان بدلة الجاذبية وتسديد الديون",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-06.webp",
+     "alt": "اعتذار كات بالعربية داخل فقاعة الحوار",
+     "caption": "اعتذار كات بالعربية داخل فقاعة الحوار",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-07.webp",
+     "alt": "حوار كات وليزا بالعربية في بداية اللعبة",
+     "caption": "حوار كات وليزا بالعربية في بداية اللعبة",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-08.webp",
+     "alt": "نافذة معلومات ميساي بالعربية أثناء اللعب",
+     "caption": "نافذة معلومات ميساي بالعربية أثناء اللعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-09.webp",
+     "alt": "قائمة الإيقاف والمهام والخريطة بالعربية",
+     "caption": "قائمة الإيقاف والمهام والخريطة بالعربية",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/gravity-rush-2/shot-10.webp",
+     "alt": "خريطة مستوطنة بانغا وتعليمات المؤشر بالعربية",
+     "caption": "خريطة مستوطنة بانغا وتعليمات المؤشر بالعربية",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "heros-hour",
@@ -849,7 +1887,7 @@
    "total_texts": 6331,
    "total_words": 41555,
    "updated_label": "تحديث 2.8.3",
-   "cover_local": "/images/pc/heros-hour.svg",
+   "cover_local": "/images/pc/heros-hour.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 114.8 MB",
@@ -858,7 +1896,86 @@
      "file_size": "114.8 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/heros-hour-v1.0.4/ArabPatch-Heros-Hour-Arabic-v1.0.4.zip"
+   "download_url": "https://downloads.arabpatch.com/heros-hour-v1.0.4/ArabPatch-Heros-Hour-Arabic-v1.0.4.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/heros-hour/shot-01.webp",
+     "alt": "شعار ساعة البطل والقائمة الرئيسية بالعربية. — الإصدار 1.0.0.",
+     "caption": "شعار ساعة البطل والقائمة الرئيسية بالعربية. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 409
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-02.webp",
+     "alt": "صفحة النظام في الموسوعة وأسماء الأبطال والأوصاف. — الإصدار 1.0.0.",
+     "caption": "صفحة النظام في الموسوعة وأسماء الأبطال والأوصاف. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 396
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-03.webp",
+     "alt": "صفحة البرية في الموسوعة ومعلومات فصيلها. — الإصدار 1.0.0.",
+     "caption": "صفحة البرية في الموسوعة ومعلومات فصيلها. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 395
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-04.webp",
+     "alt": "صفحة الحشد في الموسوعة وأسماء الأبطال والوحدات. — الإصدار 1.0.0.",
+     "caption": "صفحة الحشد في الموسوعة وأسماء الأبطال والوحدات. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-05.webp",
+     "alt": "اختيار خريطة شد الحبل وإعداد بدء اللعبة. — الإصدار 1.0.0.",
+     "caption": "اختيار خريطة شد الحبل وإعداد بدء اللعبة. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 397
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-06.webp",
+     "alt": "اختيار الخرائط وأحجامها وأعداد اللاعبين. — الإصدار 1.0.0.",
+     "caption": "اختيار الخرائط وأحجامها وأعداد اللاعبين. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-07.webp",
+     "alt": "خريطة المغامرة ووصف منجم الكبريت. — الإصدار 1.0.0.",
+     "caption": "خريطة المغامرة ووصف منجم الكبريت. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-08.webp",
+     "alt": "شاشة المدينة ووصف دائرة الاستدعاء. — الإصدار 1.0.0.",
+     "caption": "شاشة المدينة ووصف دائرة الاستدعاء. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-09.webp",
+     "alt": "قائمة اختصارات التحكم بالعربية. — الإصدار 1.0.0.",
+     "caption": "قائمة اختصارات التحكم بالعربية. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-10.webp",
+     "alt": "معركة واختيار التعويذات من كتاب السحر. — الإصدار 1.0.0.",
+     "caption": "معركة واختيار التعويذات من كتاب السحر. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 405
+    },
+    {
+     "src": "/images/pc/heros-hour/shot-11.webp",
+     "alt": "نتائج القتال وأعداد الوحدات بعد المعركة. — الإصدار 1.0.0.",
+     "caption": "نتائج القتال وأعداد الوحدات بعد المعركة. — الإصدار 1.0.0.",
+     "w": 640,
+     "h": 397
+    }
+   ]
   },
   {
    "slug": "burning-sword-death-sun",
@@ -923,7 +2040,7 @@
    "total_texts": 2033,
    "total_words": 15165,
    "updated_label": "تحديث 0.11.1",
-   "cover_local": "/images/pc/burning-sword-death-sun.svg",
+   "cover_local": "/images/pc/burning-sword-death-sun.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 77.8 MB",
@@ -932,7 +2049,79 @@
      "file_size": "77.8 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/burning-sword-death-sun-v1.0.0/ArabPatch-Burning-Sword-Death-Sun-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/burning-sword-death-sun-v1.0.0/ArabPatch-Burning-Sword-Death-Sun-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-01.webp",
+     "alt": "الشعار العربي والقائمة الرئيسية.",
+     "caption": "الشعار العربي والقائمة الرئيسية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-02.webp",
+     "alt": "تعليمات القفز والعدو والمراوغة أثناء اللعب.",
+     "caption": "تعليمات القفز والعدو والمراوغة أثناء اللعب.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-03.webp",
+     "alt": "حوار عربي داخل المشهد.",
+     "caption": "حوار عربي داخل المشهد.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-04.webp",
+     "alt": "وصف ركلة الإعصار بالأحجام المعتمدة.",
+     "caption": "وصف ركلة الإعصار بالأحجام المعتمدة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-05.webp",
+     "alt": "وصف تقنية عاصفة الظلال؛ ما زالت تسمية Equipped ظاهرة بالإنجليزية.",
+     "caption": "وصف تقنية عاصفة الظلال؛ ما زالت تسمية Equipped ظاهرة بالإنجليزية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-06.webp",
+     "alt": "النصوص المصاحبة للمشهد الافتتاحي.",
+     "caption": "النصوص المصاحبة للمشهد الافتتاحي.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-07.webp",
+     "alt": "إعدادات اللغة والنصوص المصاحبة؛ اختر الإنجليزية لعرض التعريب.",
+     "caption": "إعدادات اللغة والنصوص المصاحبة؛ اختر الإنجليزية لعرض التعريب.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-08.webp",
+     "alt": "قائمة الإيقاف والمدونة.",
+     "caption": "قائمة الإيقاف والمدونة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-09.webp",
+     "alt": "نافذة تأكيد الخروج من اللعبة.",
+     "caption": "نافذة تأكيد الخروج من اللعبة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/burning-sword-death-sun/shot-10.webp",
+     "alt": "تحذير الحساسية للضوء بالعربية.",
+     "caption": "تحذير الحساسية للضوء بالعربية.",
+     "w": 640,
+     "h": 357
+    }
+   ]
   },
   {
    "slug": "syberia-the-world-before",
@@ -1001,7 +2190,7 @@
    "total_texts": 7428,
    "total_words": 67158,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-the-world-before.svg",
+   "cover_local": "/images/pc/syberia-the-world-before.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 1,094.3 MB",
@@ -1010,7 +2199,86 @@
      "file_size": "1,094.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/syberia-the-world-before-v1.0.0/ArabPatch-Syberia-The-World-Before-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/syberia-the-world-before-v1.0.0/ArabPatch-Syberia-The-World-Before-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-01.webp",
+     "alt": "القائمة الرئيسية وشعار سيبيريا العربي",
+     "caption": "القائمة الرئيسية وشعار سيبيريا العربي",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-02.webp",
+     "alt": "دانا في شوارع فاغن مع الأهداف العربية",
+     "caption": "دانا في شوارع فاغن مع الأهداف العربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-03.webp",
+     "alt": "صفحتان من مذكرات دانا باللغة العربية",
+     "caption": "صفحتان من مذكرات دانا باللغة العربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-04.webp",
+     "alt": "ملخص الفصل ملتفًا داخل الورقة",
+     "caption": "ملخص الفصل ملتفًا داخل الورقة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-05.webp",
+     "alt": "الأهداف الثانوية وتعليماتها بالعربية",
+     "caption": "الأهداف الثانوية وتعليماتها بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-06.webp",
+     "alt": "إعدادات التحكم وتعليمات أزرار اليد بالعربية",
+     "caption": "إعدادات التحكم وتعليمات أزرار اليد بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-07.webp",
+     "alt": "الأهداف داخل دفتر اللعبة بالعربية",
+     "caption": "الأهداف داخل دفتر اللعبة بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-08.webp",
+     "alt": "حقيبة العناصر وأسماؤها بالعربية",
+     "caption": "حقيبة العناصر وأسماؤها بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-09.webp",
+     "alt": "ترجمة حوار دانا قرب طاولة المقهى",
+     "caption": "ترجمة حوار دانا قرب طاولة المقهى",
+     "w": 640,
+     "h": 357
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-10.webp",
+     "alt": "ترجمة تعليق دانا قرب المخبز",
+     "caption": "ترجمة تعليق دانا قرب المخبز",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-the-world-before/shot-11.webp",
+     "alt": "قائمة الإيقاف المؤقت بالعربية",
+     "caption": "قائمة الإيقاف المؤقت بالعربية",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "marlow-briggs",
@@ -1063,7 +2331,7 @@
    "total_texts": 3029,
    "total_words": 12877,
    "updated_label": "تحديث آخر اصدار من ستيم",
-   "cover_local": "/images/pc/marlow-briggs.svg",
+   "cover_local": "/images/pc/marlow-briggs.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 919.1 MB",
@@ -1072,7 +2340,79 @@
      "file_size": "919.1 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/marlow-briggs-v1.0.0/ArabPatch-Marlow-Briggs-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/marlow-briggs-v1.0.0/ArabPatch-Marlow-Briggs-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/marlow-briggs/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار مارلو بريغز وقناع الموت العربي وخيارات القصة والتحديات",
+     "caption": "القائمة الرئيسية بشعار مارلو بريغز وقناع الموت العربي وخيارات القصة والتحديات",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-02.webp",
+     "alt": "صفحة طريقة اللعب بالعربية مع شرح الصحة والمانا والخبرة والأسلحة",
+     "caption": "صفحة طريقة اللعب بالعربية مع شرح الصحة والمانا والخبرة والأسلحة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-03.webp",
+     "alt": "قائمة التحديات العربية ورسالة فتح التحدي بالتقدم في القصة",
+     "caption": "قائمة التحديات العربية ورسالة فتح التحدي بالتقدم في القصة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-04.webp",
+     "alt": "شاشة تحميل حمراء بالشعار العربي وتعليمات تسريع التحميل",
+     "caption": "شاشة تحميل حمراء بالشعار العربي وتعليمات تسريع التحميل",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-05.webp",
+     "alt": "حوار هينغ لونغ مع مارلو في المكتب بترجمة عربية أسفل المشهد",
+     "caption": "حوار هينغ لونغ مع مارلو في المكتب بترجمة عربية أسفل المشهد",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-06.webp",
+     "alt": "قائمة ترقية الأسلحة والقدرات بالعربية مع نقاط الخبرة والتكلفة",
+     "caption": "قائمة ترقية الأسلحة والقدرات بالعربية مع نقاط الخبرة والتكلفة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-07.webp",
+     "alt": "مشهد مرتزقة قرب صهريج وقود مع ترجمة الحوار وتسمية المتحدث بالعربية",
+     "caption": "مشهد مرتزقة قرب صهريج وقود مع ترجمة الحوار وتسمية المتحدث بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-08.webp",
+     "alt": "مارلو يقاتل المرتزقة وتظهر تسمية اندفاع الأفعى بالعربية",
+     "caption": "مارلو يقاتل المرتزقة وتظهر تسمية اندفاع الأفعى بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-09.webp",
+     "alt": "قتال أمام الصهريج مع تنبيه نقاط الخبرة وترقية السلاح بالعربية",
+     "caption": "قتال أمام الصهريج مع تنبيه نقاط الخبرة وترقية السلاح بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/marlow-briggs/shot-10.webp",
+     "alt": "نافذة تأكيد العودة إلى القائمة الرئيسية بالعربية مع زري القبول والإلغاء",
+     "caption": "نافذة تأكيد العودة إلى القائمة الرئيسية بالعربية مع زري القبول والإلغاء",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "hyper-light-drifter",
@@ -1122,7 +2462,7 @@
    "total_texts": 221,
    "total_words": 668,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/hyper-light-drifter.svg",
+   "cover_local": "/images/pc/hyper-light-drifter.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 203.1 MB",
@@ -1131,7 +2471,58 @@
      "file_size": "203.1 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/hyper-light-drifter-v1.0.1/ArabPatch-Hyper-Light-Drifter-Arabic-v1.0.1.zip"
+   "download_url": "https://downloads.arabpatch.com/hyper-light-drifter-v1.0.1/ArabPatch-Hyper-Light-Drifter-Arabic-v1.0.1.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-01.webp",
+     "alt": "تعليمات استخدام العلاج بالعربية أثناء اللعب",
+     "caption": "تعليمات استخدام العلاج بالعربية أثناء اللعب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-02.webp",
+     "alt": "تعليمات أخذ العناصر بالضغط المطول على زر E",
+     "caption": "تعليمات أخذ العناصر بالضغط المطول على زر E",
+     "w": 640,
+     "h": 356
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-03.webp",
+     "alt": "القائمة الرئيسية بالعربية وخيار تحميل لعبة المحدد",
+     "caption": "القائمة الرئيسية بالعربية وخيار تحميل لعبة المحدد",
+     "w": 640,
+     "h": 388
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-04.webp",
+     "alt": "إعدادات الشاشة والصوت واللغة بالعربية",
+     "caption": "إعدادات الشاشة والصوت واللغة بالعربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-05.webp",
+     "alt": "أسماء أزرار تحكم Xbox ووظائفها بالعربية",
+     "caption": "أسماء أزرار تحكم Xbox ووظائفها بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-06.webp",
+     "alt": "قائمة أوضاع الصعوبة وشروط فتحها بالعربية",
+     "caption": "قائمة أوضاع الصعوبة وشروط فتحها بالعربية",
+     "w": 640,
+     "h": 402
+    },
+    {
+     "src": "/images/pc/hyper-light-drifter/shot-07.webp",
+     "alt": "شعار رحال الضوء الفائق العربي داخل اللعبة",
+     "caption": "شعار رحال الضوء الفائق العربي داخل اللعبة",
+     "w": 640,
+     "h": 390
+    }
+   ]
   },
   {
    "slug": "the-sinking-city-remastered",
@@ -1184,7 +2575,7 @@
    "total_texts": 13213,
    "total_words": 116882,
    "updated_label": "آخر تحديث + جميع الإضافات",
-   "cover_local": "/images/pc/the-sinking-city-remastered.svg",
+   "cover_local": "/images/pc/the-sinking-city-remastered.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 6.7 MB",
@@ -1193,7 +2584,72 @@
      "file_size": "6.7 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/the-sinking-city-remastered-v1.0.0/ArabPatch-The-Sinking-City-Remastered-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/the-sinking-city-remastered-v1.0.0/ArabPatch-The-Sinking-City-Remastered-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-01.webp",
+     "alt": "شاشة بداية المدينة الغارقة بالشعار العربي",
+     "caption": "شاشة بداية المدينة الغارقة بالشعار العربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-02.webp",
+     "alt": "القائمة الرئيسية العربية للمدينة الغارقة",
+     "caption": "القائمة الرئيسية العربية للمدينة الغارقة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-03.webp",
+     "alt": "إعدادات المدينة الغارقة بالعربية",
+     "caption": "إعدادات المدينة الغارقة بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-04.webp",
+     "alt": "شاشة تحميل المدينة الغارقة برسالة عربية",
+     "caption": "شاشة تحميل المدينة الغارقة برسالة عربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-05.webp",
+     "alt": "حوار عربي بين الشخصيات في المدينة الغارقة",
+     "caption": "حوار عربي بين الشخصيات في المدينة الغارقة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-06.webp",
+     "alt": "دفتر القضايا العربي في المدينة الغارقة",
+     "caption": "دفتر القضايا العربي في المدينة الغارقة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-07.webp",
+     "alt": "مخزون المدينة الغارقة مع وصف المسدس بالعربية",
+     "caption": "مخزون المدينة الغارقة مع وصف المسدس بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-08.webp",
+     "alt": "إعدادات التحكم العربية في المدينة الغارقة",
+     "caption": "إعدادات التحكم العربية في المدينة الغارقة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/the-sinking-city-remastered/shot-09.webp",
+     "alt": "صفحة المهارات العربية في المدينة الغارقة",
+     "caption": "صفحة المهارات العربية في المدينة الغارقة",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "queens-domain",
@@ -1250,7 +2706,7 @@
    "total_texts": 2265,
    "total_words": 25128,
    "updated_label": "تحديث 1.01.07",
-   "cover_local": "/images/pc/queens-domain.svg",
+   "cover_local": "/images/pc/queens-domain.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 31.9 MB",
@@ -1259,7 +2715,79 @@
      "file_size": "31.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/queens-domain-v1.0.0/ArabPatch-Queens-Domain-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/queens-domain-v1.0.0/ArabPatch-Queens-Domain-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/queens-domain/shot-01.webp",
+     "alt": "القائمة الرئيسية وشعار ديار الملكة بالعربية.",
+     "caption": "القائمة الرئيسية وشعار ديار الملكة بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-02.webp",
+     "alt": "خيارات اللغة والصوت والتحكم في قائمة الإعدادات.",
+     "caption": "خيارات اللغة والصوت والتحكم في قائمة الإعدادات.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-03.webp",
+     "alt": "واجهة اختيار ملف الحفظ.",
+     "caption": "واجهة اختيار ملف الحفظ.",
+     "w": 640,
+     "h": 396
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-04.webp",
+     "alt": "نص المقدمة بالعربية في منتصف المشهد.",
+     "caption": "نص المقدمة بالعربية في منتصف المشهد.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-05.webp",
+     "alt": "خيارات الإيقاف المؤقت أثناء المقدمة.",
+     "caption": "خيارات الإيقاف المؤقت أثناء المقدمة.",
+     "w": 640,
+     "h": 362
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-06.webp",
+     "alt": "حوار القائد إكونتا داخل اللعبة.",
+     "caption": "حوار القائد إكونتا داخل اللعبة.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-07.webp",
+     "alt": "وصف السيف القصير الصدئ في نافذة التفاصيل.",
+     "caption": "وصف السيف القصير الصدئ في نافذة التفاصيل.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-08.webp",
+     "alt": "قائمة الحالة والمخزون وأوصاف المعدات.",
+     "caption": "قائمة الحالة والمخزون وأوصاف المعدات.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-09.webp",
+     "alt": "رسالة التفاعل مع باب مغلق.",
+     "caption": "رسالة التفاعل مع باب مغلق.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/queens-domain/shot-10.webp",
+     "alt": "رسالة تأكيد الخروج والتنبيه إلى التقدم غير المحفوظ.",
+     "caption": "رسالة تأكيد الخروج والتنبيه إلى التقدم غير المحفوظ.",
+     "w": 640,
+     "h": 357
+    }
+   ]
   },
   {
    "slug": "paperhead",
@@ -1313,7 +2841,7 @@
    "total_texts": 2099,
    "total_words": 12170,
    "updated_label": "تحديث 52.1",
-   "cover_local": "/images/pc/paperhead.svg",
+   "cover_local": "/images/pc/paperhead.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 114.9 MB",
@@ -1322,7 +2850,51 @@
      "file_size": "114.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/paperhead-v1.0.0/ArabPatch-PAPERHEAD-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/paperhead-v1.0.0/ArabPatch-PAPERHEAD-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/paperhead/shot-01.webp",
+     "alt": "القائمة الرئيسية وشعار رأس ورقي بالعربية.",
+     "caption": "القائمة الرئيسية وشعار رأس ورقي بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/paperhead/shot-02.webp",
+     "alt": "إعدادات اللغة والقوائم العربية في PAPERHEAD.",
+     "caption": "إعدادات اللغة والقوائم العربية في PAPERHEAD.",
+     "w": 640,
+     "h": 421
+    },
+    {
+     "src": "/images/pc/paperhead/shot-03.webp",
+     "alt": "عنوان الفصل الأول ونصيحة اللعب وشاشة التحميل بالعربية.",
+     "caption": "عنوان الفصل الأول ونصيحة اللعب وشاشة التحميل بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/paperhead/shot-04.webp",
+     "alt": "ترجمة مشهد البداية: في أرض لا تبلغها الخرائط العادية.",
+     "caption": "ترجمة مشهد البداية: في أرض لا تبلغها الخرائط العادية.",
+     "w": 640,
+     "h": 428
+    },
+    {
+     "src": "/images/pc/paperhead/shot-05.webp",
+     "alt": "خريطة المرحلة وإرشاد تنفيذ الركلة مع اسم زر التحكم.",
+     "caption": "خريطة المرحلة وإرشاد تنفيذ الركلة مع اسم زر التحكم.",
+     "w": 640,
+     "h": 394
+    },
+    {
+     "src": "/images/pc/paperhead/shot-06.webp",
+     "alt": "إرشاد القفزة المزدوجة بالعربية أثناء اللعب.",
+     "caption": "إرشاد القفزة المزدوجة بالعربية أثناء اللعب.",
+     "w": 640,
+     "h": 395
+    }
+   ]
   },
   {
    "slug": "two-point-museum",
@@ -1385,7 +2957,7 @@
    "total_texts": 26124,
    "total_words": 179585,
    "updated_label": "تحديث 12.1.249096",
-   "cover_local": "/images/pc/two-point-museum.svg",
+   "cover_local": "/images/pc/two-point-museum.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 209.8 MB",
@@ -1394,7 +2966,51 @@
      "file_size": "209.8 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/two-point-museum-v1.0.0/ArabPatch-Two-Point-Museum-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/two-point-museum-v1.0.0/ArabPatch-Two-Point-Museum-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/two-point-museum/shot-01.webp",
+     "alt": "قائمة الإيقاف المؤقت وخيارات الحفظ والهدف الحالي بالعربية.",
+     "caption": "قائمة الإيقاف المؤقت وخيارات الحفظ والهدف الحالي بالعربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/two-point-museum/shot-02.webp",
+     "alt": "شاشة المالية تعرض الدخل والمصاريف والتبرعات وأجور الموظفين بالعربية.",
+     "caption": "شاشة المالية تعرض الدخل والمصاريف والتبرعات وأجور الموظفين بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/two-point-museum/shot-03.webp",
+     "alt": "قائمة بناء القاعات مع وصف دورة المياه والهدف الحالي بالعربية.",
+     "caption": "قائمة بناء القاعات مع وصف دورة المياه والهدف الحالي بالعربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/two-point-museum/shot-04.webp",
+     "alt": "إعدادات اللعب مع تلميح يوضح خيار عدد الشخصيات بالعربية.",
+     "caption": "إعدادات اللعب مع تلميح يوضح خيار عدد الشخصيات بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/two-point-museum/shot-05.webp",
+     "alt": "شاشة تحميل بنصيحة عربية عن الحراس وجمع التبرعات.",
+     "caption": "شاشة تحميل بنصيحة عربية عن الحراس وجمع التبرعات.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/two-point-museum/shot-06.webp",
+     "alt": "القائمة الرئيسية تعرض الحملة والبيئة التجريبية ووصف نسخة المستكشف بالعربية.",
+     "caption": "القائمة الرئيسية تعرض الحملة والبيئة التجريبية ووصف نسخة المستكشف بالعربية.",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "beyond-hanwell",
@@ -1451,7 +3067,7 @@
    "total_texts": 1992,
    "total_words": 17990,
    "updated_label": "تحديث 1.1",
-   "cover_local": "/images/pc/beyond-hanwell.svg",
+   "cover_local": "/images/pc/beyond-hanwell.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 109.5 MB",
@@ -1460,7 +3076,65 @@
      "file_size": "109.5 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/beyond-hanwell-v1.0.0/ArabPatch-Beyond-Hanwell-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/beyond-hanwell-v1.0.0/ArabPatch-Beyond-Hanwell-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/beyond-hanwell/shot-01.webp",
+     "alt": "القائمة الرئيسية بالعربية داخل محطة الأنفاق.",
+     "caption": "القائمة الرئيسية بالعربية داخل محطة الأنفاق.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-02.webp",
+     "alt": "قائمة الإيقاف المؤقت مع أزرار المتابعة والإعدادات بالعربية.",
+     "caption": "قائمة الإيقاف المؤقت مع أزرار المتابعة والإعدادات بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-03.webp",
+     "alt": "عنوان بداية الفصل «إلى مدينة الضباب» وهدف الوصول إلى وستمنستر.",
+     "caption": "عنوان بداية الفصل «إلى مدينة الضباب» وهدف الوصول إلى وستمنستر.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-04.webp",
+     "alt": "إرشاد حمل الأجسام بالعربية أثناء اللعب.",
+     "caption": "إرشاد حمل الأجسام بالعربية أثناء اللعب.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-05.webp",
+     "alt": "شرح خاصية الالتفاف السريع وطريقة تعطيلها بالعربية.",
+     "caption": "شرح خاصية الالتفاف السريع وطريقة تعطيلها بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-06.webp",
+     "alt": "واجهة الحاسوب مع البريد ولوحة التحكم بالعربية.",
+     "caption": "واجهة الحاسوب مع البريد ولوحة التحكم بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-07.webp",
+     "alt": "رسالة رفض الدخول إلى نظام الحاسوب بالعربية.",
+     "caption": "رسالة رفض الدخول إلى نظام الحاسوب بالعربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/beyond-hanwell/shot-08.webp",
+     "alt": "تحذير الصور الوامضة بالعربية عند بدء اللعبة.",
+     "caption": "تحذير الصور الوامضة بالعربية عند بدء اللعبة.",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "final-fantasy-xv",
@@ -1509,7 +3183,7 @@
    "total_texts": 52226,
    "total_words": 331126,
    "updated_label": "تحديث 1.1.605.2 + نسخة ويندوز",
-   "cover_local": "/images/pc/final-fantasy-xv.svg",
+   "cover_local": "/images/pc/final-fantasy-xv.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 190 MB",
@@ -1518,7 +3192,93 @@
      "file_size": "190 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/final-fantasy-xv-v1.0.0/ArabPatch-Final-Fantasy-XV-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/final-fantasy-xv-v1.0.0/ArabPatch-Final-Fantasy-XV-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-01.webp",
+     "alt": "نوكتس في هامرهيد مع ترجمة الحوار وإرشاد المطاعم",
+     "caption": "نوكتس في هامرهيد مع ترجمة الحوار وإرشاد المطاعم",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-02.webp",
+     "alt": "القائمة الرئيسية العربية في فاينل فانتسي XV وبيانات الفريق",
+     "caption": "القائمة الرئيسية العربية في فاينل فانتسي XV وبيانات الفريق",
+     "w": 640,
+     "h": 357
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-03.webp",
+     "alt": "خريطة فاينل فانتسي XV مع دليل رموز عربي",
+     "caption": "خريطة فاينل فانتسي XV مع دليل رموز عربي",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-04.webp",
+     "alt": "عتاد غلاديولوس ووصف القطعة باللغة العربية",
+     "caption": "عتاد غلاديولوس ووصف القطعة باللغة العربية",
+     "w": 640,
+     "h": 363
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-05.webp",
+     "alt": "واجهة مهمة محددة بوقت وهدف مطاردة بالعربية",
+     "caption": "واجهة مهمة محددة بوقت وهدف مطاردة بالعربية",
+     "w": 640,
+     "h": 357
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-06.webp",
+     "alt": "شجرة قدرات نمط الانتظار مع وصف عربي",
+     "caption": "شجرة قدرات نمط الانتظار مع وصف عربي",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-07.webp",
+     "alt": "متجر الأسلحة مع وصف عربي لنصل المحرك وسيف عريض",
+     "caption": "متجر الأسلحة مع وصف عربي لنصل المحرك وسيف عريض",
+     "w": 640,
+     "h": 363
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-08.webp",
+     "alt": "متجر الأغراض مع شرح مفعول الإكسير بالعربية",
+     "caption": "متجر الأغراض مع شرح مفعول الإكسير بالعربية",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-09.webp",
+     "alt": "ظهور مهمة الأمير المفلس وهدف استشر سيندي بالعربية",
+     "caption": "ظهور مهمة الأمير المفلس وهدف استشر سيندي بالعربية",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-10.webp",
+     "alt": "الدايمونات في شاشة تحميل مع نص عربي",
+     "caption": "الدايمونات في شاشة تحميل مع نص عربي",
+     "w": 640,
+     "h": 318
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-11.webp",
+     "alt": "شاشة تعليم التلاشي مع شرح عربي ورمز فأرة",
+     "caption": "شاشة تعليم التلاشي مع شرح عربي ورمز فأرة",
+     "w": 640,
+     "h": 364
+    },
+    {
+     "src": "/images/pc/final-fantasy-xv/shot-12.webp",
+     "alt": "شاشة تعليم الهجوم المتتابع مع رموز أزرار الحركة",
+     "caption": "شاشة تعليم الهجوم المتتابع مع رموز أزرار الحركة",
+     "w": 640,
+     "h": 362
+    }
+   ]
   },
   {
    "slug": "syberia-remastered",
@@ -1587,7 +3347,7 @@
    "total_texts": 3838,
    "total_words": 45490,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-remastered.svg",
+   "cover_local": "/images/pc/syberia-remastered.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 90.3 MB",
@@ -1596,7 +3356,93 @@
      "file_size": "90.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/syberia-remastered-v0.1.4/ArabPatch-Syberia-Remastered-Arabic-v0.1.4.zip"
+   "download_url": "https://downloads.arabpatch.com/syberia-remastered-v0.1.4/ArabPatch-Syberia-Remastered-Arabic-v0.1.4.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/syberia-remastered/shot-01.webp",
+     "alt": "القائمة الرئيسية العربية بشعار سيبيريا النسخة المحسّنة",
+     "caption": "القائمة الرئيسية العربية بشعار سيبيريا النسخة المحسّنة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-02.webp",
+     "alt": "ملفات اللعب والحفظ في واجهة سيبيريا العربية",
+     "caption": "ملفات اللعب والحفظ في واجهة سيبيريا العربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-03.webp",
+     "alt": "دفتر الأهداف بالعربي في فالديلين",
+     "caption": "دفتر الأهداف بالعربي في فالديلين",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-04.webp",
+     "alt": "رسالة مكتب مارسون ولورمونت مترجمة إلى العربية",
+     "caption": "رسالة مكتب مارسون ولورمونت مترجمة إلى العربية",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-05.webp",
+     "alt": "تفاصيل الفاكس والعنوان داخل عارض الوثائق العربي",
+     "caption": "تفاصيل الفاكس والعنوان داخل عارض الوثائق العربي",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-06.webp",
+     "alt": "حوار صاحب الفندق مع كيت ووكر بالعربي",
+     "caption": "حوار صاحب الفندق مع كيت ووكر بالعربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-07.webp",
+     "alt": "كيت ووكر تتحدث مع صاحب الفندق في فالديلين",
+     "caption": "كيت ووكر تتحدث مع صاحب الفندق في فالديلين",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-08.webp",
+     "alt": "كيت ووكر تتصل بمكتب المحاماة والترجمة العربية ظاهرة",
+     "caption": "كيت ووكر تتصل بمكتب المحاماة والترجمة العربية ظاهرة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-09.webp",
+     "alt": "شرح الحقيبة بالعربي في وسط الإطار",
+     "caption": "شرح الحقيبة بالعربي في وسط الإطار",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-10.webp",
+     "alt": "صاحب الفندق يسلّم كيت مفتاح الغرفة مع حوار عربي",
+     "caption": "صاحب الفندق يسلّم كيت مفتاح الغرفة مع حوار عربي",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-11.webp",
+     "alt": "الشارع الرئيسي في فالديلين واسمه بالعربي",
+     "caption": "الشارع الرئيسي في فالديلين واسمه بالعربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/syberia-remastered/shot-12.webp",
+     "alt": "شاشة تحميل سيبيريا بالشعار العربي للنسخة المحسّنة",
+     "caption": "شاشة تحميل سيبيريا بالشعار العربي للنسخة المحسّنة",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "syberia-2",
@@ -1649,7 +3495,7 @@
    "total_texts": 2594,
    "total_words": 18133,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-2.svg",
+   "cover_local": "/images/pc/syberia-2.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 182 MB",
@@ -1658,7 +3504,65 @@
      "file_size": "182 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/syberia-2-v1.0.0/ArabPatch-Syberia-2-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/syberia-2-v1.0.0/ArabPatch-Syberia-2-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/syberia-2/shot-01.webp",
+     "alt": "القائمة الرئيسية بالشعار العربي وحقوق التعريب",
+     "caption": "القائمة الرئيسية بالشعار العربي وحقوق التعريب",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-02.webp",
+     "alt": "إعدادات النصوص والصوت والعرض باللغة العربية",
+     "caption": "إعدادات النصوص والصوت والعرض باللغة العربية",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-03.webp",
+     "alt": "كيت ووكر في مشهد سينمائي بترجمة عربية أسفل الشاشة",
+     "caption": "كيت ووكر في مشهد سينمائي بترجمة عربية أسفل الشاشة",
+     "w": 640,
+     "h": 474
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-04.webp",
+     "alt": "كيت تتحدث عن جزيرة في المحيط مع ترجمة عربية",
+     "caption": "كيت تتحدث عن جزيرة في المحيط مع ترجمة عربية",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-05.webp",
+     "alt": "حقيبة كيت ووكر واسم الهاتف باللغة العربية",
+     "caption": "حقيبة كيت ووكر واسم الهاتف باللغة العربية",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-06.webp",
+     "alt": "قائمة إيقاف اللعب وخيارات الحفظ والتحميل بالعربية",
+     "caption": "قائمة إيقاف اللعب وخيارات الحفظ والتحميل بالعربية",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-07.webp",
+     "alt": "كيت تتفحص آلة هانس الأسطوانية وتظهر عبارتها العربية في المنتصف",
+     "caption": "كيت تتفحص آلة هانس الأسطوانية وتظهر عبارتها العربية في المنتصف",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/syberia-2/shot-08.webp",
+     "alt": "كيت ووجهان لوجه مع هانس والحوار العربي في منتصف أسفل الشاشة",
+     "caption": "كيت ووجهان لوجه مع هانس والحوار العربي في منتصف أسفل الشاشة",
+     "w": 640,
+     "h": 480
+    }
+   ]
   },
   {
    "slug": "fallen-tear-the-ascension",
@@ -1727,7 +3631,7 @@
    "total_texts": 4239,
    "total_words": 41681,
    "updated_label": "تحديث 1.0.4",
-   "cover_local": "/images/pc/fallen-tear-the-ascension.svg",
+   "cover_local": "/images/pc/fallen-tear-the-ascension.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 187.9 MB",
@@ -1736,7 +3640,58 @@
      "file_size": "187.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/fallen-tear-the-ascension-v1.0.0/ArabPatch-Fallen-Tear-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/fallen-tear-the-ascension-v1.0.0/ArabPatch-Fallen-Tear-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-01.webp",
+     "alt": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
+     "caption": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
+     "w": 640,
+     "h": 362
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-02.webp",
+     "alt": "القوائم وإعدادات اللعبة والعرض بالعربية.",
+     "caption": "القوائم وإعدادات اللعبة والعرض بالعربية.",
+     "w": 640,
+     "h": 354
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-03.webp",
+     "alt": "اختيار ملف الحفظ بعنوان في سطر واحد.",
+     "caption": "اختيار ملف الحفظ بعنوان في سطر واحد.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-04.webp",
+     "alt": "اختيار نمط اللعب ووصف صعوبته.",
+     "caption": "اختيار نمط اللعب ووصف صعوبته.",
+     "w": 640,
+     "h": 358
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-05.webp",
+     "alt": "نصيحة التحميل عن الأسلحة القديمة.",
+     "caption": "نصيحة التحميل عن الأسلحة القديمة.",
+     "w": 640,
+     "h": 339
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-06.webp",
+     "alt": "الترجمة العربية للمشهد الافتتاحي.",
+     "caption": "الترجمة العربية للمشهد الافتتاحي.",
+     "w": 640,
+     "h": 367
+    },
+    {
+     "src": "/images/pc/fallen-tear-the-ascension/shot-07.webp",
+     "alt": "تعليمات القفز أثناء اللعب.",
+     "caption": "تعليمات القفز أثناء اللعب.",
+     "w": 640,
+     "h": 362
+    }
+   ]
   },
   {
    "slug": "gravity-rush-remastered",
@@ -1794,7 +3749,7 @@
     "إصلاح أحرف شاشة الحفظ وإظهار حقوق عرب باتش بوضوح."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق عرب باتش",
-   "cover_local": "/images/pc/gravity-rush-remastered.svg",
+   "cover_local": "/images/pc/gravity-rush-remastered.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 6,187.6 MB",
@@ -1803,7 +3758,93 @@
      "file_size": "6,187.6 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/gravity-rush-remastered-v1.0.2/ArabPatch-Gravity-Rush-Remastered-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/gravity-rush-remastered-v1.0.2/ArabPatch-Gravity-Rush-Remastered-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي وحقوق عرب باتش",
+     "caption": "القائمة الرئيسية والشعار العربي وحقوق عرب باتش",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-02.webp",
+     "alt": "إعدادات الكاميرا والصوت بالعربية",
+     "caption": "إعدادات الكاميرا والصوت بالعربية",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-03.webp",
+     "alt": "شعار البداية العربي",
+     "caption": "شعار البداية العربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-04.webp",
+     "alt": "هدف المهمة في منتصف الشاشة",
+     "caption": "هدف المهمة في منتصف الشاشة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-05.webp",
+     "alt": "ترجمة الحوار أثناء المشهد",
+     "caption": "ترجمة الحوار أثناء المشهد",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-06.webp",
+     "alt": "حوار كات داخل الفقاعة",
+     "caption": "حوار كات داخل الفقاعة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-07.webp",
+     "alt": "حوار متعدد الأسطر في المنتصف",
+     "caption": "حوار متعدد الأسطر في المنتصف",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-08.webp",
+     "alt": "حوار القصة مع الحفاظ على سياق الشخصيات",
+     "caption": "حوار القصة مع الحفاظ على سياق الشخصيات",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-09.webp",
+     "alt": "نص المشهد ومؤشر الحفظ التلقائي",
+     "caption": "نص المشهد ومؤشر الحفظ التلقائي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-10.webp",
+     "alt": "حوار كات مع داستي",
+     "caption": "حوار كات مع داستي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-11.webp",
+     "alt": "تعليمات الكاميرا بالمذكر",
+     "caption": "تعليمات الكاميرا بالمذكر",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/gravity-rush-remastered/shot-12.webp",
+     "alt": "تعليمات تغيير الجاذبية",
+     "caption": "تعليمات تغيير الجاذبية",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "never-grave",
@@ -1852,7 +3893,7 @@
     "اعتماد خط Mirza Medium والشعار العربي داخل اللعبة."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي بلا قبر.",
-   "cover_local": "/images/pc/never-grave.svg",
+   "cover_local": "/images/pc/never-grave.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 364.1 MB",
@@ -1861,7 +3902,51 @@
      "file_size": "364.1 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/never-grave-v1.0.0/ArabPatch-Never-Grave-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/never-grave-v1.0.0/ArabPatch-Never-Grave-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/never-grave/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي بلا قبر.",
+     "caption": "القائمة الرئيسية والشعار العربي بلا قبر.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/never-grave/shot-02.webp",
+     "alt": "إعدادات اللعبة واختيار العربية.",
+     "caption": "إعدادات اللعبة واختيار العربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/never-grave/shot-03.webp",
+     "alt": "بيانات الحفظ وبدء مغامرة جديدة.",
+     "caption": "بيانات الحفظ وبدء مغامرة جديدة.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/never-grave/shot-04.webp",
+     "alt": "مستويات الصعوبة وأوصافها العربية.",
+     "caption": "مستويات الصعوبة وأوصافها العربية.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/never-grave/shot-05.webp",
+     "alt": "الحالة والتعاويذ والأدوات والقطع الأثرية.",
+     "caption": "الحالة والتعاويذ والأدوات والقطع الأثرية.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/never-grave/shot-06.webp",
+     "alt": "شرح الهجوم العادي واستعادة نقاط السحر.",
+     "caption": "شرح الهجوم العادي واستعادة نقاط السحر.",
+     "w": 640,
+     "h": 359
+    }
+   ]
   },
   {
    "slug": "slay-the-spire",
@@ -1926,7 +4011,7 @@
     "إضافة شعار «اقهر البرج» العربي إلى القائمة الرئيسية وشاشة الشكر."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي «اقهر البرج».",
-   "cover_local": "/images/pc/slay-the-spire.svg",
+   "cover_local": "/images/pc/slay-the-spire.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 347.4 MB",
@@ -1935,7 +4020,93 @@
      "file_size": "347.4 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/slay-the-spire-v1.0.2/ArabPatch-Slay-the-Spire-Arabic-v1.0.2.zip"
+   "download_url": "https://downloads.arabpatch.com/slay-the-spire-v1.0.2/ArabPatch-Slay-the-Spire-Arabic-v1.0.2.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/slay-the-spire/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي «اقهر البرج».",
+     "caption": "القائمة الرئيسية والشعار العربي «اقهر البرج».",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-02.webp",
+     "alt": "إعدادات التحكم واختصارات لوحة المفاتيح.",
+     "caption": "إعدادات التحكم واختصارات لوحة المفاتيح.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-03.webp",
+     "alt": "اختيار المدرع ووصف الشخصية والأثر الابتدائي.",
+     "caption": "اختيار المدرع ووصف الشخصية والأثر الابتدائي.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-04.webp",
+     "alt": "خريطة الصعود ودليل رموز الغرف.",
+     "caption": "خريطة الصعود ودليل رموز الغرف.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-05.webp",
+     "alt": "تعليمات الصد وتوقيت زواله.",
+     "caption": "تعليمات الصد وتوقيت زواله.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-06.webp",
+     "alt": "معركة فعلية مع البطاقات وشريط الطاقة.",
+     "caption": "معركة فعلية مع البطاقات وشريط الطاقة.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-07.webp",
+     "alt": "مجموعة البطاقات وأوصاف الهجوم والدفاع.",
+     "caption": "مجموعة البطاقات وأوصاف الهجوم والدفاع.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-08.webp",
+     "alt": "تفاصيل بطاقة لطمة ووصف تأثيرها.",
+     "caption": "تفاصيل بطاقة لطمة ووصف تأثيرها.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-09.webp",
+     "alt": "غنائم المعركة والذهب وإضافة البطاقات.",
+     "caption": "غنائم المعركة والذهب وإضافة البطاقات.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-10.webp",
+     "alt": "اختيار بطاقة جديدة بعد الفوز.",
+     "caption": "اختيار بطاقة جديدة بعد الفوز.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-11.webp",
+     "alt": "متجر البطاقات والآثار والجرعات.",
+     "caption": "متجر البطاقات والآثار والجرعات.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/slay-the-spire/shot-12.webp",
+     "alt": "وصف أثر فاجرا وشرح القوة.",
+     "caption": "وصف أثر فاجرا وشرح القوة.",
+     "w": 640,
+     "h": 400
+    }
+   ]
   },
   {
    "slug": "shin-chan-summer-vacation",
@@ -2008,7 +4179,7 @@
     "إضافة اسم عرب باتش والرابط في سطر مستقل بالقائمة الرئيسية، مع حفظ رقم إصدار اللعبة وأزرارها."
    ],
    "screenshot_caption": "القائمة الرئيسية العربية ونسبة التعريب",
-   "cover_local": "/images/pc/shin-chan-summer-vacation.svg",
+   "cover_local": "/images/pc/shin-chan-summer-vacation.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 314.7 MB",
@@ -2017,7 +4188,93 @@
      "file_size": "314.7 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/shin-chan-summer-vacation-v0.1.5/ArabPatch-Shin-Chan-Summer-Arabic-v0.1.5.zip"
+   "download_url": "https://downloads.arabpatch.com/shin-chan-summer-vacation-v0.1.5/ArabPatch-Shin-Chan-Summer-Arabic-v0.1.5.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-01.webp",
+     "alt": "القائمة الرئيسية العربية ونسبة التعريب",
+     "caption": "القائمة الرئيسية العربية ونسبة التعريب",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-02.webp",
+     "alt": "مشهد الوصول إلى المحطة والحوار العربي",
+     "caption": "مشهد الوصول إلى المحطة والحوار العربي",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-03.webp",
+     "alt": "حوار ميساي أثناء الرحلة",
+     "caption": "حوار ميساي أثناء الرحلة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-04.webp",
+     "alt": "حوار شينوسكي عن الكاميرا",
+     "caption": "حوار شينوسكي عن الكاميرا",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-05.webp",
+     "alt": "سرد عربي لأحداث القصة",
+     "caption": "سرد عربي لأحداث القصة",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-06.webp",
+     "alt": "ست مقارنات لأصول اللعبة من الإنجليزية إلى العربية",
+     "caption": "ست مقارنات لأصول اللعبة من الإنجليزية إلى العربية",
+     "w": 640,
+     "h": 510
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-07.webp",
+     "alt": "مقارنة صورة الغرفة الغامضة",
+     "caption": "مقارنة صورة الغرفة الغامضة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-08.webp",
+     "alt": "مقارنة تعليق الأسرة",
+     "caption": "مقارنة تعليق الأسرة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-09.webp",
+     "alt": "مقارنة صورة الموعد",
+     "caption": "مقارنة صورة الموعد",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-10.webp",
+     "alt": "مقارنة صورة الجزاء المستحق",
+     "caption": "مقارنة صورة الجزاء المستحق",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-11.webp",
+     "alt": "مقارنة خطة الهيمنة",
+     "caption": "مقارنة خطة الهيمنة",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/shin-chan-summer-vacation/shot-12.webp",
+     "alt": "مقارنة التهنئة بالقائمة الجديدة",
+     "caption": "مقارنة التهنئة بالقائمة الجديدة",
+     "w": 640,
+     "h": 360
+    }
+   ]
   },
   {
    "slug": "kingdom-rush",
@@ -2080,7 +4337,7 @@
     "الإبقاء على الخط Baloo Bhaijaan 2 والشعار العربي ضمن الحزمة."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة وأزرارها العربية.",
-   "cover_local": "/images/pc/kingdom-rush.svg",
+   "cover_local": "/images/pc/kingdom-rush.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 345.9 MB",
@@ -2089,7 +4346,86 @@
      "file_size": "345.9 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-v1.0.1/ArabPatch-Kingdom-Rush-Arabic-v1.0.1.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-v1.0.1/ArabPatch-Kingdom-Rush-Arabic-v1.0.1.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار اندفاع المملكة وأزرارها العربية.",
+     "caption": "القائمة الرئيسية بشعار اندفاع المملكة وأزرارها العربية.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-02.webp",
+     "alt": "خيارات الصعوبة ووصف كل مستوى بالعربية.",
+     "caption": "خيارات الصعوبة ووصف كل مستوى بالعربية.",
+     "w": 640,
+     "h": 397
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-03.webp",
+     "alt": "وصف ترقية التصنيع وتخفيض تكاليف قدرات المدفعية.",
+     "caption": "وصف ترقية التصنيع وتخفيض تكاليف قدرات المدفعية.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-04.webp",
+     "alt": "الموسوعة ووصف ثكنات الميليشيا وقيمها.",
+     "caption": "الموسوعة ووصف ثكنات الميليشيا وقيمها.",
+     "w": 640,
+     "h": 395
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-05.webp",
+     "alt": "الموسوعة ووصف العفريت وقيمه.",
+     "caption": "الموسوعة ووصف العفريت وقيمه.",
+     "w": 640,
+     "h": 398
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-06.webp",
+     "alt": "قاعة الأبطال ووصف مالك غضب المطرقة وقدراته.",
+     "caption": "قاعة الأبطال ووصف مالك غضب المطرقة وقدراته.",
+     "w": 640,
+     "h": 402
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-07.webp",
+     "alt": "قصة ساوثبورت وتعليمات بدء المرحلة.",
+     "caption": "قصة ساوثبورت وتعليمات بدء المرحلة.",
+     "w": 640,
+     "h": 397
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-08.webp",
+     "alt": "شرح هدف حماية الطريق وبناء الأبراج.",
+     "caption": "شرح هدف حماية الطريق وبناء الأبراج.",
+     "w": 640,
+     "h": 395
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-09.webp",
+     "alt": "خطوات بناء الأبراج واختيار موقعها.",
+     "caption": "خطوات بناء الأبراج واختيار موقعها.",
+     "w": 640,
+     "h": 404
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-10.webp",
+     "alt": "وصف ثكنات الميليشيا داخل ساحة المعركة.",
+     "caption": "وصف ثكنات الميليشيا داخل ساحة المعركة.",
+     "w": 640,
+     "h": 398
+    },
+    {
+     "src": "/images/pc/kingdom-rush/shot-11.webp",
+     "alt": "بطاقة عدو جديد تعرض اسم العفريت ووصفه وصفاته.",
+     "caption": "بطاقة عدو جديد تعرض اسم العفريت ووصفه وصفاته.",
+     "w": 640,
+     "h": 392
+    }
+   ]
   },
   {
    "slug": "back-to-the-dawn",
@@ -2140,7 +4476,7 @@
     "إصلاح اتجاه العربية وترتيب الأسطر والرموز وظهور عناوين البداية والإعدادات."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "cover_local": "/images/pc/back-to-the-dawn.svg",
+   "cover_local": "/images/pc/back-to-the-dawn.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 178.5 MB",
@@ -2149,7 +4485,93 @@
      "file_size": "178.5 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/back-to-the-dawn-v1.0.0/ArabPatch-Back-To-The-Dawn-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/back-to-the-dawn-v1.0.0/ArabPatch-Back-To-The-Dawn-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "w": 640,
+     "h": 398
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-02.webp",
+     "alt": "إعدادات اللعبة واختيار اللغة العربية.",
+     "caption": "إعدادات اللعبة واختيار اللغة العربية.",
+     "w": 640,
+     "h": 396
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-03.webp",
+     "alt": "اختيار الشخصية وقراءة خلفية توماس وبوب.",
+     "caption": "اختيار الشخصية وقراءة خلفية توماس وبوب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-04.webp",
+     "alt": "اختيار ماضي الشخصية ووصف القدرات والتخصصات.",
+     "caption": "اختيار ماضي الشخصية ووصف القدرات والتخصصات.",
+     "w": 640,
+     "h": 394
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-05.webp",
+     "alt": "اختيار وضع اللعب وقراءة اختلاف مستويات الصعوبة.",
+     "caption": "اختيار وضع اللعب وقراءة اختلاف مستويات الصعوبة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-06.webp",
+     "alt": "الجملة الافتتاحية مترجمة إلى العربية.",
+     "caption": "الجملة الافتتاحية مترجمة إلى العربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-07.webp",
+     "alt": "حوارات مقدمة القصة داخل لوحات المشهد المصور.",
+     "caption": "حوارات مقدمة القصة داخل لوحات المشهد المصور.",
+     "w": 640,
+     "h": 400
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-08.webp",
+     "alt": "الحوار مع أحد سكان ضفة النهر.",
+     "caption": "الحوار مع أحد سكان ضفة النهر.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-09.webp",
+     "alt": "متابعة التحقيق والحوار عن مصنع الكيميائيات.",
+     "caption": "متابعة التحقيق والحوار عن مصنع الكيميائيات.",
+     "w": 640,
+     "h": 398
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-10.webp",
+     "alt": "الترجمة العربية لحوار التقرير التلفزيوني أسفل الشاشة.",
+     "caption": "الترجمة العربية لحوار التقرير التلفزيوني أسفل الشاشة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-11.webp",
+     "alt": "نافذة حوار عربية متعددة الأسطر أثناء اللعب.",
+     "caption": "نافذة حوار عربية متعددة الأسطر أثناء اللعب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/back-to-the-dawn/shot-12.webp",
+     "alt": "خيارات الرد بالعربية أثناء الحوار.",
+     "caption": "خيارات الرد بالعربية أثناء الحوار.",
+     "w": 640,
+     "h": 396
+    }
+   ]
   },
   {
    "slug": "iron-marines-invasion",
@@ -2210,7 +4632,7 @@
     "تضمين 29 صياغة منقحة إضافية مع المحافظة على شروط اللعب والأرقام."
    ],
    "screenshot_caption": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
-   "cover_local": "/images/pc/iron-marines-invasion.svg",
+   "cover_local": "/images/pc/iron-marines-invasion.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 75.3 MB",
@@ -2219,7 +4641,58 @@
      "file_size": "75.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/iron-marines-invasion-v1.0.0/ArabPatch-Iron-Marines-Invasion-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/iron-marines-invasion-v1.0.0/ArabPatch-Iron-Marines-Invasion-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-01.webp",
+     "alt": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
+     "caption": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-02.webp",
+     "alt": "القصة المصورة وحوارات بداية المغامرة بالعربية.",
+     "caption": "القصة المصورة وحوارات بداية المغامرة بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-03.webp",
+     "alt": "شرح المهمة والهدف الحالي باتجاه قراءة عربي.",
+     "caption": "شرح المهمة والهدف الحالي باتجاه قراءة عربي.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-04.webp",
+     "alt": "تلميح التحكم والحركة والهجوم في شاشة التحميل.",
+     "caption": "تلميح التحكم والحركة والهجوم في شاشة التحميل.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-05.webp",
+     "alt": "وصف مخزونات الإيثيريوم والمهارات بمحاذاة عربية.",
+     "caption": "وصف مخزونات الإيثيريوم والمهارات بمحاذاة عربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-06.webp",
+     "alt": "وصف وحدة رينجر وخيارات تجنيد الفرق أثناء اللعب.",
+     "caption": "وصف وحدة رينجر وخيارات تجنيد الفرق أثناء اللعب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines-invasion/shot-07.webp",
+     "alt": "شرح خانات نقاط القيادة وعدد الفرق المتاحة.",
+     "caption": "شرح خانات نقاط القيادة وعدد الفرق المتاحة.",
+     "w": 640,
+     "h": 399
+    }
+   ]
   },
   {
    "slug": "iron-marines",
@@ -2288,7 +4761,7 @@
     "يتضمن 27 تعديلًا نصيًا من التنقيح العميق، مع بقاء وظائف اللعب وقيمه وشروطه."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "cover_local": "/images/pc/iron-marines.svg",
+   "cover_local": "/images/pc/iron-marines.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 17.5 MB",
@@ -2297,7 +4770,72 @@
      "file_size": "17.5 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/iron-marines-v1.0.0/ArabPatch-Iron-Marines-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/iron-marines-v1.0.0/ArabPatch-Iron-Marines-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/iron-marines/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-02.webp",
+     "alt": "وصف رأس قضمة الصقيع الحربي في المستودع بأسطر تبدأ من اليمين.",
+     "caption": "وصف رأس قضمة الصقيع الحربي في المستودع بأسطر تبدأ من اليمين.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-03.webp",
+     "alt": "الإنجازات وأهدافها ومكافآتها بالعربية.",
+     "caption": "الإنجازات وأهدافها ومكافآتها بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-04.webp",
+     "alt": "اختيار مستوى الصعوبة مع بقاء النصوص الوسطية في مواضعها.",
+     "caption": "اختيار مستوى الصعوبة مع بقاء النصوص الوسطية في مواضعها.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-05.webp",
+     "alt": "إحاطة المهمة الأولى وهدفها بالعربية.",
+     "caption": "إحاطة المهمة الأولى وهدفها بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-06.webp",
+     "alt": "وصف جندي الاستطلاع أثناء اختيار الفرقة في المعركة.",
+     "caption": "وصف جندي الاستطلاع أثناء اختيار الفرقة في المعركة.",
+     "w": 640,
+     "h": 401
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-07.webp",
+     "alt": "بطاقة التعريف بجندي الاستطلاع وقدراته.",
+     "caption": "بطاقة التعريف بجندي الاستطلاع وقدراته.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-08.webp",
+     "alt": "بطاقة أحد الأعداء ووصف سلاحه ودرجة تهديده.",
+     "caption": "بطاقة أحد الأعداء ووصف سلاحه ودرجة تهديده.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/iron-marines/shot-09.webp",
+     "alt": "وصف الدفاع المتفوق وتطويرات قدرة تاغينز.",
+     "caption": "وصف الدفاع المتفوق وتطويرات قدرة تاغينز.",
+     "w": 640,
+     "h": 399
+    }
+   ]
   },
   {
    "slug": "kingdom-rush-alliance",
@@ -2359,7 +4897,7 @@
     "تجهيز ملف التركيب اليدوي وتعليماته وصفحة التعريب؛ ملفات التشغيل مطابقة للنسخة 1.1.2 المعتمدة."
    ],
    "screenshot_caption": "وصف الرماة الملكيين وقيم الضرر والمدى بالعربية.",
-   "cover_local": "/images/pc/kingdom-rush-alliance.svg",
+   "cover_local": "/images/pc/kingdom-rush-alliance.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 1,545.3 MB",
@@ -2368,7 +4906,51 @@
      "file_size": "1,545.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-alliance-v1.1.3/ArabPatch-Kingdom-Rush-Alliance-Arabic-v1.1.3.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-alliance-v1.1.3/ArabPatch-Kingdom-Rush-Alliance-Arabic-v1.1.3.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-01.webp",
+     "alt": "وصف الرماة الملكيين وقيم الضرر والمدى بالعربية.",
+     "caption": "وصف الرماة الملكيين وقيم الضرر والمدى بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-02.webp",
+     "alt": "القائمة الرئيسية بالشعار العربي وخيارات البدء والخروج.",
+     "caption": "القائمة الرئيسية بالشعار العربي وخيارات البدء والخروج.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-03.webp",
+     "alt": "تعليمات استدعاء الموجة ومعلومات العدو القادم.",
+     "caption": "تعليمات استدعاء الموجة ومعلومات العدو القادم.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-04.webp",
+     "alt": "اختيار مستوى الصعوبة مع وصف كل نمط.",
+     "caption": "اختيار مستوى الصعوبة مع وصف كل نمط.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-05.webp",
+     "alt": "قصة المرحلة الأولى ووصفها بالعربية.",
+     "caption": "قصة المرحلة الأولى ووصفها بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-alliance/shot-06.webp",
+     "alt": "المشهد الافتتاحي والنصوص داخل اللوحات القصصية.",
+     "caption": "المشهد الافتتاحي والنصوص داخل اللوحات القصصية.",
+     "w": 640,
+     "h": 401
+    }
+   ]
   },
   {
    "slug": "legends-of-kingdom-rush",
@@ -2418,7 +5000,7 @@
     "إصلاح اتصال الحروف العربية وحدود رسمها في النصوص."
    ],
    "screenshot_caption": "القائمة الرئيسية بالشعار العربي وأزرار البدء وفريق العمل.",
-   "cover_local": "/images/pc/legends-of-kingdom-rush.svg",
+   "cover_local": "/images/pc/legends-of-kingdom-rush.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 507 MB",
@@ -2427,7 +5009,72 @@
      "file_size": "507 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/legends-of-kingdom-rush-v1.0.0/ArabPatch-Legends-of-Kingdom-Rush-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/legends-of-kingdom-rush-v1.0.0/ArabPatch-Legends-of-Kingdom-Rush-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-01.webp",
+     "alt": "القائمة الرئيسية بالشعار العربي وأزرار البدء وفريق العمل.",
+     "caption": "القائمة الرئيسية بالشعار العربي وأزرار البدء وفريق العمل.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-02.webp",
+     "alt": "اختيار العربية مع بقاء أسماء اللغات الأخرى بلغاتها الأصلية.",
+     "caption": "اختيار العربية مع بقاء أسماء اللغات الأخرى بلغاتها الأصلية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-03.webp",
+     "alt": "اختيار الصعوبة ووصف كل نمط بالعربية.",
+     "caption": "اختيار الصعوبة ووصف كل نمط بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-04.webp",
+     "alt": "المشهد الافتتاحي في صفحات القصة المصورة.",
+     "caption": "المشهد الافتتاحي في صفحات القصة المصورة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-05.webp",
+     "alt": "الحوار داخل ساحة القتال.",
+     "caption": "الحوار داخل ساحة القتال.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-06.webp",
+     "alt": "تعليمات الحركة والاقتراب من العدو.",
+     "caption": "تعليمات الحركة والاقتراب من العدو.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-07.webp",
+     "alt": "شرح الدرع والصحة وشروط انتهاء القتال.",
+     "caption": "شرح الدرع والصحة وشروط انتهاء القتال.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-08.webp",
+     "alt": "شاشة الانتصار بالشعار العربي.",
+     "caption": "شاشة الانتصار بالشعار العربي.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/legends-of-kingdom-rush/shot-09.webp",
+     "alt": "نتائج المعركة والمكافآت.",
+     "caption": "نتائج المعركة والمكافآت.",
+     "w": 640,
+     "h": 399
+    }
+   ]
   },
   {
    "slug": "kingdom-rush-vengeance",
@@ -2486,7 +5133,7 @@
     "تضمين التنقيح النصي المعتمد وخط Baloo Bhaijaan 2 والشعار العربي."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة: الانتقام والأزرار العربية.",
-   "cover_local": "/images/pc/kingdom-rush-vengeance.svg",
+   "cover_local": "/images/pc/kingdom-rush-vengeance.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 95.7 MB",
@@ -2495,7 +5142,93 @@
      "file_size": "95.7 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-vengeance-v1.0.4/ArabPatch-Kingdom-Rush-Vengeance-Arabic-v1.0.4.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-vengeance-v1.0.4/ArabPatch-Kingdom-Rush-Vengeance-Arabic-v1.0.4.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار اندفاع المملكة: الانتقام والأزرار العربية.",
+     "caption": "القائمة الرئيسية بشعار اندفاع المملكة: الانتقام والأزرار العربية.",
+     "w": 640,
+     "h": 388
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-02.webp",
+     "alt": "نصيحة عربية عن إصابة الأعداء الطائرين أثناء تحميل المرحلة.",
+     "caption": "نصيحة عربية عن إصابة الأعداء الطائرين أثناء تحميل المرحلة.",
+     "w": 640,
+     "h": 388
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-03.webp",
+     "alt": "قاعة الأبطال وإرشادات اختيار البطل وتحسين قدراته.",
+     "caption": "قاعة الأبطال وإرشادات اختيار البطل وتحسين قدراته.",
+     "w": 640,
+     "h": 360
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-04.webp",
+     "alt": "قاعة الأبراج ووصف رماة الظلال وقدرات البرج.",
+     "caption": "قاعة الأبراج ووصف رماة الظلال وقدرات البرج.",
+     "w": 640,
+     "h": 357
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-05.webp",
+     "alt": "شرح ترقية الحراس الشيطانيين داخل شجرة الترقيات.",
+     "caption": "شرح ترقية الحراس الشيطانيين داخل شجرة الترقيات.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-06.webp",
+     "alt": "الموسوعة ووصف وكر محاربي الأورك وقيمه وقدراته.",
+     "caption": "الموسوعة ووصف وكر محاربي الأورك وقيمه وقدراته.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-07.webp",
+     "alt": "مستويات الصعوبة وأوصافها بالعربية.",
+     "caption": "مستويات الصعوبة وأوصافها بالعربية.",
+     "w": 640,
+     "h": 363
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-08.webp",
+     "alt": "قصة برج فيزنان قبل بدء المرحلة.",
+     "caption": "قصة برج فيزنان قبل بدء المرحلة.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-09.webp",
+     "alt": "المقدمة المصورة وفقاعات الحوار العربية.",
+     "caption": "المقدمة المصورة وفقاعات الحوار العربية.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-10.webp",
+     "alt": "وصف برج رماة الظلال وأرقامه داخل المعركة.",
+     "caption": "وصف برج رماة الظلال وأرقامه داخل المعركة.",
+     "w": 640,
+     "h": 361
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-11.webp",
+     "alt": "تنبيه استدعاء التعزيزات ووصف القدرة ومدة انتظارها.",
+     "caption": "تنبيه استدعاء التعزيزات ووصف القدرة ومدة انتظارها.",
+     "w": 640,
+     "h": 359
+    },
+    {
+     "src": "/images/pc/kingdom-rush-vengeance/shot-12.webp",
+     "alt": "تنبيه الضربة الساحقة بعنوان وسطي ووصف من اليمين ومدة انتظار 70 ثانية.",
+     "caption": "تنبيه الضربة الساحقة بعنوان وسطي ووصف من اليمين ومدة انتظار 70 ثانية.",
+     "w": 640,
+     "h": 354
+    }
+   ]
   },
   {
    "slug": "kingdom-rush-genesis",
@@ -2562,7 +5295,7 @@
     "تقليل تباعد الأسطر العربية إلى فراغ خفيف محسوب بين كل سطر والذي يليه، مع حفظ فواصل الفقرات."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "cover_local": "/images/pc/kingdom-rush-genesis.svg",
+   "cover_local": "/images/pc/kingdom-rush-genesis.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 1,257.7 MB",
@@ -2571,7 +5304,79 @@
      "file_size": "1,257.7 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-genesis-v1.0.1/ArabPatch-Kingdom-Rush-Genesis-Arabic-v1.0.1.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-genesis-v1.0.1/ArabPatch-Kingdom-Rush-Genesis-Arabic-v1.0.1.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-01.webp",
+     "alt": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-02.webp",
+     "alt": "اختيار العربية من قائمة لغة اللعبة.",
+     "caption": "اختيار العربية من قائمة لغة اللعبة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-03.webp",
+     "alt": "قصة قلعة لينيريا، مع بداية الأسطر من اليمين وتباعدها.",
+     "caption": "قصة قلعة لينيريا، مع بداية الأسطر من اليمين وتباعدها.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-04.webp",
+     "alt": "الحوارات والسرد بالعربية داخل القصص المصورة.",
+     "caption": "الحوارات والسرد بالعربية داخل القصص المصورة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-05.webp",
+     "alt": "وصف المنجنيق الملكي وقيمه أثناء بناء الأبراج.",
+     "caption": "وصف المنجنيق الملكي وقيمه أثناء بناء الأبراج.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-06.webp",
+     "alt": "شرح استدعاء التعزيزات واستخدامها لإعاقة الأعداء.",
+     "caption": "شرح استدعاء التعزيزات واستخدامها لإعاقة الأعداء.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-07.webp",
+     "alt": "بطاقة معلومات اللص ووصفه بالعربية.",
+     "caption": "بطاقة معلومات اللص ووصفه بالعربية.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-08.webp",
+     "alt": "إرشادات اختيار البطل وتحريكه وعرض مستواه وصحته.",
+     "caption": "إرشادات اختيار البطل وتحريكه وعرض مستواه وصحته.",
+     "w": 640,
+     "h": 401
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-09.webp",
+     "alt": "شاشة الانتصار بالعربية بعد انتهاء المعركة.",
+     "caption": "شاشة الانتصار بالعربية بعد انتهاء المعركة.",
+     "w": 640,
+     "h": 399
+    },
+    {
+     "src": "/images/pc/kingdom-rush-genesis/shot-10.webp",
+     "alt": "جيرالد يحذر الملك من مستقبل المملكة في القصة المصورة.",
+     "caption": "جيرالد يحذر الملك من مستقبل المملكة في القصة المصورة.",
+     "w": 640,
+     "h": 399
+    }
+   ]
   },
   {
    "slug": "kingdom-rush-origins",
@@ -2633,7 +5438,7 @@
     "حزمة تركيب مختصرة تضم ملفات التعريب المطلوبة وتعليمات التركيب والإزالة."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي",
-   "cover_local": "/images/pc/kingdom-rush-origins.svg",
+   "cover_local": "/images/pc/kingdom-rush-origins.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 492.3 MB",
@@ -2642,7 +5447,86 @@
      "file_size": "492.3 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-origins-v1.0.0/ArabPatch-Kingdom-Rush-Origins-Arabic-v1.0.0.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-origins-v1.0.0/ArabPatch-Kingdom-Rush-Origins-Arabic-v1.0.0.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار اندفاع المملكة: الأصول وأزرار عربية.",
+     "caption": "القائمة الرئيسية بشعار اندفاع المملكة: الأصول وأزرار عربية.",
+     "w": 640,
+     "h": 478
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-02.webp",
+     "alt": "خيارات الصعوبة وأوصافها بالعربية من سهل إلى مستحيل.",
+     "caption": "خيارات الصعوبة وأوصافها بالعربية من سهل إلى مستحيل.",
+     "w": 640,
+     "h": 478
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-03.webp",
+     "alt": "شاشة الترقيات مع وصف العاصفة الرعدية بالعربية.",
+     "caption": "شاشة الترقيات مع وصف العاصفة الرعدية بالعربية.",
+     "w": 640,
+     "h": 484
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-04.webp",
+     "alt": "وصف ثكنات المدافعين وإحصاءاتها في موسوعة الأبراج.",
+     "caption": "وصف ثكنات المدافعين وإحصاءاتها في موسوعة الأبراج.",
+     "w": 640,
+     "h": 481
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-05.webp",
+     "alt": "صفحة غنول الناهب ووصفه وإحصاءاته بالعربية.",
+     "caption": "صفحة غنول الناهب ووصفه وإحصاءاته بالعربية.",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-06.webp",
+     "alt": "صفحة الغربان الرمادية مع سرد المهمة وهدفها بالعربية.",
+     "caption": "صفحة الغربان الرمادية مع سرد المهمة وهدفها بالعربية.",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-07.webp",
+     "alt": "شرح الهدف واعتراض الأعداء وبناء الدفاعات داخل اللعب.",
+     "caption": "شرح الهدف واعتراض الأعداء وبناء الدفاعات داخل اللعب.",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-08.webp",
+     "alt": "الشرح المصور لاختيار البرج وبنائه على الطريق.",
+     "caption": "الشرح المصور لاختيار البرج وبنائه على الطريق.",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-09.webp",
+     "alt": "نافذة منصة الغموض تعرض الوصف والإحصاءات بالعربية.",
+     "caption": "نافذة منصة الغموض تعرض الوصف والإحصاءات بالعربية.",
+     "w": 640,
+     "h": 489
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-10.webp",
+     "alt": "بطاقة غنول الناهب داخل المعركة بوصف عربي.",
+     "caption": "بطاقة غنول الناهب داخل المعركة بوصف عربي.",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/kingdom-rush-origins/shot-11.webp",
+     "alt": "مقاطع من القصة المصورة مع حوارات عربية.",
+     "caption": "مقاطع من القصة المصورة مع حوارات عربية.",
+     "w": 640,
+     "h": 479
+    }
+   ]
   },
   {
    "slug": "kingdom-rush-frontiers",
@@ -2703,7 +5587,7 @@
     "تجهيز بيانات البحث الكاملة وصفحة اللعبة والصور وملفات التركيب اليدوي في ملف نشر واحد."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة: التخوم العربي.",
-   "cover_local": "/images/pc/kingdom-rush-frontiers.svg",
+   "cover_local": "/images/pc/kingdom-rush-frontiers.webp",
    "download_links": [
     {
      "label": "ملفات التركيب اليدوي — 436.8 MB",
@@ -2712,9 +5596,90 @@
      "file_size": "436.8 MB"
     }
    ],
-   "download_url": "https://downloads.arabpatch.com/kingdom-rush-frontiers-v1.0.1/ArabPatch-Kingdom-Rush-Frontiers-Arabic-v1.0.1.zip"
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-frontiers-v1.0.1/ArabPatch-Kingdom-Rush-Frontiers-Arabic-v1.0.1.zip",
+   "screenshots_local": [
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-01.webp",
+     "alt": "القائمة الرئيسية بشعار اندفاع المملكة: التخوم العربي.",
+     "caption": "القائمة الرئيسية بشعار اندفاع المملكة: التخوم العربي.",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-02.webp",
+     "alt": "اختيار مستوى الصعوبة مع وصف خيارات اللعب بالعربية.",
+     "caption": "اختيار مستوى الصعوبة مع وصف خيارات اللعب بالعربية.",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-03.webp",
+     "alt": "الموسوعة ووصف برج القاذفين مع قيم الضرر والمدى.",
+     "caption": "الموسوعة ووصف برج القاذفين مع قيم الضرر والمدى.",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-04.webp",
+     "alt": "نافذة الترقيات ووصف تأثير نيران الجحيم ومدته.",
+     "caption": "نافذة الترقيات ووصف تأثير نيران الجحيم ومدته.",
+     "w": 640,
+     "h": 482
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-05.webp",
+     "alt": "قاعة الأبطال ووصف أسلوب الأفعى للبطل كوتساو.",
+     "caption": "قاعة الأبطال ووصف أسلوب الأفعى للبطل كوتساو.",
+     "w": 640,
+     "h": 476
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-06.webp",
+     "alt": "المتجر ووصف عصا التجميد بالعربية.",
+     "caption": "المتجر ووصف عصا التجميد بالعربية.",
+     "w": 640,
+     "h": 477
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-07.webp",
+     "alt": "المقدمة المصورة مع فقاعات الحوار بالعربية.",
+     "caption": "المقدمة المصورة مع فقاعات الحوار بالعربية.",
+     "w": 640,
+     "h": 481
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-08.webp",
+     "alt": "التعليمات الأولى وشرح هدف حماية الأرض وبناء الأبراج.",
+     "caption": "التعليمات الأولى وشرح هدف حماية الأرض وبناء الأبراج.",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-09.webp",
+     "alt": "شرح أنواع الأبراج الأساسية ووظيفة كل نوع.",
+     "caption": "شرح أنواع الأبراج الأساسية ووظيفة كل نوع.",
+     "w": 640,
+     "h": 479
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-10.webp",
+     "alt": "وصف قاذف الأقزام وقيمه في ساحة المعركة.",
+     "caption": "وصف قاذف الأقزام وقيمه في ساحة المعركة.",
+     "w": 640,
+     "h": 480
+    },
+    {
+     "src": "/images/pc/kingdom-rush-frontiers/shot-11.webp",
+     "alt": "بطاقة عدو بلطجي الصحراء ووصفه وصفاته بالعربية.",
+     "caption": "بطاقة عدو بلطجي الصحراء ووصفه وصفاته بالعربية.",
+     "w": 640,
+     "h": 478
+    }
+   ]
   }
  ],
  "download_links_fetched_at": "2026-12-30",
- "download_links_count": 43
+ "download_links_count": 43,
+ "images_fetched_at": "2026-12-30",
+ "images_source": "arabpatch.com (stored locally)"
 }

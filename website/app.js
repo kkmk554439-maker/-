@@ -340,7 +340,8 @@ window.APP = {
     const jumpSearch = (val) => {
       const targetInput = document.getElementById("search-input")
         || document.getElementById("fps-search")
-        || document.getElementById("cheats-search");
+        || document.getElementById("cheats-search")
+        || document.getElementById("pc-search");
       if (targetInput) {
         targetInput.value = val;
         targetInput.dispatchEvent(new Event("input", { bubbles: true }));
@@ -385,8 +386,10 @@ window.APP = {
     document.querySelectorAll("[data-open-request]").forEach((el) => {
       el.addEventListener("click", (e) => {
         e.preventDefault();
+        const wasDrawer = this.modalStack.some((m) => m.id === "side-drawer");
         closeDrawer();
-        this.openRequestModal({ type: el.getAttribute("data-open-request") || "request" });
+        const openReq = () => this.openRequestModal({ type: el.getAttribute("data-open-request") || "request" });
+        if (wasDrawer) setTimeout(openReq, 350); else openReq();
       });
     });
 
@@ -840,6 +843,8 @@ window.APP = {
       p.className = "muted";
       p.textContent = this.games.length ? window.I18N.t("noResults") : window.I18N.t("noPublishedGames");
       grid.appendChild(p);
+      const lm0 = document.getElementById("games-load-more-wrap");
+      if (lm0) lm0.textContent = "";
       return;
     }
 

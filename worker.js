@@ -416,7 +416,7 @@ function withSecurityHeaders(response) {
   if (!headers.has("Strict-Transport-Security")) headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
   if (!headers.has("Cross-Origin-Opener-Policy")) headers.set("Cross-Origin-Opener-Policy", "same-origin");
   if ((headers.get("Content-Type") || "").includes("text/html") && !headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com; frame-src https://*.hokmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com https://*.klmmnd.com; frame-src https://*.hokmnd.com https://*.klmmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
   }
   return new Response(response.body, {
     status: response.status,
@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230l" />
+  <link rel="stylesheet" href="/style.css?v=20261230n" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -570,11 +570,16 @@ function patchPageHtml(g, catalogIds, allGames) {
           <details class="static-menu">
             <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
             <nav class="static-menu-panel" aria-label="قائمة التنقل">
-              <a href="/">الرئيسية والتعريبات</a>
+              <a href="/">الرئيسية</a>
+              <a href="/#rail-ps5">تعريبات PS5</a>
+              <a href="/#rail-ps4">تعريبات PS4</a>
               <a href="/pc">تعريبات PC</a>
-              <a href="/fps">رفع الفريمات</a>
+              <a href="/#catalog">كل التعريبات</a>
+              <a href="/fps">باتشات الأداء 60FPS</a>
               <a href="/cheats">شفرات HEN</a>
               <a href="/guides">دليل التركيب</a>
+              <a href="/#community">الشات والمجتمع</a>
+              <a href="/?request=1">طلب تعريب / إبلاغ عن رابط</a>
               <a href="/about">من نحن</a>
             </nav>
           </details>
@@ -582,8 +587,8 @@ function patchPageHtml(g, catalogIds, allGames) {
         </div>
         <nav class="main-nav" aria-label="التنقل الرئيسي">
           <a class="nav-link" href="/">الرئيسية</a>
-          <a class="nav-link" href="/pc">PC</a>
-          <a class="nav-link" href="/fps">الشفرات والفريمات</a>
+          <a class="nav-link" href="/pc">تعريبات PC</a>
+          <a class="nav-link" href="/fps">باتشات الأداء 60FPS</a>
           <a class="nav-link" href="/cheats">شفرات HEN</a>
           <a class="nav-link" href="/guides">دليل التركيب</a>
         </nav>
@@ -622,8 +627,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230l" defer></script>
-  <script src="/ad-collapse.js?v=20261230l" defer></script>
+  <script src="/static-header.js?v=20261230n" defer></script>
+  <script src="/ad-collapse.js?v=20261230n" defer></script>
 </body>
 </html>`;
 }
@@ -721,7 +726,7 @@ function pcDetailHtml(g, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230l" />
+  <link rel="stylesheet" href="/style.css?v=20261230n" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -731,11 +736,16 @@ function pcDetailHtml(g, all) {
           <details class="static-menu">
             <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
             <nav class="static-menu-panel" aria-label="قائمة التنقل">
-              <a href="/">الرئيسية والتعريبات</a>
+              <a href="/">الرئيسية</a>
+              <a href="/#rail-ps5">تعريبات PS5</a>
+              <a href="/#rail-ps4">تعريبات PS4</a>
               <a href="/pc">تعريبات PC</a>
-              <a href="/fps">رفع الفريمات</a>
+              <a href="/#catalog">كل التعريبات</a>
+              <a href="/fps">باتشات الأداء 60FPS</a>
               <a href="/cheats">شفرات HEN</a>
               <a href="/guides">دليل التركيب</a>
+              <a href="/#community">الشات والمجتمع</a>
+              <a href="/?request=1">طلب تعريب / إبلاغ عن رابط</a>
               <a href="/about">من نحن</a>
             </nav>
           </details>
@@ -744,7 +754,7 @@ function pcDetailHtml(g, all) {
         <nav class="main-nav" aria-label="التنقل الرئيسي">
           <a class="nav-link" href="/">الرئيسية</a>
           <a class="nav-link active" href="/pc">PC</a>
-          <a class="nav-link" href="/fps">الشفرات والفريمات</a>
+          <a class="nav-link" href="/fps">باتشات الأداء 60FPS</a>
           <a class="nav-link" href="/cheats">شفرات HEN</a>
           <a class="nav-link" href="/guides">دليل التركيب</a>
         </nav>
@@ -780,7 +790,7 @@ function pcDetailHtml(g, all) {
       ${links.length ? `<div class="pc-download-actions">${links.map((l) => `<a class="btn btn-primary patch-download-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">⬇ ${escHtml(l.label)}</a>`).join("")}</div>` : `<p>${escHtml(g.download_note || "رابط تنزيل باتش التعريب غير متاح حالياً. تابع هذه الصفحة، وسيُضاف الرابط هنا داخل عرب باتش عند توفره.")}</p>`}
       <p class="muted" style="margin:0.5rem 0 0;">تقدر تحمّل ملفات التركيب اليدوي الآن، وخطوات التركيب والإزالة تحت.</p>
     </section>
-    ${g.screenshot_caption ? `<h2>صور التعريب داخل اللعبة</h2><figure class="pc-shot"><img src="${escHtml(cover)}" alt="تعريب ${escHtml(title)} داخل اللعبة" loading="lazy" /><figcaption>${escHtml(g.screenshot_caption)}</figcaption></figure>` : ""}
+    ${Array.isArray(g.screenshots_local) && g.screenshots_local.length ? `<h2>صور التعريب داخل اللعبة</h2><div class="pc-shots">${g.screenshots_local.map((sh) => `<figure class="pc-shot"><img src="${escHtml(sh.src)}" alt="${escHtml(sh.alt || ("تعريب " + title + " داخل اللعبة"))}" width="${Number(sh.w) || 640}" height="${Number(sh.h) || 360}" loading="lazy" decoding="async" />${sh.caption ? `<figcaption>${escHtml(sh.caption)}</figcaption>` : ""}</figure>`).join("")}</div>` : (g.screenshot_caption ? `<h2>صور التعريب داخل اللعبة</h2><figure class="pc-shot"><img src="${escHtml(cover)}" alt="تعريب ${escHtml(title)} داخل اللعبة" loading="lazy" /><figcaption>${escHtml(g.screenshot_caption)}</figcaption></figure>` : "")}
     ${g.includes && g.includes.length ? `<h2>وش يشمل التعريب؟</h2>${list(g.includes)}<p class="pc-totals">${g.total_texts ? `<strong>${Number(g.total_texts).toLocaleString("en-US")}</strong> مجموع النصوص` : ""}${g.total_words ? ` · <strong>${Number(g.total_words).toLocaleString("en-US")}</strong> مجموع الكلمات` : ""}</p>` : ""}
     ${g.install_steps && g.install_steps.length ? `<h2>طريقة التركيب</h2>${g.store === "Steam" ? `<p><strong>وين ألقى مجلد اللعبة؟</strong> إذا نسختك من Steam: من مكتبتك اضغط بزر الفأرة الأيمن على اسم اللعبة، اختر «إدارة» (Manage) ثم «استعراض الملفات المحلية» (Browse local files)، والمجلد اللي يفتح هو مجلد اللعبة المقصود في الخطوات.</p>` : ""}${steps(g.install_steps)}` : ""}
     ${g.remove_steps && g.remove_steps.length ? `<h2>طريقة الإزالة</h2>${steps(g.remove_steps)}` : ""}
@@ -797,8 +807,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230l" defer></script>
-  <script src="/ad-collapse.js?v=20261230l" defer></script>
+  <script src="/static-header.js?v=20261230n" defer></script>
+  <script src="/ad-collapse.js?v=20261230n" defer></script>
 </body>
 </html>`;
 }
@@ -1554,7 +1564,7 @@ export default {
       const mime = { html: "text/html; charset=utf-8", css: "text/css; charset=utf-8",
         js: "text/javascript; charset=utf-8", json: "application/json; charset=utf-8",
         xml: "application/xml; charset=utf-8", txt: "text/plain; charset=utf-8",
-        jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml",
+        jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", webp: "image/webp", svg: "image/svg+xml",
         ico: "image/x-icon", md: "text/markdown; charset=utf-8" }[ext]
         || (ext === "" ? "text/html; charset=utf-8" : null);
       const headers = new Headers(assetRes.headers);
