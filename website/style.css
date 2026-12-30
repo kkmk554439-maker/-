@@ -1630,3 +1630,15 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
 .footer-links a, .site-footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
 .patch-download-link, .dl-link-card { min-height: 44px; }
 .patch-download-link { display: inline-flex; align-items: center; }
+
+/* PC section */
+.pc-filters { grid-template-columns: 2fr 1fr; }
+.pc-card { text-decoration: none; color: inherit; }
+.pc-card .pg-title { min-height: 2.8em; }
+.pc-title-ar { margin: 0; font-size: 0.82rem; font-weight: 600; color: var(--text-muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.pc-meta { margin: 0; font-size: 0.74rem; color: var(--text-muted); line-height: 1.5; }
+.pc-open { margin-top: auto; font-size: 0.8rem; font-weight: 800; color: var(--accent); }
+@media (max-width: 640px) {
+  .pc-filters { grid-template-columns: 1fr; }
+  #pc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.85rem 0.7rem; }
+}

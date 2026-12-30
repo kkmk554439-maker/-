@@ -153,6 +153,7 @@ window.ADMIN = {
     }
     this.renderOllpllSync(frag);
     this.renderHencheatSync(frag);
+    this.renderPcSync(frag);
     this.renderSelfRepair(frag);
     this.renderConnectedServices(frag);
 
@@ -720,6 +721,109 @@ window.ADMIN = {
 
     row.append(checkBtn, importBtn);
     box.append(title, row, status);
+    container.appendChild(box);
+  },
+
+  renderPcSync(container) {
+    const isAr = window.I18N.lang === "ar";
+    const box = document.createElement("div");
+    box.style.background = "var(--bg-input)";
+    box.style.border = "1px solid var(--border)";
+    box.style.borderRadius = "12px";
+    box.style.padding = "0.95rem 1rem";
+    box.style.marginBottom = "1.25rem";
+
+    const title = document.createElement("h4");
+    title.style.margin = "0 0 0.55rem";
+    title.textContent = isAr
+      ? "🖥️ جلب معلومات قسم PC من arabpatch.com"
+      : "🖥️ Fetch PC Section Info from arabpatch.com";
+
+    const desc = document.createElement("p");
+    desc.className = "muted";
+    desc.style.fontSize = "0.85rem";
+    desc.style.margin = "0 0 0.65rem";
+    desc.textContent = isAr
+      ? "يجلب بطاقات تعريبات PC الحالية من الموقع الأساسي عبر الخادم ويقارنها باللقطة المحلية pc_games.json. قسم PC العام يتحدث تلقائياً من نفس المصدر، واللقطة المحلية احتياط عند تعذر الجلب."
+      : "Fetches current PC patch cards from the main site via the server and compares them with the local pc_games.json snapshot. The public PC section updates automatically from the same source; the snapshot is a fallback.";
+
+    const row = document.createElement("div");
+    row.style.display = "flex";
+    row.style.gap = "0.6rem";
+    row.style.flexWrap = "wrap";
+    row.style.alignItems = "center";
+
+    const fetchBtn = document.createElement("button");
+    fetchBtn.type = "button";
+    fetchBtn.className = "btn btn-sm btn-cyan";
+    fetchBtn.textContent = isAr ? "جلب معلومات قسم PC الآن" : "Fetch PC Section Info Now";
+    row.appendChild(fetchBtn);
+
+    const status = document.createElement("div");
+    status.className = "muted";
+    status.style.fontSize = "0.85rem";
+    status.style.marginTop = "0.55rem";
+    status.setAttribute("aria-live", "polite");
+
+    const newList = document.createElement("div");
+    newList.style.fontSize = "0.85rem";
+    newList.style.marginTop = "0.45rem";
+
+    fetchBtn.addEventListener("click", async () => {
+      fetchBtn.disabled = true;
+      fetchBtn.textContent = isAr ? "جارٍ الجلب…" : "Fetching…";
+      status.textContent = isAr ? "جارٍ جلب بطاقات PC من arabpatch.com…" : "Fetching PC cards from arabpatch.com…";
+      newList.replaceChildren();
+      try {
+        const [remoteRes, localRes] = await Promise.all([
+          fetch("/api/pc-catalog?refresh=1", { cache: "no-store", headers: { Accept: "application/json" } }),
+          fetch("pc_games.json", { cache: "default" })
+        ]);
+        if (!remoteRes.ok) throw new Error(`HTTP ${remoteRes.status}`);
+        const remoteData = await remoteRes.json();
+        const remote = Array.isArray(remoteData.games) ? remoteData.games : [];
+        if (!remote.length) throw new Error(isAr ? "لا بطاقات في الرد" : "No cards in response");
+
+        let local = [];
+        if (localRes.ok) {
+          const localData = await localRes.json();
+          local = Array.isArray(localData) ? localData : (localData.games || []);
+        }
+        const localSlugs = new Set(local.map((g) => g.slug));
+        const newGames = remote.filter((g) => g.slug && !localSlugs.has(g.slug));
+        const time = new Date().toLocaleTimeString(isAr ? "ar-SA-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" });
+
+        status.textContent = isAr
+          ? `تم الجلب ✓ — في arabpatch.com: ${remote.length} تعريب PC • اللقطة المحلية: ${local.length} • الجديد غير الموجود محلياً: ${newGames.length} • آخر جلب: ${time}`
+          : `Fetched ✓ — arabpatch.com: ${remote.length} PC patches • Local snapshot: ${local.length} • New not in snapshot: ${newGames.length} • Last fetch: ${time}`;
+        fetchBtn.textContent = isAr
+          ? `تم الجلب ✓ (${remote.length}) — إعادة الجلب`
+          : `Fetched ✓ (${remote.length}) — Fetch again`;
+
+        if (newGames.length) {
+          const head = document.createElement("div");
+          head.textContent = isAr ? "الجديد في الموقع الأساسي:" : "New on the main site:";
+          newList.appendChild(head);
+          for (const g of newGames) {
+            const line = document.createElement("div");
+            const a = document.createElement("a");
+            a.href = g.url;
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+            a.textContent = `${g.title_en}${g.title_ar ? " — " + g.title_ar : ""}`;
+            line.appendChild(a);
+            newList.appendChild(line);
+          }
+        }
+      } catch (err) {
+        status.textContent = (isAr ? "فشل الجلب: " : "Fetch failed: ") + (err.message || err);
+        fetchBtn.textContent = isAr ? "فشل الجلب — إعادة المحاولة" : "Fetch failed — Retry";
+      } finally {
+        fetchBtn.disabled = false;
+      }
+    });
+
+    box.append(title, desc, row, status, newList);
     container.appendChild(box);
   },
 

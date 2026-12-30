@@ -413,8 +413,10 @@ function withSecurityHeaders(response) {
   if (!headers.has("X-Frame-Options")) headers.set("X-Frame-Options", "DENY");
   if (!headers.has("Referrer-Policy")) headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   if (!headers.has("Permissions-Policy")) headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  if (!headers.has("Strict-Transport-Security")) headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  if (!headers.has("Cross-Origin-Opener-Policy")) headers.set("Cross-Origin-Opener-Policy", "same-origin");
   if ((headers.get("Content-Type") || "").includes("text/html") && !headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com; frame-src https://*.hokmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com; frame-src https://*.hokmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
   }
   return new Response(response.body, {
     status: response.status,
@@ -558,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230f" />
+  <link rel="stylesheet" href="/style.css?v=20261230h" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -569,6 +571,7 @@ function patchPageHtml(g, catalogIds, allGames) {
             <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
             <nav class="static-menu-panel" aria-label="قائمة التنقل">
               <a href="/">الرئيسية والتعريبات</a>
+              <a href="/pc">تعريبات ألعاب PC</a>
               <a href="/fps">رفع الفريمات</a>
               <a href="/cheats">شفرات HEN</a>
               <a href="/guides">دليل التركيب</a>
@@ -579,6 +582,7 @@ function patchPageHtml(g, catalogIds, allGames) {
         </div>
         <nav class="main-nav" aria-label="التنقل الرئيسي">
           <a class="nav-link" href="/">الرئيسية</a>
+          <a class="nav-link" href="/pc">PC</a>
           <a class="nav-link" href="/fps">الشفرات والفريمات</a>
           <a class="nav-link" href="/cheats">شفرات HEN</a>
           <a class="nav-link" href="/guides">الشروحات</a>
@@ -615,11 +619,11 @@ function patchPageHtml(g, catalogIds, allGames) {
   <footer class="site-footer"><div class="container" style="padding:1.2rem 0;">
     <p>إخلاء مسؤولية: هذا الموقع يقدّم باتشات تعريب وملفات ترجمة وشفرات أداء فقط، ولا يستضيف أو يوزّع ملفات الألعاب الأصلية.</p>
     <nav aria-label="روابط التذييل" style="display:flex;gap:1rem;flex-wrap:wrap;">
-      <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a>
+      <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230f" defer></script>
-  <script src="/ad-collapse.js?v=20261230f" defer></script>
+  <script src="/static-header.js?v=20261230h" defer></script>
+  <script src="/ad-collapse.js?v=20261230h" defer></script>
 </body>
 </html>`;
 }
@@ -648,13 +652,132 @@ async function handlePatchRoute(request, env, slug) {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   }));
 }
+// ---- PC section catalog: server-side fetch of arabpatch.com homepage cards ----
+// Browsers cannot fetch it directly (CSP connect-src + no CORS upstream), so the
+// Worker parses data-library-platform="pc" cards and returns clean JSON.
+const PC_TITLE_AR = {"hollow-knight-silksong": "الفارس الأجوف – أغنية الحرير", "hollow-knight": "الفارس الأجوف", "phantom-blade-zero": "فانتوم بليد زيرو", "songs-of-conquest": "أناشيد الفتح", "sea-of-stars": "بحر النجوم", "a-hat-in-time": "قبعة في الزمن", "tabletop-tavern": "حانة ألعاب الطاولة", "cuphead": "رأس الكوب", "total-war-shogun-2-complete-edition": "توتال وار: شوغن 2 — النسخة الكاملة", "monster-train-2": "قطار الوحوش 2", "super-mario-odyssey": "سوبر ماريو أوديسي", "song-of-horror": "أنشودة الرعب", "heroes-of-might-and-magic-olden-era": "هيروز أوف مايت أند ماجيك: العصر القديم", "shinobi-art-of-vengeance": "شينوبي: فن الانتقام", "gravity-rush-2": "اندفاع الجاذبية 2", "heros-hour": "ساعة البطل", "burning-sword-death-sun": "السيف المشتعل: الشمس الميتة", "syberia-the-world-before": "سيبيريا: العالم فيما مضى", "marlow-briggs": "مارلو بريغز وقناع الموت", "hyper-light-drifter": "رحال الضوء الفائق", "the-sinking-city-remastered": "المدينة الغارقة — النسخة المحسنة", "queens-domain": "ديار الملكة", "paperhead": "رأس ورقي", "two-point-museum": "متحف تو بوينت", "beyond-hanwell": "ما وراء هانويل", "final-fantasy-xv": "الأسطورة الأخيرة XV — نسخة ويندوز", "syberia-remastered": "سيبيريا — النسخة المحسّنة", "syberia-2": "سايبيريا 2", "fallen-tear-the-ascension": "الدمعة الساقطة: الصعود", "gravity-rush-remastered": "اندفاع الجاذبية — النسخة المحسنة", "never-grave": "بلا قبر: الساحرة واللعنة", "slay-the-spire": "اقهر البرج", "shin-chan-summer-vacation": "شين تشان: أنا والبروفيسور في العطلة الصيفية", "kingdom-rush": "اندفاع المملكة", "back-to-the-dawn": "العودة إلى الفجر", "iron-marines-invasion": "مشاة البحرية الحديديون: الغزو", "iron-marines": "مشاة البحرية الحديديون", "kingdom-rush-alliance": "اندفاع المملكة 5: التحالف", "legends-of-kingdom-rush": "أساطير اندفاع المملكة", "kingdom-rush-vengeance": "اندفاع المملكة: الانتقام", "kingdom-rush-genesis": "اندفاع المملكة 6: النشأة", "kingdom-rush-origins": "اندفاع المملكة: الأصول", "kingdom-rush-frontiers": "اندفاع المملكة: التخوم"};
+let pcCatalogCache = { ts: 0, data: null };
+function pcDecodeEntities(str) {
+  return String(str || "")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n)))
+    .replace(/&#x([0-9a-fA-F]+);/g, (_, n) => String.fromCodePoint(parseInt(n, 16)))
+    .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+}
+function pcAttr(tag, name) {
+  const m = tag.match(new RegExp(name + '="([^"]*)"'));
+  return m ? pcDecodeEntities(m[1]) : "";
+}
+function pcCleanText(htmlFrag) {
+  return pcDecodeEntities(String(htmlFrag || "").replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
+}
+function pcArabicTitle(slug, titleEn, search) {
+  if (PC_TITLE_AR[slug]) return PC_TITLE_AR[slug];
+  // New game not in the curated map: take the leading Arabic run after slug + English title.
+  let rest = String(search || "").trim();
+  if (rest.startsWith(slug)) rest = rest.slice(slug.length).trim();
+  if (titleEn && rest.toLowerCase().startsWith(titleEn.toLowerCase())) rest = rest.slice(titleEn.length).trim();
+  const m = rest.match(/^[\u0600-\u06FF0-9\s\u2013\u2014:.-]+/);
+  if (!m) return "";
+  return m[0].trim().split(/\s+/).slice(0, 8).join(" ");
+}
+function parsePcCatalog(htmlText) {
+  const games = [];
+  const seen = new Set();
+  const re = /<a\b[^>]*data-library-platform="pc"[^>]*>/g;
+  let m;
+  while ((m = re.exec(htmlText)) !== null) {
+    const tag = m[0];
+    const slug = pcAttr(tag, "data-game");
+    if (!/^[a-z0-9-]+$/.test(slug) || seen.has(slug)) continue;
+    seen.add(slug);
+    let chunk = htmlText.slice(m.index, m.index + 9000);
+    const nextCard = chunk.indexOf('<a class="game-card', 10);
+    if (nextCard > 0) chunk = chunk.slice(0, nextCard);
+    const h3 = chunk.match(/<h3[^>]*>([\s\S]*?)<\/h3>/);
+    const titleEn = h3 ? pcCleanText(h3[1]) : slug;
+    const search = pcAttr(tag, "data-search");
+    let cover = "";
+    const srcset = chunk.match(/<img[^>]*\bsrcset="([^"]*)"/);
+    if (srcset) {
+      const parts = pcDecodeEntities(srcset[1]).split(",").map((x) => x.trim()).filter(Boolean);
+      const pick = parts.find((x) => x.endsWith("640w")) || parts[0] || "";
+      cover = pick ? pick.replace(/\s+\S+$/, "") : "";
+    }
+    if (!cover) {
+      const img = chunk.match(/<img[^>]*\bsrc="([^"]*)"/);
+      if (img) cover = pcDecodeEntities(img[1]);
+    }
+    if (cover.startsWith("/")) cover = "https://arabpatch.com" + cover;
+    if (!/^https:\/\/arabpatch\.com\//.test(cover)) cover = "";
+    const time = chunk.match(/<time[^>]*datetime="([^"]*)"/);
+    const badge = chunk.match(/class="review-badge"[^>]*>([\s\S]*?)<\/span>/);
+    const words = chunk.match(/data-count="(\d+)"/);
+    games.push({
+      slug,
+      title_en: titleEn,
+      title_ar: pcArabicTitle(slug, titleEn, search),
+      url: "https://arabpatch.com/games/" + slug + "/",
+      cover,
+      downloads: parseInt(pcAttr(tag, "data-library-downloads"), 10) || 0,
+      added_at: pcAttr(tag, "data-library-added-at"),
+      updated_at: time ? time[1] : "",
+      badge: badge ? pcCleanText(badge[1]) : "",
+      words: words ? parseInt(words[1], 10) || 0 : 0,
+      search
+    });
+  }
+  return games;
+}
+async function handlePcCatalog(request, url, ctx) {
+  const refresh = url.searchParams.get("refresh") === "1";
+  const now = Date.now();
+  const age = now - pcCatalogCache.ts;
+  const jsonRes = (data, cacheState, status = 200) => withSecurityHeaders(new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": status === 200 ? "public, max-age=600" : "no-store",
+      "X-PC-Cache": cacheState
+    }
+  }));
+  if (pcCatalogCache.data && age < (refresh ? 60000 : 600000)) {
+    return jsonRes(pcCatalogCache.data, "hit");
+  }
+  const edgeCache = typeof caches !== "undefined" ? caches.default : null;
+  const cacheKey = new Request(url.origin + "/api/pc-catalog");
+  if (!refresh && edgeCache) {
+    try {
+      const hit = await edgeCache.match(cacheKey);
+      if (hit) {
+        const headers = new Headers(hit.headers);
+        headers.set("X-PC-Cache", "edge-hit");
+        return withSecurityHeaders(new Response(hit.body, { status: hit.status, headers }));
+      }
+    } catch (_) {}
+  }
+  try {
+    const upstream = await fetchT("https://arabpatch.com/", {
+      headers: { Accept: "text/html", "User-Agent": "ArabPatch-PS4-Worker/1.0" }
+    }, 12000);
+    if (!upstream.ok) throw new Error("upstream HTTP " + upstream.status);
+    const games = parsePcCatalog(await upstream.text());
+    if (!games.length) throw new Error("no PC cards parsed");
+    const data = { source: "https://arabpatch.com/", fetched_at: new Date().toISOString(), count: games.length, games };
+    pcCatalogCache = { ts: now, data };
+    const res = jsonRes(data, "miss");
+    if (edgeCache && ctx && ctx.waitUntil) {
+      try { ctx.waitUntil(edgeCache.put(cacheKey, res.clone())); } catch (_) {}
+    }
+    return res;
+  } catch (err) {
+    if (pcCatalogCache.data) return jsonRes(pcCatalogCache.data, "stale");
+    return jsonRes({ error: "pc catalog fetch failed", detail: String(err && err.message ? err.message : err) }, "error", 502);
+  }
+}
 async function handleSitemap(request, env) {
   const games = await loadPatchGames(env, request);
-  const staticUrls = ["/", "/fps", "/cheats", "/guides", "/about", "/privacy", "/terms"];
-  try {
-    const pc = await env.ASSETS.fetch(new Request(new URL("/pc.html", request.url)));
-    if (pc.ok) staticUrls.splice(3, 0, "/pc");
-  } catch (_) {}
+  const staticUrls = ["/", "/fps", "/cheats", "/pc", "/guides", "/about", "/privacy", "/terms"];
   const entries = [
     ...staticUrls.map((u) => ({ loc: SITE_ORIGIN + u })),
     ...games.map((g) => ({ loc: SITE_ORIGIN + "/patch/" + patchSlug(g),
@@ -704,6 +827,11 @@ export default {
     }
     if (request.method === "GET" && url.pathname === "/sitemap.xml") {
       return handleSitemap(request, env);
+    }
+
+    // PC catalog: server-side fetch + parse of arabpatch.com (no CORS upstream)
+    if (request.method === "GET" && url.pathname === "/api/pc-catalog") {
+      return handlePcCatalog(request, url, ctx);
     }
 
     // Server-side proxy for ollpll.com to bypass browser CORS in Admin Panel
