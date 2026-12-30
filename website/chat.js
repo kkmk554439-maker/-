@@ -117,12 +117,13 @@ window.CHAT = {
     }
 
     if (!window.AUTH.user) {
-      notice.className = "notice";
+      notice.className = "notice chat-login-notice";
       const span = document.createElement("span");
-      span.textContent = window.I18N.t("chatLoginPrompt") + " ";
+      span.className = "chat-login-text";
+      span.textContent = window.I18N.t("chatLoginPrompt");
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "btn btn-sm btn-primary";
+      btn.className = "btn btn-primary chat-login-btn";
       btn.textContent = window.I18N.t("loginBtn");
       btn.addEventListener("click", () => window.AUTH.openModal("login"));
       notice.append(span, btn);

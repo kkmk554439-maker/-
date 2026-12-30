@@ -500,7 +500,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   const canon = `${SITE_ORIGIN}/patch/${slug}`;
   const title = g.title || "باتش تعريب";
   const platform = (g.platform || "PS4").toUpperCase();
-  const descFull = g.description_ar || g.description_en || `باتش تعريب ${title} على ${platform} — رمز ${g.cusa || ""}، تحديث اللعبة ${g.game_version || ""}.`;
+  const descFull = g.description_ar || enText(g.description_en || "") || `باتش تعريب ${title} على ${platform} — رمز ${g.cusa || ""}، تحديث اللعبة ${g.game_version || ""}.`;
   const desc = descFull.slice(0, 300);
   const cover = safeHttpsUrl(g.cover) || `${SITE_ORIGIN}/images/logo.jpg`;
   const rows = [
@@ -556,11 +556,11 @@ function patchPageHtml(g, catalogIds, allGames) {
   <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
   <script async src="https://ss.hokmnd.com/banner.js"></script>
   <link rel="icon" href="/images/logo.jpg" />
-  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");var l=localStorage.getItem("arabpatch_lang");if(l==="en"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230n" />
+  <link rel="stylesheet" href="/style.css?v=20261230o" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -627,8 +627,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230n" defer></script>
-  <script src="/ad-collapse.js?v=20261230n" defer></script>
+  <script src="/static-header.js?v=20261230o" defer></script>
+  <script src="/ad-collapse.js?v=20261230o" defer></script>
 </body>
 </html>`;
 }
@@ -722,11 +722,11 @@ function pcDetailHtml(g, all) {
   <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
   <script async src="https://ss.hokmnd.com/banner.js"></script>
   <link rel="icon" href="/images/logo.jpg" />
-  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
+  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");var l=localStorage.getItem("arabpatch_lang");if(l==="en"||l==="ar"){document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230n" />
+  <link rel="stylesheet" href="/style.css?v=20261230o" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -807,8 +807,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230n" defer></script>
-  <script src="/ad-collapse.js?v=20261230n" defer></script>
+  <script src="/static-header.js?v=20261230o" defer></script>
+  <script src="/ad-collapse.js?v=20261230o" defer></script>
 </body>
 </html>`;
 }
@@ -952,6 +952,36 @@ async function handlePcCatalog(request, url, ctx, env) {
     return jsonRes({ error: "pc catalog fetch failed", detail: String(err && err.message ? err.message : err) }, "error", 502);
   }
 }
+
+function enText(v) {
+  let out = String(v || "");
+  const names = {
+    "ترجمة مع دبلجة": "Translation + Dubbing", "آفاق التعريب": "Afaq Localization",
+    "عمرو شاهين": "Amr Shaheen", "ماجد العتيبي": "Majed Al-Otaibi",
+    "حمد الفايدي": "Hamad Al-Faydi", "محمد، @rs0_s": "Mohammed, @rs0_s",
+    "حمزة الحمود": "Hamza Al-Hammoud", "نديم قيروط": "Nadeem Qirout",
+    "مجد العروبة": "Majd Al-Orouba", "شبكة ترس": "Tirs Network",
+    "موقع تعريبات": "Taareebat Website", "العب بالعربي": "Play in Arabic",
+    "الوكر": "Al-Wakr", "هشام": "Hesham", " و": " and "
+  };
+  for (const [ar, en] of Object.entries(names)) out = out.split(ar).join(en);
+  return out;
+}
+async function handleHomeData(request, env) {
+  // Tiny homepage payload so browsers never download the full cheats/FPS catalogs.
+  let cheatsCatalogCount = 0, cheatsCatalogIds = [], fpsRail = [];
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL("/cheats_catalog.json", request.url)));
+    if (r.ok) { const a = await r.json(); if (Array.isArray(a)) { cheatsCatalogCount = a.length; cheatsCatalogIds = a.map((e) => String(e.id || "").toUpperCase()).filter(Boolean); } }
+  } catch (_) {}
+  try {
+    const r = await env.ASSETS.fetch(new Request(new URL("/fps_patches.json", request.url)));
+    if (r.ok) { const a = await r.json(); if (Array.isArray(a)) fpsRail = a.filter((e) => e.img && (e.patches || []).some((x) => /60\s*fps/i.test(x.n || ""))).slice(0, 14).map((e) => ({ t: e.t || "", ids: e.ids || [], img: e.img || "" })); }
+  } catch (_) {}
+  return withSecurityHeaders(new Response(JSON.stringify({ cheatsCatalogCount, cheatsCatalogIds, fpsRail }), {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600" }
+  }));
+}
 async function handleSitemap(request, env) {
   const games = await loadPatchGames(env, request);
   const pcGames = await loadPcGames(env, request);
@@ -1011,6 +1041,9 @@ export default {
         const res = await handlePcDetailRoute(request, env, slug);
         if (res) return res;
       }
+    }
+    if (request.method === "GET" && url.pathname === "/api/home-data") {
+      return handleHomeData(request, env);
     }
     if (request.method === "GET" && url.pathname === "/sitemap.xml") {
       return handleSitemap(request, env);

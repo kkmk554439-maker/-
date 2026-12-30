@@ -527,6 +527,18 @@ window.APP = {
   },
 
   async loadCheatsCount() {
+    let catalogCount = 0;
+    try {
+      const res = await fetch("/api/home-data", { cache: "default" });
+      if (res.ok) {
+        const data = await res.json();
+        catalogCount = Number(data.cheatsCatalogCount) || 0;
+        if (Array.isArray(data.cheatsCatalogIds)) this.catalogIds = new Set(data.cheatsCatalogIds);
+        if (Array.isArray(data.fpsRail) && data.fpsRail.length) { this.fpsItems = data.fpsRail; this.renderRails(); }
+      }
+    } catch (_) {}
+    this.cheatsCount = catalogCount;
+    this.updateHeroStats();
     let customCount = 0;
     if (window.AUTH.configured) {
       const res = await this.withTimeout(window.AUTH.client
@@ -535,17 +547,6 @@ window.APP = {
         .eq("published", true), 4000);
       if (res && !res.error && Array.isArray(res.data)) customCount = res.data.length;
     }
-    let catalogCount = 0;
-    try {
-      const res = await fetch("cheats_catalog.json", { cache: "default" });
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data)) {
-          catalogCount = data.length;
-          this.catalogIds = new Set(data.map((e) => String(e.id || "").toUpperCase()));
-        }
-      }
-    } catch (_) {}
     this.cheatsCount = customCount + catalogCount;
   },
 
@@ -596,22 +597,36 @@ window.APP = {
   },
 
   async loadFpsRailData() {
-    if (!document.getElementById("fps-rail")) return;
+    if (!document.getElementById("fps-rail") || this.fpsItems.length) return;
     try {
-      const res = await fetch("fps_patches.json", { cache: "default" });
+      const res = await fetch("/api/home-data", { cache: "default" });
       if (res.ok) {
         const data = await res.json();
-        this.fpsItems = Array.isArray(data) ? data.filter((e) => e.img && this.has60(e)).slice(0, 14) : [];
+        this.fpsItems = Array.isArray(data.fpsRail) ? data.fpsRail : []; this.renderRails();
       }
     } catch (_) {
       this.fpsItems = [];
     }
   },
 
+  enText(v) {
+    let out = String(v || "");
+    const names = {
+      "ترجمة مع دبلجة": "Translation + Dubbing", "آفاق التعريب": "Afaq Localization",
+      "عمرو شاهين": "Amr Shaheen", "ماجد العتيبي": "Majed Al-Otaibi",
+      "حمد الفايدي": "Hamad Al-Faydi", "محمد، @rs0_s": "Mohammed, @rs0_s",
+      "حمزة الحمود": "Hamza Al-Hammoud", "نديم قيروط": "Nadeem Qirout",
+      "مجد العروبة": "Majd Al-Orouba", "شبكة ترس": "Tirs Network",
+      "موقع تعريبات": "Taareebat Website", "العب بالعربي": "Play in Arabic",
+      "الوكر": "Al-Wakr", "هشام": "Hesham", " و": " and "
+    };
+    for (const [ar, en] of Object.entries(names)) out = out.split(ar).join(en);
+    return out;
+  },
   teamName(g, isAr = true) {
     const direct = g.translator || g.author || g.source;
     if (direct) return String(direct).trim();
-    const notes = isAr ? (g.notes_ar || g.notes_en || "") : (g.notes_en || g.notes_ar || "");
+    const notes = isAr ? (g.notes_ar || g.notes_en || "") : this.enText(g.notes_en || g.notes_ar || "");
     return String(notes)
       .replace(/^\s*(?:فريق التعريب|المترجم|المصدر|Localization team|Translator|Source)\s*[:：]\s*/i, "")
       .split(/\r?\n/)[0].trim();
@@ -896,7 +911,7 @@ window.APP = {
     // Description
     const desc = document.createElement("p");
     desc.style.whiteSpace = "pre-line";
-    desc.textContent = isAr ? (g.description_ar || g.description_en || "") : (g.description_en || g.description_ar || "");
+    desc.textContent = isAr ? (g.description_ar || g.description_en || "") : this.enText(g.description_en || g.description_ar || "");
     body.appendChild(desc);
 
     // Cinematic Game Story Section (with optional Spoiler Reveal toggle)
@@ -1189,7 +1204,7 @@ window.APP = {
     }
 
     // Notes
-    const notes = isAr ? (g.notes_ar || g.notes_en) : (g.notes_en || g.notes_ar);
+    const notes = isAr ? (g.notes_ar || g.notes_en) : this.enText(g.notes_en || g.notes_ar || "");
     if (notes) {
       const nh = document.createElement("h4");
       nh.textContent = window.I18N.t("notesTitle");
@@ -1367,9 +1382,9 @@ window.APP = {
 
     const fPlat = document.createElement("select");
     fPlat.className = "select";
-    for (const p of ["PS4", "PS5", "BOTH"]) {
+    for (const p of ["PS4", "PS5", "PC", "BOTH"]) {
       const o = document.createElement("option");
-      o.value = p; o.textContent = p === "BOTH" ? (isAr ? "PS4 وPS5" : "Both") : p;
+      o.value = p; o.textContent = p === "BOTH" ? (isAr ? "PS4 وPS5 وPC" : "PS4, PS5 & PC") : p;
       if ((prefill.platform || "PS4") === p) o.selected = true;
       fPlat.appendChild(o);
     }
@@ -1378,7 +1393,7 @@ window.APP = {
     const fCusa = document.createElement("input");
     fCusa.type = "text"; fCusa.className = "input"; fCusa.maxLength = 60;
     fCusa.value = prefill.cusa || "";
-    fCusa.placeholder = "CUSA00000 / PPSA00000";
+    fCusa.placeholder = "CUSA00000 / PPSA00000 / Steam";
     mkGroup(isAr ? "رمز اللعبة (اختياري)" : "Title ID (optional)", fCusa);
 
     const fMsg = document.createElement("textarea");
