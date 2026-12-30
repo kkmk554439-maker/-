@@ -323,6 +323,7 @@ window.ADMIN = {
       this.loadAllMembers()
     ]);
 
+    if (!window.APP.games.length) await window.APP.loadGames();
     const merged = new Map();
     for (const g of (window.APP.games || [])) merged.set(g.id, g);
     for (const g of dbGames) merged.set(g.id, g);
@@ -457,6 +458,7 @@ window.ADMIN = {
         const remote = (data.translations || []).filter((t) => !t.hidden);
         const ps4 = remote.filter((t) => (t.platform || "").toUpperCase() === "PS4").length;
         const ps5 = remote.filter((t) => (t.platform || "").toUpperCase() === "PS5").length;
+        if (!window.APP.games.length) await window.APP.loadGames();
         const existingIds = new Set((window.APP.games || []).map((g) => g.id));
         pendingNew = remote.filter((t) => t.id && !existingIds.has(t.id));
 
@@ -1406,7 +1408,7 @@ window.ADMIN = {
 
         const dt = document.createElement("span");
         dt.className = "msg-time";
-        dt.textContent = m.created_at ? new Date(m.created_at).toLocaleDateString(isAr ? "ar-EG" : "en-US") : "";
+        dt.textContent = m.created_at && !isNaN(Date.parse(m.created_at)) ? new Date(m.created_at).toLocaleDateString(isAr ? "ar-EG" : "en-US") : "";
         right.appendChild(dt);
 
         if (m.role !== "admin" && m.id !== window.AUTH.user.id) {
@@ -2267,7 +2269,7 @@ window.ADMIN = {
           langB.textContent = String(r.lang || "ar").toUpperCase();
           const dt = document.createElement("span");
           dt.className = "msg-time";
-          dt.textContent = r.created_at ? new Date(r.created_at).toLocaleString(isAr ? "ar-EG" : "en-US") : "";
+          dt.textContent = r.created_at && !isNaN(Date.parse(r.created_at)) ? new Date(r.created_at).toLocaleString(isAr ? "ar-EG" : "en-US") : "";
           left.append(langB, dt);
 
           const delBtn = document.createElement("button");

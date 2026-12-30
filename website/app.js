@@ -24,9 +24,43 @@ window.APP = {
     const now = Date.now(), day = 86400000;
     const created = g.created_at ? Date.parse(g.created_at) : NaN;
     const updated = g.updated_at ? Date.parse(g.updated_at) : NaN;
-    if (!isNaN(updated) && now - updated < 30 * day && (isNaN(created) || updated - created > day)) return "upd";
-    if (!isNaN(created) && now - created < 30 * day) return "new";
+    if (!isNaN(updated) && now - updated >= 0 && now - updated < 30 * day && (isNaN(created) || updated - created > day)) return "upd";
+    if (!isNaN(created) && now - created >= 0 && now - created < 30 * day) return "new";
     return null;
+  },
+
+  gameDate(g) {
+    const t = Date.parse(g.created_at || g.updated_at || "");
+    return isNaN(t) ? null : t;
+  },
+  byNewest(a, b) {
+    const da = this.gameDate(a), db = this.gameDate(b);
+    if (da === null && db === null) return 0;
+    if (da === null) return 1;
+    if (db === null) return -1;
+    return db - da;
+  },
+  normSearch(v) {
+    return String(v || "").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/['’`]/g, "").replace(/[^a-z0-9\u0600-\u06FF]+/g, " ").trim().replace(/\s+/g, " ");
+  },
+  matchesSearch(hay, q) {
+    const h = this.normSearch(hay), nq = this.normSearch(q);
+    if (!nq) return true;
+    if (h.includes(nq)) return true;
+    const alts = [];
+    if (/(^| )gta( |$)/.test(nq)) alts.push(nq.replace(/(^| )gta( |$)/, "$1grand theft auto$2"));
+    if (nq.includes("grand theft auto")) alts.push(nq.replace("grand theft auto", "gta"));
+    if (nq.includes("assassin creed")) alts.push(nq.replace("assassin creed", "assassins creed"));
+    if (nq.includes("assassins creed")) alts.push(nq.replace("assassins creed", "assassin creed"));
+    return alts.some((a) => h.includes(a.trim()));
+  },
+  fmtDate(v, isAr) {
+    const d = new Date(v);
+    return isNaN(d.getTime()) ? "" : d.toLocaleDateString(isAr ? "ar" : "en");
+  },
+  has60(e) {
+    return (e.patches || []).some((x) => /60\s*fps/i.test(x.n || ""));
   },
 
   withTimeout(promise, ms = 4000) {
@@ -48,11 +82,15 @@ window.APP = {
     window.CHAT.init();
     // لا تحجب عرض المحتوى على Supabase: مهلة قصوى ثم عرض بالبيانات المحلية
     this.withTimeout(this.loadSiteSettings(), 4000);
-    await Promise.all([
-      this.withTimeout(this.loadGames(), 8000),
-      this.withTimeout(this.loadCheatsCount(), 8000),
-      this.withTimeout(this.loadFpsRailData(), 8000)
-    ]);
+    const isHome = !!document.getElementById("games-grid");
+    if (isHome) {
+      // Cheats count must not block first render.
+      this.loadCheatsCount().then(() => this.updateHeroStats()).catch(() => {});
+      await Promise.all([
+        this.withTimeout(this.loadGames(), 8000),
+        this.withTimeout(this.loadFpsRailData(), 8000)
+      ]);
+    }
     const urlQ = new URLSearchParams(window.location.search).get("q");
     const mainSearch = document.getElementById("search-input");
     if (urlQ && mainSearch) mainSearch.value = urlQ;
@@ -332,6 +370,7 @@ window.APP = {
       document.querySelectorAll("#platform-tabs .tab-btn").forEach((b) => {
         b.classList.toggle("active", (b.getAttribute("data-platform") || "all") === this.activePlatform);
       });
+      this.visibleCount = 24;
       this.renderGames();
       document.getElementById("catalog")?.scrollIntoView({ behavior: "smooth" });
     };
@@ -353,7 +392,7 @@ window.APP = {
 
     for (const id of ["search-input", "filter-status", "filter-region", "sort-select"]) {
       const el = document.getElementById(id);
-      if (el) el.addEventListener(id === "search-input" ? "input" : "change", () => this.renderGames());
+      if (el) el.addEventListener(id === "search-input" ? "input" : "change", () => { this.visibleCount = 24; this.renderGames(); });
     }
 
     document.querySelectorAll("#platform-tabs .tab-btn").forEach((btn) => {
@@ -361,6 +400,7 @@ window.APP = {
         this.activePlatform = btn.getAttribute("data-platform") || "all";
         document.querySelectorAll("#platform-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+        this.visibleCount = 24;
         this.renderGames();
       });
     });
@@ -402,7 +442,7 @@ window.APP = {
     });
   },
 
-  pushModal(id, onClose) {
+  pushModal(id, onClose, url) {
     const existing = this.modalStack.find((m) => m.id === id);
     if (existing) {
       existing.onClose = onClose;
@@ -411,7 +451,7 @@ window.APP = {
     this.modalStack.push({ id, onClose });
     document.body.style.overflow = "hidden";
     try {
-      history.pushState({ arabpatchModal: id, depth: this.modalStack.length }, "");
+      history.pushState({ arabpatchModal: id, depth: this.modalStack.length }, "", url || undefined);
     } catch (_) {}
   },
 
@@ -497,7 +537,10 @@ window.APP = {
       const res = await fetch("cheats_catalog.json", { cache: "default" });
       if (res.ok) {
         const data = await res.json();
-        if (Array.isArray(data)) catalogCount = data.length;
+        if (Array.isArray(data)) {
+          catalogCount = data.length;
+          this.catalogIds = new Set(data.map((e) => String(e.id || "").toUpperCase()));
+        }
       }
     } catch (_) {}
     this.cheatsCount = customCount + catalogCount;
@@ -507,7 +550,7 @@ window.APP = {
     // المحلي أولاً حتى تظهر البطاقات حتى لو بطؤ Supabase أو تعطل
     let localGames = [];
     try {
-      const res = await fetch("games.json", { cache: "no-store" });
+      const res = await fetch("games.json", { cache: "default" });
       if (res.ok) {
         const data = await res.json();
         localGames = Array.isArray(data) ? data.filter((g) => g.published === true) : [];
@@ -516,7 +559,7 @@ window.APP = {
       console.warn("Could not load games.json:", err);
     }
     this.games = localGames;
-    if (localGames.length) { this.renderHeroStack(); this.renderRails(); this.renderGames(); this.updateHeroStats(); }
+    if (localGames.length) { this.updateFilterOptions(); this.renderHeroStack(); this.renderRails(); this.renderGames(); this.updateHeroStats(); }
     let remoteGames = [];
     if (window.AUTH.configured) {
       const res = await this.withTimeout(window.AUTH.client
@@ -530,6 +573,23 @@ window.APP = {
     for (const g of localGames) merged.set(g.id, g);
     for (const g of remoteGames) merged.set(g.id, g);
     this.games = Array.from(merged.values());
+    this.updateFilterOptions();
+  },
+
+  updateFilterOptions() {
+    const hideDead = (selId, values) => {
+      const sel = document.getElementById(selId);
+      if (!sel) return;
+      for (const opt of sel.options) {
+        if (opt.value === "all") continue;
+        opt.hidden = !values.has(opt.value);
+        opt.disabled = opt.hidden;
+      }
+      if (sel.selectedOptions[0] && sel.selectedOptions[0].hidden) sel.value = "all";
+    };
+    if (!this.games.length) return;
+    hideDead("filter-region", new Set(this.games.map((g) => g.region).filter(Boolean)));
+    hideDead("filter-status", new Set(this.games.map((g) => g.status).filter(Boolean)));
   },
 
   async loadFpsRailData() {
@@ -538,7 +598,7 @@ window.APP = {
       const res = await fetch("fps_patches.json", { cache: "default" });
       if (res.ok) {
         const data = await res.json();
-        this.fpsItems = Array.isArray(data) ? data.filter((e) => e.fps && e.img).slice(0, 14) : [];
+        this.fpsItems = Array.isArray(data) ? data.filter((e) => e.img && this.has60(e)).slice(0, 14) : [];
       }
     } catch (_) {
       this.fpsItems = [];
@@ -577,7 +637,6 @@ window.APP = {
     card.addEventListener("click", (e) => {
       if (e.metaKey || e.ctrlKey || e.shiftKey) return;
       e.preventDefault();
-      history.pushState({}, "", this.patchUrl(g));
       this.openGameModal(g);
     });
 
@@ -586,11 +645,11 @@ window.APP = {
 
     const img = document.createElement("img");
     img.className = "pg-poster";
-    img.src = g.cover || "images/cover-dbxv2.svg";
+    img.src = g.cover || "images/cover-default.svg";
     img.alt = (isAr ? "غلاف لعبة " : "Cover of ") + (g.title || "");
     img.width = 600; img.height = 800;
     img.loading = "lazy";
-    img.onerror = () => { img.src = "images/cover-dbxv2.svg"; };
+    img.onerror = () => { img.src = "images/cover-default.svg"; };
 
     const grad = document.createElement("div");
     grad.className = "pg-poster-grad";
@@ -631,7 +690,7 @@ window.APP = {
     const stack = document.getElementById("hero-covers-stack");
     if (!stack) return;
     stack.textContent = "";
-    const top3 = this.games.slice(0, 3);
+    const top3 = [...this.games].sort((a, b) => this.byNewest(a, b)).slice(0, 3);
     if (!top3.length) return;
     // Center card gets index 1 for visual balance
     const ordered = top3.length === 3 ? [top3[1], top3[0], top3[2]] : top3;
@@ -648,9 +707,9 @@ window.APP = {
         this.openGameModal(g);
       });
       const img = document.createElement("img");
-      img.src = g.cover || "images/cover-dbxv2.svg";
+      img.src = g.cover || "images/cover-default.svg";
       img.alt = (window.I18N.lang === "ar" ? "غلاف لعبة " : "Cover of ") + (g.title || ""); img.width = 600; img.height = 800;
-      img.onerror = () => { img.src = "images/cover-dbxv2.svg"; };
+      img.onerror = () => { img.src = "images/cover-default.svg"; };
       card.appendChild(img);
       stack.appendChild(card);
     }
@@ -662,7 +721,7 @@ window.APP = {
       const el = document.getElementById(id);
       if (el) el.textContent = isAr ? ar : en;
     };
-    setText("rail-trending-title", "🔥 الأكثر مشاهدة", "🔥 Most Popular");
+    setText("rail-trending-title", "💬 الأكثر تعليقاً", "💬 Most Commented");
     setText("rail-ps5-title", "🎮 تعريبات PS5", "🎮 PS5 Arabic Patches");
     setText("rail-ps4-title", "🕹️ تعريبات PS4", "🕹️ PS4 Arabic Patches");
     setText("rail-fps-title", "⚡ أحدث الشفرات ورفع الفريمات (60FPS)", "⚡ Latest 60FPS & Cheats");
@@ -689,7 +748,7 @@ window.APP = {
     const ps5El = document.getElementById("ps5-rail");
     if (ps5El) {
       ps5El.textContent = "";
-      const list = this.games.filter((g) => (g.platform || "").toUpperCase() === "PS5").slice(0, 14);
+      const list = this.games.filter((g) => (g.platform || "").toUpperCase() === "PS5").sort((a, b) => this.byNewest(a, b)).slice(0, 14);
       list.forEach((g, i) => ps5El.appendChild(this.buildPortraitCard(g, i < 4 ? "new" : "upd")));
       document.getElementById("rail-ps5")?.classList.toggle("hidden", list.length === 0);
     }
@@ -698,7 +757,7 @@ window.APP = {
     const ps4El = document.getElementById("ps4-rail");
     if (ps4El) {
       ps4El.textContent = "";
-      const list = this.games.filter((g) => (g.platform || "PS4").toUpperCase() === "PS4").slice(0, 14);
+      const list = this.games.filter((g) => (g.platform || "PS4").toUpperCase() === "PS4").sort((a, b) => this.byNewest(a, b)).slice(0, 14);
       list.forEach((g, i) => ps4El.appendChild(this.buildPortraitCard(g, i < 4 ? "new" : (i < 8 ? "upd" : ""))));
       document.getElementById("rail-ps4")?.classList.toggle("hidden", list.length === 0);
     }
@@ -716,10 +775,10 @@ window.APP = {
         wrap.className = "pg-poster-wrap";
         const img = document.createElement("img");
         img.className = "pg-poster";
-        img.src = f.img || "images/cover-dbxv2.svg";
+        img.src = f.img || "images/cover-default.svg";
         img.alt = (isAr ? "غلاف لعبة " : "Cover of ") + (f.t || ""); img.width = 600; img.height = 800;
         img.loading = "lazy";
-        img.onerror = () => { img.src = "images/cover-dbxv2.svg"; };
+        img.onerror = () => { img.src = "images/cover-default.svg"; };
 
         const grad = document.createElement("div");
         grad.className = "pg-poster-grad";
@@ -751,13 +810,15 @@ window.APP = {
       if (status !== "all" && g.status !== status) return false;
       if (region !== "all" && g.region !== region) return false;
       if (q) {
-        const hay = `${g.title || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""} ${g.game_version || ""} ${g.patch_version || ""} ${g.file_size || ""} ${g.notes_ar || ""} ${g.notes_en || ""} ${this.variantLabel(g, true)} ${this.variantLabel(g, false)}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const hay = `${g.title || ""} ${g.cusa || ""} ${g.region || ""} ${g.platform || ""} ${g.game_version || ""} ${g.patch_version || ""} ${g.file_size || ""} ${g.notes_ar || ""} ${g.notes_en || ""} ${this.variantLabel(g, true)} ${this.variantLabel(g, false)}`;
+        if (!this.matchesSearch(hay, q)) return false;
       }
       return true;
     });
 
-    if (sort === "progress") {
+    if (sort === "newest") {
+      list = [...list].sort((a, b) => this.byNewest(a, b));
+    } else if (sort === "progress") {
       list = [...list].sort((a, b) => (b.progress || 0) - (a.progress || 0));
     } else if (sort === "name") {
       list = [...list].sort((a, b) => String(a.title || "").localeCompare(String(b.title || "")));
@@ -811,13 +872,14 @@ window.APP = {
 
     // Cover
     const cover = document.createElement("img");
-    cover.src = g.cover || "images/cover-dbxv2.svg";
+    cover.src = g.cover || "images/cover-default.svg";
     cover.alt = g.title || "";
     cover.style.width = "100%";
     cover.style.maxHeight = "310px";
     cover.style.objectFit = "cover";
     cover.style.borderRadius = "14px";
     cover.style.marginBottom = "1rem";
+    cover.onerror = () => { cover.onerror = null; cover.src = "images/cover-default.svg"; };
     body.appendChild(cover);
     const permWrap = document.createElement("p");
     const perm = document.createElement("a");
@@ -898,8 +960,8 @@ window.APP = {
     if (g.file_name) rows.push([window.I18N.t("detailFileName"), g.file_name, true]);
     const firmware = g.firmware_required || g.required_firmware || g.required_system_or_hen;
     if (firmware) rows.push([window.I18N.t("detailFirmware"), firmware, true]);
-    if (g.updated_at) rows.push([window.I18N.t("detailUpdated"), new Date(g.updated_at).toLocaleDateString(isAr ? "ar" : "en"), false]);
-    if (g.link_last_checked_at) rows.push([window.I18N.t("detailLinkChecked"), new Date(g.link_last_checked_at).toLocaleDateString(isAr ? "ar" : "en"), false]);
+    if (g.updated_at && this.fmtDate(g.updated_at, isAr)) rows.push([window.I18N.t("detailUpdated"), this.fmtDate(g.updated_at, isAr), false]);
+    if (g.link_last_checked_at && this.fmtDate(g.link_last_checked_at, isAr)) rows.push([window.I18N.t("detailLinkChecked"), this.fmtDate(g.link_last_checked_at, isAr), false]);
 
     for (const [k, v, copyable] of rows) {
       const tr = document.createElement("tr");
@@ -954,7 +1016,7 @@ window.APP = {
         let host = "";
         try { host = new URL(lnk.url).hostname.replace(/^www\./, ""); } catch (_) {}
         const mainText = document.createElement("span");
-        mainText.textContent = lnk.label || window.I18N.t("downloadLinkNum", { n: idx + 1 });
+        mainText.textContent = lnk.label || host || window.I18N.t("downloadLinkNum", { n: idx + 1 });
         const hostSpan = document.createElement("span");
         hostSpan.className = "dl-link-host";
         hostSpan.textContent = host || "↗";
@@ -987,7 +1049,9 @@ window.APP = {
     henLink.className = "btn btn-cyan btn-sm";
     henLink.href = henUrl;
     henLink.textContent = window.I18N.t("gameCheatsLinkBtn");
-    extraWrap.appendChild(henLink);
+    const knownMissingHen = ["CUSA14638","PPSA25907","PPSA08560","PPSA37142","PPSA09826","PPSA02343","CUSA36847","CUSA01009","CUSA00495","CUSA00504","CUSA37522","CUSA00035","CUSA08004","CUSA03773","CUSA00342","CUSA01013","CUSA16746","CUSA15487"];
+    const henKnown = firstCusa && (this.catalogIds ? this.catalogIds.has(firstCusa.toUpperCase()) : !knownMissingHen.includes(firstCusa.toUpperCase()));
+    if (henKnown) extraWrap.appendChild(henLink);
 
     const reportBtn = document.createElement("button");
     reportBtn.type = "button";
@@ -1202,7 +1266,7 @@ window.APP = {
     body.appendChild(cList);
 
     modal.classList.remove("hidden");
-    this.pushModal("game-modal", () => this.closeGameModal());
+    this.pushModal("game-modal", () => this.closeGameModal(), this.patchUrl(g));
     window.CHAT.loadGameComments(g.id);
   },
 
@@ -1385,13 +1449,6 @@ window.APP = {
   }
 };
 
-const __bootApp = () => {
-  window.APP.init();
-  ["search-input", "filter-status", "filter-region", "sort-select"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("input", () => { window.APP.visibleCount = 24; });
-    if (el) el.addEventListener("change", () => { window.APP.visibleCount = 24; });
-  });
-};
+const __bootApp = () => { window.APP.init(); };
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", __bootApp);
 else __bootApp();

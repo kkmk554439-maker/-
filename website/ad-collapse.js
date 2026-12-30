@@ -7,7 +7,7 @@
 (function () {
   "use strict";
   var SELECTOR = ".mondiad-banner-wrap, .ad-slot";
-  var CHECKS = [1000, 2500, 5000, 10000];
+  var CHECKS = [5000, 10000, 20000, 40000, 60000];
 
   function visible(el) {
     if (!el || el.hidden) return false;
@@ -74,6 +74,10 @@
   function evaluate(finalCheck) {
     document.querySelectorAll(SELECTOR).forEach(function (box) {
       if (box.classList.contains("hidden")) return;
+      // Temporarily un-hide to measure: a late creative inside a
+      // display:none slot reports zero size and would stay hidden forever.
+      var wasEmpty = box.classList.contains("ad-empty");
+      if (wasEmpty) box.classList.remove("ad-empty");
       var state = containerState(box);
       if (state === "filled") {
         if (!box.classList.contains("ad-filled")) box.classList.add("ad-filled");

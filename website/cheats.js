@@ -7,6 +7,27 @@ window.CHEATS = {
   pageSize: 60,
   visibleCount: 60,
 
+  fetchTimeout(url, ms = 4000) {
+    const ctrl = new AbortController();
+    const t = setTimeout(() => ctrl.abort(), ms);
+    return fetch(url, { cache: "default", signal: ctrl.signal }).finally(() => clearTimeout(t));
+  },
+  withTimeout(promise, ms = 4000) {
+    return Promise.race([Promise.resolve(promise), new Promise((r) => setTimeout(() => r(null), ms))]).catch(() => null);
+  },
+  platformOf(entry) {
+    const id = String(entry.id || "").toUpperCase();
+    const pre = id.slice(0, 4), num = parseInt(id.slice(4), 10) || 0;
+    if (pre === "PPSA") return "PS5";
+    if (pre === "CUSA") return "PS4";
+    if (pre === "SLPM") return "PS2";
+    if (["SLUS", "SLES", "SCES", "SLPS"].includes(pre)) return num >= 20000 ? "PS2" : "PS1";
+    if (pre === "SCUS") return "PS1";
+    return entry.p || pre || "PS4";
+  },
+  normSearch(v) { return window.APP ? window.APP.normSearch(v) : String(v || "").toLowerCase(); },
+  matchesSearch(hay, q) { return window.APP ? window.APP.matchesSearch(hay, q) : String(hay).toLowerCase().includes(String(q).toLowerCase()); },
+
   async init() {
     if (!document.getElementById("cheats-grid")) return;
     this.bindControls();
@@ -20,8 +41,10 @@ window.CHEATS = {
 
     document.addEventListener("i18n:changed", () => this.render());
     document.addEventListener("auth:changed", () => this.loadCustomAndRender());
-    await Promise.all([this.loadCatalog(), this.loadCustom()]);
+    // Local catalog first: never wait on Supabase for first render.
+    await this.loadCatalog();
     this.render();
+    this.loadCustom().then(() => this.render()).catch(() => {});
   },
 
   bindControls() {
@@ -68,7 +91,7 @@ window.CHEATS = {
 
   async loadCatalog() {
     try {
-      const res = await fetch("cheats_catalog.json", { cache: "default" });
+      const res = await this.fetchTimeout("cheats_catalog.json", 4000);
       if (res.ok) {
         const data = await res.json();
         this.catalog = Array.isArray(data) ? data : [];
@@ -84,12 +107,12 @@ window.CHEATS = {
       this.items = [];
       return;
     }
-    const { data, error } = await window.AUTH.client
+    const res = await this.withTimeout(window.AUTH.client
       .from("game_cheats")
       .select("*")
       .eq("published", true)
-      .order("created_at", { ascending: false });
-    if (!error && Array.isArray(data)) this.items = data;
+      .order("created_at", { ascending: false }), 4000);
+    if (res && !res.error && Array.isArray(res.data)) this.items = res.data;
   },
 
   async loadCustomAndRender() {
@@ -121,8 +144,8 @@ window.CHEATS = {
       if (type !== "all" && item.cheat_type !== type) return false;
       if (ver && !String(item.game_version || "").toLowerCase().includes(ver)) return false;
       if (q) {
-        const hay = `${item.game_title || ""} ${item.cusa || ""} ${item.title_ar || ""} ${item.title_en || ""} ${item.description_ar || ""} ${item.description_en || ""}`.toLowerCase();
-        if (!hay.includes(q)) return false;
+        const hay = `${item.game_title || ""} ${item.cusa || ""} ${item.title_ar || ""} ${item.title_en || ""} ${item.description_ar || ""} ${item.description_en || ""}`;
+        if (!this.matchesSearch(hay, q)) return false;
       }
       return true;
     });
@@ -132,14 +155,13 @@ window.CHEATS = {
     const q = (document.getElementById("cheats-search")?.value || "").trim().toLowerCase();
     const ver = (document.getElementById("cheats-version-filter")?.value || "").trim().toLowerCase();
     const type = document.getElementById("cheats-type-filter")?.value || "all";
-    if (type !== "all" && type !== "cheat") return [];
 
     return this.catalog.filter((e) => {
-      if (this.activePlatform !== "all" && e.p !== this.activePlatform) return false;
+      if (this.activePlatform !== "all" && this.platformOf(e) !== this.activePlatform) return false;
+      // Catalog entries match fps/performance by keywords found in their cheat names (kw).
+      if ((type === "fps" || type === "performance") && !(e.kw || []).includes(type)) return false;
       if (ver && !e.vs.some((x) => String(x.v || "").toLowerCase().includes(ver))) return false;
-      if (q) {
-        if (!String(e.t || "").toLowerCase().includes(q) && !String(e.id || "").toLowerCase().includes(q)) return false;
-      }
+      if (q && !this.matchesSearch(`${e.t || ""} ${e.id || ""}`, q)) return false;
       return true;
     });
   },
@@ -149,7 +171,7 @@ window.CHEATS = {
     if (bucket) {
       try {
         if (!this.bucketCache[bucket]) {
-          const res = await fetch(`cheats_data/${encodeURIComponent(bucket)}.json`, { cache: "default" });
+          const res = await this.fetchTimeout(`cheats_data/${encodeURIComponent(bucket)}.json`, 4000);
           if (res.ok) {
             this.bucketCache[bucket] = await res.json();
           } else {
@@ -177,7 +199,7 @@ window.CHEATS = {
       }
     }
 
-    const res = await fetch(`/api/hencheats-game?id=${encodeURIComponent(id)}&ver=${encodeURIComponent(ver)}`);
+    const res = await this.fetchTimeout(`/api/hencheats-game?id=${encodeURIComponent(id)}&ver=${encodeURIComponent(ver)}`, 4000);
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     return await res.json();
   },
@@ -202,9 +224,9 @@ window.CHEATS = {
 
     const coverImg = document.createElement("img");
     coverImg.className = "hc-detail-cover";
-    coverImg.src = entry.img || "images/cover-dbxv2.svg";
+    coverImg.src = entry.img || "images/cover-default.svg";
     coverImg.alt = entry.t;
-    coverImg.onerror = () => { coverImg.src = "images/cover-dbxv2.svg"; };
+    coverImg.onerror = () => { coverImg.src = "images/cover-default.svg"; };
 
     const info = document.createElement("div");
     info.className = "hc-detail-info";
@@ -217,8 +239,9 @@ window.CHEATS = {
     kRow.style.marginBottom = "0.45rem";
 
     const platBadge = document.createElement("span");
-    platBadge.className = "badge " + (entry.p === "PS5" ? "badge-ps5" : "badge-ps4");
-    platBadge.textContent = entry.p;
+    const entryPlat = this.platformOf(entry);
+    platBadge.className = "badge " + (entryPlat === "PS5" ? "badge-ps5" : "badge-ps4");
+    platBadge.textContent = entryPlat;
 
     const idBadge = document.createElement("span");
     idBadge.className = "badge mono";
@@ -521,16 +544,17 @@ window.CHEATS = {
 
       const img = document.createElement("img");
       img.className = "hc-cover";
-      img.src = e.img || "images/cover-dbxv2.svg";
+      img.src = e.img || "images/cover-default.svg";
       img.alt = (window.I18N.lang === "ar" ? "غلاف لعبة " : "Cover of ") + (e.t || ""); img.width = 600; img.height = 600;
       img.loading = "lazy";
-      img.onerror = () => { img.src = "images/cover-dbxv2.svg"; };
+      img.onerror = () => { img.src = "images/cover-default.svg"; };
 
       const badges = document.createElement("div");
       badges.className = "badge-row";
       const platBadge = document.createElement("span");
-      platBadge.className = "badge " + (e.p === "PS5" ? "badge-ps5" : "badge-ps4");
-      platBadge.textContent = e.p;
+      const ePlat = this.platformOf(e);
+      platBadge.className = "badge " + (ePlat === "PS5" ? "badge-ps5" : "badge-ps4");
+      platBadge.textContent = ePlat;
       badges.appendChild(platBadge);
 
       const grad = document.createElement("div");

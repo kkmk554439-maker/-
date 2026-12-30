@@ -80,7 +80,7 @@ window.I18N_MESSAGES = {
     heroCheats: "شفرات HEN",
     heroChat: "انضم للشات",
 
-    statGamesLabel: "لعبة معرّبة",
+    statGamesLabel: "باتش تعريب",
     statPS4Label: "باتش PS4",
     statPS5Label: "باتش PS5",
     statCheatsLabel: "إدخال شفرات HEN",
@@ -435,7 +435,7 @@ window.I18N_MESSAGES = {
     heroCheats: "HEN Cheats",
     heroChat: "Open Live Chat",
 
-    statGamesLabel: "Localized Games",
+    statGamesLabel: "Localization Patches",
     statPS4Label: "PS4 Patches",
     statPS5Label: "PS5 Patches",
     statCheatsLabel: "HEN cheat entries",

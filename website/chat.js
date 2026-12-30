@@ -19,7 +19,9 @@ window.CHAT = {
 
   formatTime(iso) {
     try {
-      return new Date(iso).toLocaleString(window.I18N.lang === "ar" ? "ar-EG" : "en-US", {
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return "";
+      return d.toLocaleString(window.I18N.lang === "ar" ? "ar-EG" : "en-US", {
         hour: "2-digit",
         minute: "2-digit",
         month: "short",
@@ -218,7 +220,7 @@ window.CHAT = {
     const { data, error } = await window.AUTH.client
       .from("chat_messages")
       .select("id, user_id, content, created_at, profiles(display_name, role)")
-      .order("created_at", { ascending: true })
+      .order("created_at", { ascending: false })
       .limit(80);
 
     if (error) {
@@ -226,7 +228,7 @@ window.CHAT = {
       this.renderEmpty("chat-messages", "chatEmpty");
       return;
     }
-    this.lastChatRows = data || [];
+    this.lastChatRows = (data || []).slice().reverse();
     this.renderMessages("chat-messages", this.lastChatRows, "chat_messages", "chatEmpty");
   },
 
@@ -242,7 +244,8 @@ window.CHAT = {
 
   async loadAllCommentCounts() {
     if (!window.AUTH.configured) return;
-    const { data, error } = await window.AUTH.client.from("game_comments").select("game_id");
+    if (!document.getElementById("trending-rail")) return;
+    const { data, error } = await window.AUTH.client.from("game_comments").select("game_id").order("created_at", { ascending: false }).limit(1000);
     if (error || !data) return;
     const counts = {};
     for (const row of data) counts[row.game_id] = (counts[row.game_id] || 0) + 1;

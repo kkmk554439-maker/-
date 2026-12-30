@@ -4,6 +4,10 @@ window.FPS = {
   activePlatform: "all",
   visibleCount: 48,
 
+  has60(e) { return (e.patches || []).some((x) => /60\s*fps/i.test(x.n || "")); },
+  normSearch(v) { return window.APP ? window.APP.normSearch(v) : String(v || "").toLowerCase(); },
+  matchesSearch(hay, q) { return window.APP ? window.APP.matchesSearch(hay, q) : String(hay).toLowerCase().includes(String(q).toLowerCase()); },
+
   async init() {
     if (!document.getElementById("fps-grid")) return;
     this.bindControls();
@@ -49,15 +53,16 @@ window.FPS = {
         this.activePlatform = btn.getAttribute("data-platform") || "all";
         document.querySelectorAll("#fps-platform-tabs .tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
+        this.visibleCount = 48;
         this.render();
       });
     });
     for (const id of ["fps-search", "fps-version-filter"]) {
       const el = document.getElementById(id);
-      if (el) el.addEventListener("input", () => this.render());
+      if (el) el.addEventListener("input", () => { this.visibleCount = 48; this.render(); });
     }
     const typeSel = document.getElementById("fps-type-filter");
-    if (typeSel) typeSel.addEventListener("change", () => this.render());
+    if (typeSel) typeSel.addEventListener("change", () => { this.visibleCount = 48; this.render(); });
 
     const modal = document.getElementById("fps-modal");
     const closeBtn = document.getElementById("fps-modal-close");
@@ -79,7 +84,9 @@ window.FPS = {
 
   async loadData() {
     try {
-      const res = await fetch("fps_patches.json", { cache: "default" });
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 4000);
+      const res = await fetch("fps_patches.json", { cache: "default", signal: ctrl.signal }).finally(() => clearTimeout(timer));
       if (res.ok) {
         const data = await res.json();
         this.items = Array.isArray(data) ? data : [];
@@ -99,11 +106,10 @@ window.FPS = {
       if (this.activePlatform !== "all" && e.p !== this.activePlatform) return false;
       if (type === "fps" && !e.fps) return false;
       if (type === "other" && e.fps) return false;
-      if (ver && !(e.patches || []).some((p) => String(p.v || "").toLowerCase().includes(ver))) return false;
+      if (ver && !(e.patches || []).some((p) => String(p.v || "").toLowerCase() === "mask" || String(p.v || "").toLowerCase().includes(ver))) return false;
       if (q) {
-        const idsStr = (e.ids || []).join(" ").toLowerCase();
-        const namesStr = (e.patches || []).map((p) => p.n || "").join(" ").toLowerCase();
-        if (!String(e.t || "").toLowerCase().includes(q) && !idsStr.includes(q) && !namesStr.includes(q)) return false;
+        const hay = `${e.t || ""} ${(e.ids || []).join(" ")} ${(e.patches || []).map((p) => p.n || "").join(" ")}`;
+        if (!this.matchesSearch(hay, q)) return false;
       }
       return true;
     });
@@ -142,10 +148,10 @@ window.FPS = {
     pb.textContent = entry.p;
     kRow.appendChild(pb);
 
-    if (entry.fps) {
+    if (this.has60(entry)) {
       const fb = document.createElement("span");
       fb.className = "badge badge-fps";
-      fb.textContent = "60FPS / FPS";
+      fb.textContent = "60FPS";
       kRow.appendChild(fb);
     }
 
@@ -216,7 +222,7 @@ window.FPS = {
       if (p.v) {
         const vb = document.createElement("span");
         vb.className = "badge mono";
-        vb.textContent = `AppVer: ${p.v}`;
+        vb.textContent = String(p.v).toLowerCase() === "mask" ? (isAr ? "أي إصدار" : "Any version") : `AppVer: ${p.v}`;
         sh.appendChild(vb);
       }
       card.appendChild(sh);
@@ -300,7 +306,7 @@ window.FPS = {
       platBadge.textContent = e.p;
       badges.appendChild(platBadge);
 
-      if (e.fps) {
+      if (this.has60(e)) {
         const fb = document.createElement("span");
         fb.className = "badge badge-fps";
         fb.textContent = "60FPS";

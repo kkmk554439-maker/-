@@ -6,6 +6,11 @@ const GEMINI_MODEL = "gemini-2.5-flash";
 const aiRateMap = new Map();
 let aiContextCache = { ts: 0, text: "" };
 
+function fetchT(url, opts = {}, ms = 8000) {
+  const signal = typeof AbortSignal !== "undefined" && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined;
+  return fetch(url, { ...opts, signal });
+}
+
 function getAllowedOrigin(request) {
   const origin = request.headers.get("Origin") || "";
   if (!origin) return "https://ps4-arabic.05350-patch.workers.dev";
@@ -84,10 +89,10 @@ async function getSiteAiContext(env, request) {
   // 2. Live Supabase published games & published cheats ONLY (zero drafts, emails, keys, or admin fields)
   try {
     const [sbGamesRes, sbCheatsRes] = await Promise.all([
-      fetch(`${sbUrl}/rest/v1/games?published=eq.true&select=title,platform,cusa,region,game_version,patch_version,file_size,status,progress&limit=200`, {
+      fetchT(`${sbUrl}/rest/v1/games?published=eq.true&select=title,platform,cusa,region,game_version,patch_version,file_size,status,progress&limit=200`, {
         headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
       }),
-      fetch(`${sbUrl}/rest/v1/game_cheats?published=eq.true&select=game_title,platform,cusa,game_version,cheat_type,title_ar,title_en&limit=150`, {
+      fetchT(`${sbUrl}/rest/v1/game_cheats?published=eq.true&select=game_title,platform,cusa,game_version,cheat_type,title_ar,title_en&limit=150`, {
         headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
       })
     ]);
@@ -152,7 +157,7 @@ async function logVisitorChat(env, sessionId, visitorMsg, assistantReply, lang) 
   const srk = (env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!srk || !visitorMsg) return;
   try {
-    await fetch(`${sbUrl}/rest/v1/ai_chat_logs`, {
+    await fetchT(`${sbUrl}/rest/v1/ai_chat_logs`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
@@ -197,7 +202,7 @@ async function invokeProvider(provider, apiKey, systemPrompt, userMessage, maxOu
       headers["HTTP-Referer"] = "https://ps4-arabic.05350-patch.workers.dev";
       headers["X-Title"] = "ArabPatch";
     }
-    const res = await fetch(endpoint, { method: "POST", headers, body: JSON.stringify(payload) });
+    const res = await fetchT(endpoint, { method: "POST", headers, body: JSON.stringify(payload) }, 30000);
     if (res.status === 429) return { ok: false, rateLimited: true, status: 429 };
     if (res.status === 401 || res.status === 403) return { ok: false, invalid: true, status: res.status };
     if (!res.ok) return { ok: false, status: res.status };
@@ -218,14 +223,14 @@ async function invokeProvider(provider, apiKey, systemPrompt, userMessage, maxOu
       responseMimeType
     }
   };
-  const res = await fetch(endpoint, {
+  const res = await fetchT(endpoint, {
     method: "POST",
     headers: {
       "Content-Type": "application/json",
       "x-goog-api-key": apiKey
     },
     body: JSON.stringify(payload)
-  });
+  }, 30000);
   if (res.status === 429) return { ok: false, rateLimited: true, status: 429 };
   if (res.status === 401 || res.status === 403) return { ok: false, invalid: true, status: res.status };
   if (!res.ok) return { ok: false, status: res.status };
@@ -239,7 +244,7 @@ async function sbAdminPatchKey(env, keyId, patchObj) {
   const srk = (env.SUPABASE_SERVICE_ROLE_KEY || "").trim();
   if (!srk || !keyId) return;
   try {
-    await fetch(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}`, {
+    await fetchT(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}`, {
       method: "PATCH",
       headers: {
         "Content-Type": "application/json",
@@ -262,7 +267,7 @@ async function callGemini(env, systemPrompt, userMessage, maxOutputTokens = 650,
   let dbError = "";
   if (srk) {
     try {
-      const kRes = await fetch(`${sbUrl}/rest/v1/ai_api_keys?select=*&order=priority.asc,created_at.asc`, {
+      const kRes = await fetchT(`${sbUrl}/rest/v1/ai_api_keys?select=*&order=priority.asc,created_at.asc`, {
         headers: { apikey: srk, Authorization: `Bearer ${srk}` }
       });
       if (kRes.ok) {
@@ -380,14 +385,14 @@ async function verifyAdminJwt(request, env) {
   const sbUrl = env.SUPABASE_URL || SUPABASE_DEFAULT_URL;
   const sbKey = env.SUPABASE_ANON_KEY || SUPABASE_DEFAULT_ANON_KEY;
   try {
-    const userRes = await fetch(`${sbUrl}/auth/v1/user`, {
+    const userRes = await fetchT(`${sbUrl}/auth/v1/user`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${token}` }
     });
     if (!userRes.ok) return { ok: false, status: 401, error: "Invalid session" };
     const user = await userRes.json();
     if (!user || !user.id) return { ok: false, status: 401, error: "Invalid user" };
 
-    const profRes = await fetch(`${sbUrl}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,is_banned,display_name`, {
+    const profRes = await fetchT(`${sbUrl}/rest/v1/profiles?id=eq.${encodeURIComponent(user.id)}&select=role,is_banned,display_name`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${token}` }
     });
     if (!profRes.ok) return { ok: false, status: 403, error: "Profile check failed" };
@@ -409,7 +414,7 @@ function withSecurityHeaders(response) {
   if (!headers.has("Referrer-Policy")) headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   if (!headers.has("Permissions-Policy")) headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   if ((headers.get("Content-Type") || "").includes("text/html") && !headers.has("Content-Security-Policy")) {
-    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com; frame-src https://*.hokmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
+    headers.set("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.jsdelivr.net https://*.hokmnd.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://*.hokmnd.com; frame-src https://*.hokmnd.com; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'");
   }
   return new Response(response.body, {
     status: response.status,
@@ -455,7 +460,7 @@ async function loadPatchGames(env, request) {
   try {
     const sbUrl = (env.SUPABASE_URL || SUPABASE_DEFAULT_URL).trim().replace(/\/+$/, "");
     const sbKey = (env.SUPABASE_ANON_KEY || SUPABASE_DEFAULT_ANON_KEY).trim();
-    const res = await fetch(`${sbUrl}/rest/v1/games?select=*&published=eq.true&order=created_at.desc`, {
+    const res = await fetchT(`${sbUrl}/rest/v1/games?select=*&published=eq.true&order=created_at.desc`, {
       headers: { apikey: sbKey, Authorization: `Bearer ${sbKey}` }
     });
     if (res.ok) {
@@ -488,12 +493,13 @@ function patchVariantLabel(g) {
   if (g.file_size) parts.push(g.file_size);
   return [...new Set(parts.filter(Boolean))].join(" · ");
 }
-function patchPageHtml(g) {
+function patchPageHtml(g, catalogIds) {
   const slug = patchSlug(g);
   const canon = `${SITE_ORIGIN}/patch/${slug}`;
   const title = g.title || "باتش تعريب";
   const platform = (g.platform || "PS4").toUpperCase();
-  const desc = (g.description_ar || g.description_en || `باتش تعريب ${title} على ${platform} — رمز ${g.cusa || ""}، تحديث اللعبة ${g.game_version || ""}.`).slice(0, 300);
+  const descFull = g.description_ar || g.description_en || `باتش تعريب ${title} على ${platform} — رمز ${g.cusa || ""}، تحديث اللعبة ${g.game_version || ""}.`;
+  const desc = descFull.slice(0, 300);
   const cover = safeHttpsUrl(g.cover) || `${SITE_ORIGIN}/images/logo.jpg`;
   const rows = [
     ["المنصة", platform], ["رمز اللعبة CUSA/PPSA", g.cusa], ["المنطقة", g.region],
@@ -504,15 +510,15 @@ function patchPageHtml(g) {
     ["المترجم / المصدر", patchTeamName(g)],
     ["اسم الملف", g.file_name],
     ["إصدار النظام / HEN المطلوب", g.firmware_required || g.required_firmware || g.required_system_or_hen],
-    ["آخر تحديث", g.updated_at ? String(g.updated_at).slice(0, 10) : ""],
-    ["آخر فحص للرابط", g.link_last_checked_at ? String(g.link_last_checked_at).slice(0, 10) : ""]
+    ["آخر تحديث", g.updated_at && !isNaN(Date.parse(g.updated_at)) ? String(g.updated_at).slice(0, 10) : ""],
+    ["آخر فحص للرابط", g.link_last_checked_at && !isNaN(Date.parse(g.link_last_checked_at)) ? String(g.link_last_checked_at).slice(0, 10) : ""]
   ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
   const links = [];
   if (Array.isArray(g.links)) for (const l of g.links) {
     const u = safeHttpsUrl(l && (l.url || l.href));
-    if (u) links.push({ label: (l && l.label) || "رابط تنزيل", url: u });
+    if (u) links.push({ label: (l && l.label) || new URL(u).hostname.replace(/^www\./, ""), url: u });
   }
-  if (!links.length && safeHttpsUrl(g.download_url)) links.push({ label: "رابط التنزيل", url: safeHttpsUrl(g.download_url) });
+  if (!links.length && safeHttpsUrl(g.download_url)) links.push({ label: new URL(safeHttpsUrl(g.download_url)).hostname.replace(/^www\./, ""), url: safeHttpsUrl(g.download_url) });
   const shots = (Array.isArray(g.screenshots) ? g.screenshots : []).map(safeHttpsUrl).filter(Boolean);
   const steps = Array.isArray(g.install_steps_ar) ? g.install_steps_ar : [];
   const jsonLd = JSON.stringify({
@@ -541,8 +547,8 @@ function patchPageHtml(g) {
   <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="/style.css?v=20261230d" />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/style.css?v=20261230f" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -578,7 +584,7 @@ function patchPageHtml(g) {
       <img src="${escHtml(cover)}" alt="غلاف لعبة ${escHtml(title)}" width="600" height="800" />
       <div>
         <h1>تعريب ${escHtml(title)} — ${escHtml(platform)}</h1>
-        <p>${escHtml(desc)}</p>
+        <p style="white-space:pre-line;">${escHtml(descFull)}</p>
         <p class="notice">⚠️ تأكد من مطابقة رمز اللعبة والمنطقة ورقم تحديث اللعبة قبل التركيب، وخذ نسخة احتياطية من ملف الحفظ.</p>
       </div>
     </div>
@@ -587,12 +593,12 @@ function patchPageHtml(g) {
       ${rows.map(([k, v]) => `<tr><th>${escHtml(k)}</th><td><span class="mono" dir="ltr">${escHtml(v)}</span></td></tr>`).join("\n      ")}
     </tbody></table>
     <h2>روابط التنزيل</h2>
-    ${links.length ? `<ul>${links.map((l) => `<li><a href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">${escHtml(l.label)}</a></li>`).join("")}</ul>` : "<p>رابط التنزيل غير متاح حالياً. أبلغ عن ذلك من الصفحة الرئيسية.</p>"}
+    ${links.length ? `<ul>${links.map((l) => `<li><a class="patch-download-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">${escHtml(l.label)}</a></li>`).join("")}</ul>` : "<p>رابط التنزيل غير متاح حالياً. أبلغ عن ذلك من الصفحة الرئيسية.</p>"}
     ${g.story_ar ? `<h2>قصة اللعبة</h2><p style="white-space:pre-line;">${escHtml(g.story_ar)}</p>` : ""}
     ${shots.length ? `<h2>لقطات شاشة</h2><div class="screenshots-grid">${shots.map((s, i) => `<img class="screenshot-thumb" src="${escHtml(s)}" alt="${escHtml(title)} — لقطة شاشة ${i + 1}" width="1280" height="720" loading="lazy" />`).join("")}</div>` : ""}
     ${steps.length ? `<h2>خطوات التركيب</h2><ol class="guide-steps">${steps.map((s) => `<li>${escHtml(s)}</li>`).join("")}</ol>` : ""}
     ${g.notes_ar ? `<h2>ملاحظات</h2><p class="muted">${escHtml(g.notes_ar)}</p>` : ""}
-    <p><a href="/guides">دليل التركيب الكامل</a> · <a href="/cheats?q=${encodeURIComponent(String(g.cusa || "").split(/[\s/]+/)[0])}">شفرات HEN لهذه اللعبة</a> · <a href="/">كل التعريبات</a></p>
+    <p><a href="/guides">دليل التركيب الكامل</a>${catalogIds && catalogIds.has(String(g.cusa || "").split(/[\s/,]+/)[0].toUpperCase()) ? ` · <a href="/cheats?q=${encodeURIComponent(String(g.cusa || "").split(/[\s/,]+/)[0])}">شفرات HEN لهذه اللعبة</a>` : ""} · <a href="/">كل التعريبات</a></p>
   </main>
   <div class="mondiad-banner-wrap" aria-label="إعلان"><div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div></div>
   <footer class="site-footer"><div class="container" style="padding:1.2rem 0;">
@@ -601,17 +607,34 @@ function patchPageHtml(g) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230d" defer></script>
-  <script src="/ad-collapse.js?v=20261230d" defer></script>
+  <script src="/static-header.js?v=20261230f" defer></script>
+  <script src="/ad-collapse.js?v=20261230f" defer></script>
 </body>
 </html>`;
+}
+let catalogIdsCache = { ts: 0, ids: null };
+async function loadCatalogIds(env, request) {
+  const now = Date.now();
+  if (catalogIdsCache.ids && now - catalogIdsCache.ts < 300000) return catalogIdsCache.ids;
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/cheats_catalog.json", request.url)));
+    if (res.ok) {
+      const arr = await res.json();
+      if (Array.isArray(arr)) {
+        catalogIdsCache = { ts: now, ids: new Set(arr.map((e) => String(e.id || "").toUpperCase())) };
+        return catalogIdsCache.ids;
+      }
+    }
+  } catch (_) {}
+  return catalogIdsCache.ids;
 }
 async function handlePatchRoute(request, env, slug) {
   const games = await loadPatchGames(env, request);
   const g = games.find((x) => patchSlug(x) === slug) || games.find((x) => slugify(x.title) === slug);
   if (!g) return null;
-  return withSecurityHeaders(new Response(patchPageHtml(g), {
-    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "public, max-age=300" }
+  const catalogIds = await loadCatalogIds(env, request);
+  return withSecurityHeaders(new Response(patchPageHtml(g, catalogIds), {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   }));
 }
 async function handleSitemap(request, env) {
@@ -630,7 +653,7 @@ export default {
     const url = new URL(request.url);
 
     // Database schema/migration files stay in the project and GitHub, never public assets.
-    if (url.pathname.toLowerCase().endsWith(".sql")) {
+    if (/\.(sql|md)$/i.test(url.pathname)) {
       const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", request.url)));
       if (nf.ok) {
         return withSecurityHeaders(new Response(request.method === "HEAD" ? null : nf.body, {
@@ -639,6 +662,15 @@ export default {
         }));
       }
       return withSecurityHeaders(new Response("Not found", { status: 404, headers: { "Cache-Control": "no-store" } }));
+    }
+
+    if (url.pathname === "/favicon.ico") {
+      const logo = await env.ASSETS.fetch(new Request(new URL("/images/logo.jpg", request.url)));
+      if (logo.ok) {
+        return withSecurityHeaders(new Response(request.method === "HEAD" ? null : logo.body, {
+          headers: { "Content-Type": "image/jpeg", "Cache-Control": "public, max-age=86400" }
+        }));
+      }
     }
 
     // Clean URLs: redirect *.html to extensionless (except admin + verification files)
@@ -658,7 +690,7 @@ export default {
     // Server-side proxy for ollpll.com to bypass browser CORS in Admin Panel
     if (url.pathname === "/api/ollpll") {
       try {
-        const upstream = await fetch("https://ollpll.com/api/site", {
+        const upstream = await fetchT("https://ollpll.com/api/site", {
           headers: {
             Accept: "application/json",
             "User-Agent": "ArabPatch-PS4-Worker/1.0"
@@ -699,7 +731,7 @@ export default {
       }
       try {
         const upstreamUrl = `https://hencheats.vercel.app/game/${encodeURIComponent(id)}/${encodeURIComponent(ver)}/`;
-        const upstream = await fetch(upstreamUrl, {
+        const upstream = await fetchT(upstreamUrl, {
           headers: { "User-Agent": "ArabPatch-PS4-Worker/1.0" }
         });
         if (!upstream.ok) {
@@ -783,10 +815,10 @@ export default {
     if (url.pathname === "/api/hencheats-catalog") {
       try {
         const [catRes, covRes] = await Promise.all([
-          fetch("https://hencheats.vercel.app/data/catalog.json", {
+          fetchT("https://hencheats.vercel.app/data/catalog.json", {
             headers: { Accept: "application/json", "User-Agent": "ArabPatch-PS4-Worker/1.0" }
           }),
-          fetch("https://hencheats.vercel.app/data/covers.json", {
+          fetchT("https://hencheats.vercel.app/data/covers.json", {
             headers: { Accept: "application/json", "User-Agent": "ArabPatch-PS4-Worker/1.0" }
           })
         ]);
@@ -859,7 +891,7 @@ export default {
       const dir = plat === "PS5" ? "xml_prospero" : "xml";
       const upstreamUrl = `https://raw.githubusercontent.com/illusionyy/PS-Game-Patch/main/patches/${dir}/${encodeURIComponent(file)}`;
       try {
-        const upstream = await fetch(upstreamUrl, {
+        const upstream = await fetchT(upstreamUrl, {
           headers: { "User-Agent": "ArabPatch-PS4-Worker/1.0" }
         });
         if (!upstream.ok) {
@@ -1120,7 +1152,7 @@ export default {
       if (keyId) {
         const readKey = srk || env.SUPABASE_ANON_KEY || SUPABASE_DEFAULT_ANON_KEY;
         const readAuth = srk ? `Bearer ${srk}` : adminToken;
-        const kRes = await fetch(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}&select=*`, {
+        const kRes = await fetchT(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}&select=*`, {
           headers: { apikey: readKey, Authorization: readAuth }
         });
         if (kRes.ok) {
@@ -1159,7 +1191,7 @@ export default {
       if (srk) {
         await sbAdminPatchKey(env, keyId, patch);
       } else {
-        await fetch(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}`, {
+        await fetchT(`${sbUrl}/rest/v1/ai_api_keys?id=eq.${encodeURIComponent(keyId)}`, {
           method: "PATCH",
           headers: {
             "Content-Type": "application/json",
@@ -1201,11 +1233,18 @@ export default {
         jpg: "image/jpeg", jpeg: "image/jpeg", png: "image/png", svg: "image/svg+xml",
         ico: "image/x-icon", md: "text/markdown; charset=utf-8" }[ext]
         || (ext === "" ? "text/html; charset=utf-8" : null);
-      if (mime) {
-        const headers = new Headers(assetRes.headers);
-        headers.set("Content-Type", mime);
-        return withSecurityHeaders(new Response(assetRes.body, { status: assetRes.status, headers }));
+      const headers = new Headers(assetRes.headers);
+      if (mime) headers.set("Content-Type", mime);
+      if (url.searchParams.has("v")) {
+        headers.set("Cache-Control", "public, max-age=31536000, immutable");
+      } else if (ext === "html" || ext === "") {
+        headers.set("Cache-Control", "no-store");
+      } else if (ext === "json") {
+        headers.set("Cache-Control", "public, max-age=300");
+      } else if (["jpg", "jpeg", "png", "svg", "ico"].includes(ext)) {
+        headers.set("Cache-Control", "public, max-age=86400");
       }
+      return withSecurityHeaders(new Response(assetRes.body, { status: assetRes.status, headers }));
     }
     if (assetRes.status === 404 && request.method === "GET" && (request.headers.get("Accept") || "").includes("text/html")) {
       const nf = await env.ASSETS.fetch(new Request(new URL("/404.html", request.url)));

@@ -1616,3 +1616,17 @@ a.pg-card, a.hero-stack-card { text-decoration: none; color: inherit; }
   .cheat-code-block { max-height: 88px; font-size: 0.74rem; padding: 0.55rem 0.7rem; }
   .hc-card { min-width: 0; }
 }
+
+/* Strict audit fixes 2026-12-30f: patch cover, filter wrap, 44px touch targets */
+.static-page .patch-hero img { height: auto; }
+@media (max-width: 640px) { .static-page .patch-hero img { max-width: 280px; } }
+.filters-bar-3 { grid-template-columns: 2fr 1fr 1fr; }
+@media (max-width: 640px) {
+  .filters-bar-3 { grid-template-columns: 1fr 1fr; }
+  .filters-bar-3 > :first-child { grid-column: 1 / -1; }
+}
+.brand { min-height: 44px; }
+.btn-sm { min-height: 44px; }
+.footer-links a, .site-footer nav a { min-height: 44px; display: inline-flex; align-items: center; }
+.patch-download-link, .dl-link-card { min-height: 44px; }
+.patch-download-link { display: inline-flex; align-items: center; }
