@@ -1,5 +1,5 @@
-// قسم تعريبات ألعاب PC — يعرض اللقطة المحلية pc_games.json فوراً ثم يحدّث من /api/pc-catalog
-// (الـWorker يجلب arabpatch.com من جهة الخادم لأن المتصفح محجوب بـ CSP وغياب CORS).
+// قسم تعريبات ألعاب PC — بيانات كاملة محفوظة محلياً في pc_games.json داخل هذا الموقع.
+// مستقل تماماً عن arabpatch.com: لا جلب وقت العرض، والبطاقات تفتح صفحات /pc/<slug> هنا.
 window.PC = {
   games: [],
   source: "",
@@ -20,20 +20,19 @@ window.PC = {
     this.applyLang();
     await this.loadLocal();
     this.render();
-    this.loadRemote();
   },
 
   applyLang() {
     const ar = this.isAr();
     const set = (id, a, e) => { const el = document.getElementById(id); if (el) el.textContent = ar ? a : e; };
-    set("pc-intro", "قسم تعريبات ألعاب الكمبيوتر (PC) بالعربية، مجمّع هنا من موقع عرب باتش الأساسي. اضغط أي لعبة لفتح صفحتها الكاملة وطريقة التركيب والتنزيل هناك.",
-      "Arabic PC game patches collected here from the main ArabPatch site. Open any game for its full page, install steps and download there.");
+    set("pc-intro", "قسم تعريبات ألعاب الكمبيوتر (PC) بالعربية، مستقل وكامل داخل موقع عرب باتش الجديد. اضغط أي لعبة لفتح صفحتها هنا مع التنزيل وخطوات التركيب والإزالة.",
+      "Arabic PC game patches, fully hosted on this site. Open any game for its download, install and remove steps here.");
     set("pc-heading", "🖥️ تعريبات ألعاب PC بالعربية", "🖥️ Arabic PC Game Patches");
     set("pc-subtitle", "كل تعريبات الكمبيوتر في مكان واحد — ابحث بالاسم العربي أو الإنجليزي.",
       "All PC Arabic patches in one place — search by Arabic or English name.");
     set("pc-note-title", "ℹ️ ملاحظة", "ℹ️ Note");
-    set("pc-note-body", "البطاقة تفتح صفحة التعريب في موقع عرب باتش الأساسي (arabpatch.com) حيث تجد التنزيل وخطوات التركيب والإزالة وتوافق إصدار اللعبة.",
-      "Each card opens the patch page on the main ArabPatch site (arabpatch.com) with the download, install/remove steps and game-version compatibility.");
+    set("pc-note-body", "كل تعريبات PC وبياناتها وصفحاتها محفوظة داخل هذا الموقع ومستقلة تماماً، وتجد في صفحة كل تعريب التنزيل وخطوات التركيب والإزالة وتوافق إصدار اللعبة.",
+      "All PC patches and their pages are stored on this site and fully independent, with download, install/remove steps and version compatibility on each patch page.");
     set("pc-opt-source", "الترتيب: الأصلي", "Sort: Original");
     set("pc-opt-updated", "الأحدث تحديثاً", "Recently updated");
     set("pc-opt-downloads", "الأكثر تحميلاً", "Most downloaded");
@@ -62,7 +61,7 @@ window.PC = {
 
   normalize(data) {
     const arr = Array.isArray(data) ? data : (data && Array.isArray(data.games) ? data.games : []);
-    return arr.filter((g) => g && g.slug && g.title_en && /^https:\/\/arabpatch\.com\/games\/[a-z0-9-]+\/$/.test(g.url || ""));
+    return arr.filter((g) => g && /^[a-z0-9-]+$/.test(g.slug || "") && g.title_en);
   },
 
   async loadLocal() {
@@ -77,25 +76,6 @@ window.PC = {
     }
   },
 
-  async loadRemote() {
-    try {
-      const data = await this.fetchJson("/api/pc-catalog", 15000);
-      const remote = this.normalize(data);
-      if (!remote.length) return;
-      const localBySlug = new Map(this.games.map((g) => [g.slug, g]));
-      // العنوان العربي المنقّح محلياً يبقى، وبقية الحقول تُحدَّث من المصدر الحي
-      this.games = remote.map((g) => {
-        const local = localBySlug.get(g.slug);
-        return local && local.title_ar ? { ...g, title_ar: local.title_ar } : g;
-      });
-      this.source = "live";
-      this.fetchedAt = data.fetched_at || "";
-      this.render();
-    } catch (err) {
-      console.warn("pc-catalog failed, keeping local snapshot:", err);
-      if (!this.games.length) this.renderError();
-    }
-  },
 
   filtered() {
     const q = (document.getElementById("pc-search")?.value || "").trim();
@@ -140,9 +120,9 @@ window.PC = {
 
     const status = document.getElementById("pc-status");
     if (status) {
-      status.textContent = this.source === "live"
-        ? (ar ? "✓ محدّث مباشرة من arabpatch.com" : "✓ Updated live from arabpatch.com")
-        : (ar ? "يعرض اللقطة المحفوظة، ويُحدَّث تلقائياً من arabpatch.com…" : "Showing saved snapshot, updating from arabpatch.com…");
+      status.textContent = ar
+        ? "✓ بيانات محفوظة داخل هذا الموقع ومستقلة تماماً"
+        : "✓ Data stored on this site, fully independent";
     }
     document.getElementById("pc-empty")?.classList.toggle("hidden", list.length > 0);
 
@@ -150,16 +130,14 @@ window.PC = {
     list.forEach((g, idx) => {
       const card = document.createElement("a");
       card.className = "pg-card pc-card";
-      card.href = g.url;
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
+      card.href = "/pc/" + g.slug;
 
       const wrap = document.createElement("div");
       wrap.className = "pg-poster-wrap";
-      if (g.cover && /^https:\/\/arabpatch\.com\//.test(g.cover)) {
+      if (g.cover_local) {
         const img = document.createElement("img");
         img.className = "pg-poster";
-        img.src = g.cover;
+        img.src = g.cover_local;
         img.alt = (ar ? "غلاف " : "Cover of ") + g.title_en;
         img.loading = idx < 6 ? "eager" : "lazy";
         img.addEventListener("error", () => img.remove());

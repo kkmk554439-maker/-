@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230h" />
+  <link rel="stylesheet" href="/style.css?v=20261230i" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -622,8 +622,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230h" defer></script>
-  <script src="/ad-collapse.js?v=20261230h" defer></script>
+  <script src="/static-header.js?v=20261230i" defer></script>
+  <script src="/ad-collapse.js?v=20261230i" defer></script>
 </body>
 </html>`;
 }
@@ -652,7 +652,152 @@ async function handlePatchRoute(request, env, slug) {
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
   }));
 }
-// ---- PC section catalog: server-side fetch of arabpatch.com homepage cards ----
+
+// ---- PC detail pages: fully local data (pc_games.json), independent of arabpatch.com ----
+let pcGamesCache = { ts: 0, games: [] };
+async function loadPcGames(env, request) {
+  const now = Date.now();
+  if (pcGamesCache.games.length && now - pcGamesCache.ts < 60000) return pcGamesCache.games;
+  try {
+    const res = await env.ASSETS.fetch(new Request(new URL("/pc_games.json", request.url)));
+    if (res.ok) {
+      const data = await res.json();
+      const games = Array.isArray(data) ? data : (data.games || []);
+      if (games.length) { pcGamesCache = { ts: now, games }; return games; }
+    }
+  } catch (_) {}
+  return pcGamesCache.games;
+}
+function pcDetailHtml(g, all) {
+  const canon = `${SITE_ORIGIN}/pc/${g.slug}`;
+  const title = g.title_en || g.slug;
+  const titleAr = g.title_ar || "";
+  const descFull = g.description_ar || `باتش تعريب ${title} للكمبيوتر PC بالعربية — التنزيل وخطوات التركيب والإزالة وتوافق إصدار اللعبة.`;
+  const desc = descFull.slice(0, 300);
+  const cover = g.cover_local || "/images/cover-default.svg";
+  const rows = [
+    ["المنصة", "PC"], ["الاسم بالعربية", titleAr],
+    ["متوافق مع إصدار اللعبة", g.game_version], ["إصدار التعريب", g.patch_version],
+    ["متجر النسخة", g.store], ["حجم ملف التعريب", g.file_size],
+    ["مرات تحميل التعريب", g.downloads ? Number(g.downloads).toLocaleString("en-US") : ""],
+    ["آخر تحديث للتعريب", g.updated_at || g.updated_label],
+    ["مجموع النصوص المعرّبة", g.total_texts], ["مجموع الكلمات", g.total_words]
+  ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
+  const links = (Array.isArray(g.download_links) ? g.download_links : [])
+    .map((l) => typeof l === "string" ? { label: "تنزيل باتش التعريب", url: safeHttpsUrl(l) } : { label: l.label || "تنزيل باتش التعريب", url: safeHttpsUrl(l.url || l.href) })
+    .filter((l) => l.url && !/arabpatch\.com/i.test(l.url));
+  const list = (arr) => Array.isArray(arr) && arr.length
+    ? `<ul>${arr.map((x) => `<li>${escHtml(typeof x === "object" && x ? (x.label || "") + (x.count ? " — " + Number(x.count).toLocaleString("en-US") + " نص" : "") : x)}</li>`).join("")}</ul>` : "";
+  const steps = (arr) => Array.isArray(arr) && arr.length
+    ? `<ol class="guide-steps">${arr.map((x) => `<li>${escHtml(x)}</li>`).join("")}</ol>` : "";
+  const related = (all || []).filter((x) => x.slug !== g.slug).slice(0, 8);
+  const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [
+    { "@type": "SoftwareApplication", name: `تعريب ${title} — PC`, applicationCategory: "GameApplication",
+      operatingSystem: "Windows", url: canon, image: SITE_ORIGIN + cover, description: desc, inLanguage: "ar",
+      softwareVersion: g.patch_version || undefined, offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
+    { "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: "عرب باتش", item: SITE_ORIGIN + "/" },
+      { "@type": "ListItem", position: 2, name: "تعريبات PC", item: SITE_ORIGIN + "/pc" },
+      { "@type": "ListItem", position: 3, name: "تعريب " + title, item: canon } ] }
+  ]}).replace(/</g, "\\u003c");
+  return `<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>تحميل باتش تعريب ${escHtml(title)} PC بالعربية — عرب باتش</title>
+  <link rel="canonical" href="${canon}" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta name="description" content="${escHtml(desc)}" />
+  <meta property="og:title" content="تعريب ${escHtml(title)} PC — عرب باتش" />
+  <meta property="og:description" content="${escHtml(desc)}" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="${canon}" />
+  <meta property="og:image" content="${SITE_ORIGIN}${escHtml(cover)}" />
+  <meta name="mnd-ver" content="wlxmgzfvfh8jeodr9qqwta" />
+  <script async src="https://ss.hokmnd.com/banner.js"></script>
+  <link rel="icon" href="/images/logo.jpg" />
+  <script>(function(){try{var s=localStorage.getItem("arabpatch_theme");document.documentElement.setAttribute("data-theme",(s==="light"||s==="dark")?s:"light");}catch(e){}})();</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
+  <link rel="stylesheet" href="/style.css?v=20261230i" />
+  <script type="application/ld+json">${jsonLd}</script>
+</head>
+<body>
+  <header class="site-header">
+      <div class="container header-inner">
+        <div class="header-start">
+          <details class="static-menu">
+            <summary class="icon-btn" aria-label="القائمة"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg></summary>
+            <nav class="static-menu-panel" aria-label="قائمة التنقل">
+              <a href="/">الرئيسية والتعريبات</a>
+              <a href="/pc">تعريبات ألعاب PC</a>
+              <a href="/fps">رفع الفريمات</a>
+              <a href="/cheats">شفرات HEN</a>
+              <a href="/guides">دليل التركيب</a>
+              <a href="/about">من نحن</a>
+            </nav>
+          </details>
+          <a class="brand" href="/"><img class="brand-logo" src="/images/logo.jpg" alt="عرب باتش" width="38" height="38" /><span>عرب باتش</span></a>
+        </div>
+        <nav class="main-nav" aria-label="التنقل الرئيسي">
+          <a class="nav-link" href="/">الرئيسية</a>
+          <a class="nav-link active" href="/pc">PC</a>
+          <a class="nav-link" href="/fps">الشفرات والفريمات</a>
+          <a class="nav-link" href="/cheats">شفرات HEN</a>
+          <a class="nav-link" href="/guides">الشروحات</a>
+        </nav>
+        <div class="header-actions">
+          <button id="theme-toggle-btn" class="icon-btn" type="button" aria-label="تبديل المظهر">🌙</button>
+          <a class="btn btn-primary btn-sm" href="/?login=1">دخول</a>
+        </div>
+      </div>
+    </header>
+  <main class="static-page">
+    <div class="patch-hero">
+      <img src="${escHtml(cover)}" alt="غلاف تعريب ${escHtml(title)}" width="600" height="800" />
+      <div>
+        <h1>تعريب ${escHtml(title)} — PC${titleAr ? ` <span dir="rtl">(${escHtml(titleAr)})</span>` : ""}</h1>
+        <p style="white-space:pre-line;">${escHtml(descFull)}</p>
+        <p class="notice">⚠️ هذا باتش تعريب يُركّب على نسختك الأصلية من اللعبة، وليس اللعبة الكاملة. تأكد من توافق إصدار اللعبة ومتجر النسخة قبل التركيب، وخذ نسخة احتياطية من ملفات اللعبة.</p>
+      </div>
+    </div>
+    <h2>بيانات التوافق والتنزيل</h2>
+    <table class="compat-table"><tbody>
+      ${rows.map(([k, v]) => `<tr><th>${escHtml(k)}</th><td><span class="mono" dir="auto">${escHtml(v)}</span></td></tr>`).join("\n      ")}
+    </tbody></table>
+    <h2>تنزيل باتش التعريب</h2>
+    ${links.length ? `<ul>${links.map((l) => `<li><a class="patch-download-link" href="${escHtml(l.url)}" target="_blank" rel="noopener noreferrer nofollow">${escHtml(l.label)}</a></li>`).join("")}</ul>` : `<p>${escHtml(g.download_note || "رابط تنزيل باتش التعريب غير متاح حالياً. تابع هذه الصفحة، وسيُضاف الرابط هنا داخل عرب باتش عند توفره.")}</p>`}
+    ${g.includes && g.includes.length ? `<h2>وش يشمل التعريب؟</h2>${list(g.includes)}` : ""}
+    ${g.install_steps && g.install_steps.length ? `<h2>طريقة التركيب</h2>${steps(g.install_steps)}` : ""}
+    ${g.remove_steps && g.remove_steps.length ? `<h2>طريقة الإزالة</h2>${steps(g.remove_steps)}` : ""}
+    ${g.changelog && g.changelog.length ? `<h2>وش آخر التحديثات للتعريب</h2>${list(g.changelog)}` : ""}
+    ${related.length ? `<h2>تعريبات PC أخرى</h2><ul>${related.map((x) => `<li><a href="/pc/${x.slug}">تعريب ${escHtml(x.title_en)} PC</a></li>`).join("")}</ul>` : ""}
+    <p><a href="/pc">كل تعريبات PC</a> · <a href="/guides">دليل التركيب الكامل</a> · <a href="/">كل التعريبات</a></p>
+  </main>
+  <div class="mondiad-banner-wrap" aria-label="إعلان"><div data-mndbanid="caaeb6e2-d68d-437c-bad8-d31cc4e3ea10"></div></div>
+  <footer class="site-footer"><div class="container" style="padding:1.2rem 0;">
+    <p>إخلاء مسؤولية: هذا الموقع يقدّم باتشات تعريب وملفات ترجمة وشفرات أداء فقط، ولا يستضيف أو يوزّع ملفات الألعاب الأصلية.</p>
+    <nav aria-label="روابط التذييل" style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
+    </nav>
+  </div></footer>
+  <script src="/static-header.js?v=20261230i" defer></script>
+  <script src="/ad-collapse.js?v=20261230i" defer></script>
+</body>
+</html>`;
+}
+async function handlePcDetailRoute(request, env, slug) {
+  const games = await loadPcGames(env, request);
+  const g = games.find((x) => x.slug === slug);
+  if (!g) return null;
+  return withSecurityHeaders(new Response(pcDetailHtml(g, games), {
+    headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" }
+  }));
+}
+
+// ---- PC section catalog (admin import only; public pages use local data) ---- server-side fetch of arabpatch.com homepage cards ----
 // Browsers cannot fetch it directly (CSP connect-src + no CORS upstream), so the
 // Worker parses data-library-platform="pc" cards and returns clean JSON.
 const PC_TITLE_AR = {"hollow-knight-silksong": "الفارس الأجوف – أغنية الحرير", "hollow-knight": "الفارس الأجوف", "phantom-blade-zero": "فانتوم بليد زيرو", "songs-of-conquest": "أناشيد الفتح", "sea-of-stars": "بحر النجوم", "a-hat-in-time": "قبعة في الزمن", "tabletop-tavern": "حانة ألعاب الطاولة", "cuphead": "رأس الكوب", "total-war-shogun-2-complete-edition": "توتال وار: شوغن 2 — النسخة الكاملة", "monster-train-2": "قطار الوحوش 2", "super-mario-odyssey": "سوبر ماريو أوديسي", "song-of-horror": "أنشودة الرعب", "heroes-of-might-and-magic-olden-era": "هيروز أوف مايت أند ماجيك: العصر القديم", "shinobi-art-of-vengeance": "شينوبي: فن الانتقام", "gravity-rush-2": "اندفاع الجاذبية 2", "heros-hour": "ساعة البطل", "burning-sword-death-sun": "السيف المشتعل: الشمس الميتة", "syberia-the-world-before": "سيبيريا: العالم فيما مضى", "marlow-briggs": "مارلو بريغز وقناع الموت", "hyper-light-drifter": "رحال الضوء الفائق", "the-sinking-city-remastered": "المدينة الغارقة — النسخة المحسنة", "queens-domain": "ديار الملكة", "paperhead": "رأس ورقي", "two-point-museum": "متحف تو بوينت", "beyond-hanwell": "ما وراء هانويل", "final-fantasy-xv": "الأسطورة الأخيرة XV — نسخة ويندوز", "syberia-remastered": "سيبيريا — النسخة المحسّنة", "syberia-2": "سايبيريا 2", "fallen-tear-the-ascension": "الدمعة الساقطة: الصعود", "gravity-rush-remastered": "اندفاع الجاذبية — النسخة المحسنة", "never-grave": "بلا قبر: الساحرة واللعنة", "slay-the-spire": "اقهر البرج", "shin-chan-summer-vacation": "شين تشان: أنا والبروفيسور في العطلة الصيفية", "kingdom-rush": "اندفاع المملكة", "back-to-the-dawn": "العودة إلى الفجر", "iron-marines-invasion": "مشاة البحرية الحديديون: الغزو", "iron-marines": "مشاة البحرية الحديديون", "kingdom-rush-alliance": "اندفاع المملكة 5: التحالف", "legends-of-kingdom-rush": "أساطير اندفاع المملكة", "kingdom-rush-vengeance": "اندفاع المملكة: الانتقام", "kingdom-rush-genesis": "اندفاع المملكة 6: النشأة", "kingdom-rush-origins": "اندفاع المملكة: الأصول", "kingdom-rush-frontiers": "اندفاع المملكة: التخوم"};
@@ -729,8 +874,16 @@ function parsePcCatalog(htmlText) {
   }
   return games;
 }
-async function handlePcCatalog(request, url, ctx) {
+async function handlePcCatalog(request, url, ctx, env) {
   const refresh = url.searchParams.get("refresh") === "1";
+  if (!refresh && env) {
+    const games = await loadPcGames(env, request);
+    if (games.length) {
+      return withSecurityHeaders(new Response(JSON.stringify({ source: "local", independent: true, count: games.length, games }), {
+        headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "public, max-age=600", "X-PC-Cache": "local" }
+      }));
+    }
+  }
   const now = Date.now();
   const age = now - pcCatalogCache.ts;
   const jsonRes = (data, cacheState, status = 200) => withSecurityHeaders(new Response(JSON.stringify(data), {
@@ -777,10 +930,13 @@ async function handlePcCatalog(request, url, ctx) {
 }
 async function handleSitemap(request, env) {
   const games = await loadPatchGames(env, request);
+  const pcGames = await loadPcGames(env, request);
   const staticUrls = ["/", "/fps", "/cheats", "/pc", "/guides", "/about", "/privacy", "/terms"];
   const entries = [
     ...staticUrls.map((u) => ({ loc: SITE_ORIGIN + u })),
     ...games.map((g) => ({ loc: SITE_ORIGIN + "/patch/" + patchSlug(g),
+      lastmod: g.updated_at && !isNaN(Date.parse(g.updated_at)) ? String(g.updated_at).slice(0, 10) : "" })),
+    ...pcGames.map((g) => ({ loc: SITE_ORIGIN + "/pc/" + g.slug,
       lastmod: g.updated_at && !isNaN(Date.parse(g.updated_at)) ? String(g.updated_at).slice(0, 10) : "" }))
   ];
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
@@ -825,13 +981,20 @@ export default {
       const res = await handlePatchRoute(request, env, slug);
       if (res) return res;
     }
+    if (request.method === "GET" && url.pathname.startsWith("/pc/")) {
+      const slug = decodeURIComponent(url.pathname.slice(4)).replace(/\/+$/, "").toLowerCase();
+      if (/^[a-z0-9-]+$/.test(slug)) {
+        const res = await handlePcDetailRoute(request, env, slug);
+        if (res) return res;
+      }
+    }
     if (request.method === "GET" && url.pathname === "/sitemap.xml") {
       return handleSitemap(request, env);
     }
 
     // PC catalog: server-side fetch + parse of arabpatch.com (no CORS upstream)
     if (request.method === "GET" && url.pathname === "/api/pc-catalog") {
-      return handlePcCatalog(request, url, ctx);
+      return handlePcCatalog(request, url, ctx, env);
     }
 
     // Server-side proxy for ollpll.com to bypass browser CORS in Admin Panel

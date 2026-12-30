@@ -736,16 +736,16 @@ window.ADMIN = {
     const title = document.createElement("h4");
     title.style.margin = "0 0 0.55rem";
     title.textContent = isAr
-      ? "🖥️ جلب معلومات قسم PC من arabpatch.com"
-      : "🖥️ Fetch PC Section Info from arabpatch.com";
+      ? "🖥️ استيراد/تحديث بيانات قسم PC (مستقل محلياً)"
+      : "🖥️ Import/Update PC Data (stored locally)";
 
     const desc = document.createElement("p");
     desc.className = "muted";
     desc.style.fontSize = "0.85rem";
     desc.style.margin = "0 0 0.65rem";
     desc.textContent = isAr
-      ? "يجلب بطاقات تعريبات PC الحالية من الموقع الأساسي عبر الخادم ويقارنها باللقطة المحلية pc_games.json. قسم PC العام يتحدث تلقائياً من نفس المصدر، واللقطة المحلية احتياط عند تعذر الجلب."
-      : "Fetches current PC patch cards from the main site via the server and compares them with the local pc_games.json snapshot. The public PC section updates automatically from the same source; the snapshot is a fallback.";
+      ? "قسم PC مستقل تماماً: بياناته وصفحاته محفوظة داخل هذا الموقع في pc_games.json ولا يعتمد على arabpatch.com وقت العرض، فلن ينكسر عند حذف الموقع القديم. هذه الأداة اختيارية للاستيراد/التحديث قبل الحذف: تجلب أحدث البطاقات، تدمجها مع البيانات المحلية، وتحفظ نسخة في المتصفح مع زر تنزيل JSON محدّث لاستبدال pc_games.json به."
+      : "The PC section is fully independent: its data and pages live on this site in pc_games.json and do not depend on arabpatch.com at display time. This optional import tool fetches the latest cards, merges them with local data, saves a browser copy and offers an updated JSON download.";
 
     const row = document.createElement("div");
     row.style.display = "flex";
@@ -756,7 +756,7 @@ window.ADMIN = {
     const fetchBtn = document.createElement("button");
     fetchBtn.type = "button";
     fetchBtn.className = "btn btn-sm btn-cyan";
-    fetchBtn.textContent = isAr ? "جلب معلومات قسم PC الآن" : "Fetch PC Section Info Now";
+    fetchBtn.textContent = isAr ? "استيراد/تحديث بيانات PC الآن" : "Import/Update PC Data Now";
     row.appendChild(fetchBtn);
 
     const status = document.createElement("div");
@@ -772,7 +772,7 @@ window.ADMIN = {
     fetchBtn.addEventListener("click", async () => {
       fetchBtn.disabled = true;
       fetchBtn.textContent = isAr ? "جارٍ الجلب…" : "Fetching…";
-      status.textContent = isAr ? "جارٍ جلب بطاقات PC من arabpatch.com…" : "Fetching PC cards from arabpatch.com…";
+      status.textContent = isAr ? "جارٍ الاستيراد والتحديث…" : "Importing and updating…";
       newList.replaceChildren();
       try {
         const [remoteRes, localRes] = await Promise.all([
@@ -794,22 +794,31 @@ window.ADMIN = {
         const time = new Date().toLocaleTimeString(isAr ? "ar-SA-u-nu-latn" : "en-GB", { hour: "2-digit", minute: "2-digit" });
 
         status.textContent = isAr
-          ? `تم الجلب ✓ — في arabpatch.com: ${remote.length} تعريب PC • اللقطة المحلية: ${local.length} • الجديد غير الموجود محلياً: ${newGames.length} • آخر جلب: ${time}`
-          : `Fetched ✓ — arabpatch.com: ${remote.length} PC patches • Local snapshot: ${local.length} • New not in snapshot: ${newGames.length} • Last fetch: ${time}`;
+          ? `تم الاستيراد ✓ — المصدر: ${remote.length} تعريب PC • المحفوظ محلياً: ${local.length} • الجديد: ${newGames.length} • آخر جلب: ${time} • الموقع الجديد مستقل ولا يعتمد على القديم`
+          : `Imported ✓ — Source: ${remote.length} • Stored locally: ${local.length} • New: ${newGames.length} • Last fetch: ${time} • This site is independent`;
+        try {
+          const localBySlug = new Map(local.map((g) => [g.slug, g]));
+          const merged = remote.map((g) => ({ ...(localBySlug.get(g.slug) || {}), ...g, url: "/pc/" + g.slug, cover_local: "/images/pc/" + g.slug + ".svg" }));
+          localStorage.setItem("pc_import_merged", JSON.stringify({ fetched_at: new Date().toISOString(), count: merged.length, games: merged }));
+          const dl = document.createElement("a");
+          dl.href = URL.createObjectURL(new Blob([JSON.stringify({ fetched_at: new Date().toISOString(), count: merged.length, games: merged }, null, 1)], { type: "application/json" }));
+          dl.download = "pc_games.json";
+          dl.textContent = isAr ? "⬇ تنزيل pc_games.json المحدّث" : "⬇ Download updated pc_games.json";
+          dl.style.display = "inline-block"; dl.style.marginTop = "0.45rem"; dl.style.fontWeight = "700";
+          newList.appendChild(dl);
+        } catch (_) {}
         fetchBtn.textContent = isAr
-          ? `تم الجلب ✓ (${remote.length}) — إعادة الجلب`
-          : `Fetched ✓ (${remote.length}) — Fetch again`;
+          ? `تم الاستيراد ✓ (${remote.length}) — إعادة الاستيراد`
+          : `Imported ✓ (${remote.length}) — Import again`;
 
         if (newGames.length) {
           const head = document.createElement("div");
-          head.textContent = isAr ? "الجديد في الموقع الأساسي:" : "New on the main site:";
+          head.textContent = isAr ? "الجديد المستورد (يحتاج صفحة تفاصيل قبل النشر):" : "Newly imported (needs a detail page before publishing):";
           newList.appendChild(head);
           for (const g of newGames) {
             const line = document.createElement("div");
             const a = document.createElement("a");
-            a.href = g.url;
-            a.target = "_blank";
-            a.rel = "noopener noreferrer";
+            a.href = "/pc/" + g.slug;
             a.textContent = `${g.title_en}${g.title_ar ? " — " + g.title_ar : ""}`;
             line.appendChild(a);
             newList.appendChild(line);
