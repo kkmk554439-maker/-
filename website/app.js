@@ -193,20 +193,21 @@ window.APP = {
     const bannerUrl = (s.ad_banner_url || "").trim();
     const adCode = (s.ad_code || "").trim();
 
+    // Ad code that is only <script> tags (no banner element such as a
+    // data-mndbanid div, img, a or ins) can never fill: the network script
+    // has nothing to render into, so showing the slot only leaves a large
+    // empty white box. Keep it hidden until complete code is saved.
+    const adCodeCanFill = /<(div|img|a|ins|iframe|video|canvas)[\s>]/i.test(adCode);
+
     document.querySelectorAll(".ad-slot").forEach((slot) => {
       slot.textContent = "";
-      if (!enabled || (!adCode && !bannerImg)) {
+      if (!enabled || (!bannerImg && !adCodeCanFill)) {
         slot.classList.add("hidden");
         return;
       }
 
       slot.classList.remove("hidden");
-      const label = document.createElement("div");
-      label.className = "muted";
-      label.style.fontSize = "0.72rem";
-      label.style.marginBottom = "0.35rem";
-      label.textContent = window.I18N.t("adLabel");
-      slot.appendChild(label);
+      slot.setAttribute("aria-label", window.I18N.t("adLabel"));
 
       if (bannerImg && this.isValidDownloadUrl(bannerImg)) {
         const img = document.createElement("img");

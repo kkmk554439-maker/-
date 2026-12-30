@@ -1,10 +1,13 @@
 // Collapse ad containers that did not fill, without hiding a visible creative.
-// Cross-origin iframes cannot be inspected, so a loaded https iframe with a
-// real banner size is treated as potentially filled and kept.
+// Deliberately simple: a few timed checks only, NO MutationObserver (a previous
+// observer version froze the page in an endless loop). Containers reserve no
+// height in CSS, so an unfilled slot is already invisible; this script only
+// adds spacing (ad-filled) when a creative is present and removes a slot that
+// is still empty/unknown at the final check.
 (function () {
   "use strict";
   var SELECTOR = ".mondiad-banner-wrap, .ad-slot";
-  var CHECKS = [800, 2000, 4000, 7000, 10000, 14000];
+  var CHECKS = [1000, 2500, 5000, 10000];
 
   function visible(el) {
     if (!el || el.hidden) return false;
@@ -29,7 +32,7 @@
       clone.querySelectorAll("script, style, noscript, link, meta").forEach(function (n) { n.remove(); });
       return clone.textContent.trim().length > 0;
     } catch (_) {
-      return null; // Cross-origin: cannot prove it is empty.
+      return null;
     }
   }
 
@@ -64,7 +67,6 @@
     if (unknown) return "unknown";
     var clone = box.cloneNode(true);
     clone.querySelectorAll("script, style, noscript, iframe").forEach(function (n) { n.remove(); });
-    // The dynamic slot's own "Advertisement" label is not a creative.
     var text = clone.textContent.replace(/Advertisement|إعلان/g, "").trim();
     return text ? "filled" : "empty";
   }
@@ -73,14 +75,12 @@
     document.querySelectorAll(SELECTOR).forEach(function (box) {
       if (box.classList.contains("hidden")) return;
       var state = containerState(box);
-      // Only touch the class list when it actually changes: classList.add/remove
-      // rewrites the class attribute even for a no-op, which retriggers the
-      // MutationObserver below in an endless microtask loop that freezes the page.
       if (state === "filled") {
+        if (!box.classList.contains("ad-filled")) box.classList.add("ad-filled");
         if (box.classList.contains("ad-empty")) box.classList.remove("ad-empty");
-        if (box.classList.contains("mondiad-empty")) box.classList.remove("mondiad-empty");
-      } else if (state === "empty") {
+      } else if (state === "empty" || (finalCheck && state === "unknown")) {
         if (!box.classList.contains("ad-empty")) box.classList.add("ad-empty");
+        if (box.classList.contains("ad-filled")) box.classList.remove("ad-filled");
       }
     });
   }
@@ -89,18 +89,6 @@
     CHECKS.forEach(function (delay, i) {
       window.setTimeout(function () { evaluate(i === CHECKS.length - 1); }, delay);
     });
-    if ("MutationObserver" in window) {
-      var scheduled = false;
-      var observer = new MutationObserver(function () {
-        if (scheduled) return;
-        scheduled = true;
-        window.setTimeout(function () { scheduled = false; evaluate(false); }, 250);
-      });
-      document.querySelectorAll(SELECTOR).forEach(function (box) {
-        observer.observe(box, { childList: true, subtree: true, attributes: true });
-      });
-      window.setTimeout(function () { observer.disconnect(); }, 16000);
-    }
   }
 
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
