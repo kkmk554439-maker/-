@@ -22,7 +22,6 @@
     "توحيد لون «تعريب عرب باتش | arabpatch.com» تحت الشعار بالأبيض."
    ],
    "description_ar": "في الفارس الأجوف – أغنية الحرير، تلعب بهورنت في مملكة فارلوم. استكشف كهوفها ومدنها، وقاتل بإبرتك واجمع أدوات تساعدك في طريقك نحو القلعة، مع الحوارات وأهداف المهام والخرائط بالعربي. ويمتد هذا التحديث إلى إضافة «بحر الأحزان» وبحار فارلوم وجزرها.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 32.7 MB",
    "game_version": "1.1.33502",
    "includes": [
@@ -49,7 +48,16 @@
    "total_texts": 6671,
    "total_words": 99618,
    "updated_label": "تحديث 1.1.33502 + الإضافة | آخر تحديث للتعريب: 24 ديسمبر 2026",
-   "cover_local": "/images/pc/hollow-knight-silksong.svg"
+   "cover_local": "/images/pc/hollow-knight-silksong.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 32.7 MB",
+     "url": "https://downloads.arabpatch.com/hollow-knight-silksong-v3.0.3/ArabPatch-Hollow-Knight-Silksong-Arabic-v3.0.3.zip",
+     "file_name": "ArabPatch-Hollow-Knight-Silksong-Arabic-v3.0.3.zip",
+     "file_size": "32.7 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/hollow-knight-silksong-v3.0.3/ArabPatch-Hollow-Knight-Silksong-Arabic-v3.0.3.zip"
   },
   {
    "slug": "hollow-knight",
@@ -69,7 +77,6 @@
     "تحديث البوستر وصورة القائمة الرئيسية، وحفظ الخط العربي والشعار وإصلاحات الخريطة المعتمدة."
    ],
    "description_ar": "في الفارس الأجوف، تستكشف مملكة حشرات تحت الأرض، وتفتح طرقًا جديدة بقدراتك. تعرّف على شخصيات هالونيست واجمع حكايتها من الحوارات والآثار، مع تعريب الحوارات والموسوعة وأوصاف الأدوات.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 13.6 MB",
    "game_version": "1.5.12620",
    "includes": [
@@ -95,7 +102,16 @@
    "total_texts": 3680,
    "total_words": 44576,
    "updated_label": "تحديث 1.5.12620 + الإضافات | آخر تحديث للتعريب: 30 ديسمبر 2026",
-   "cover_local": "/images/pc/hollow-knight.svg"
+   "cover_local": "/images/pc/hollow-knight.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 13.6 MB",
+     "url": "https://downloads.arabpatch.com/hollow-knight-v2.0.2/ArabPatch-Hollow-Knight-Arabic-v2.0.2.zip",
+     "file_name": "ArabPatch-Hollow-Knight-Arabic-v2.0.2.zip",
+     "file_size": "13.6 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/hollow-knight-v2.0.2/ArabPatch-Hollow-Knight-Arabic-v2.0.2.zip"
   },
   {
    "slug": "phantom-blade-zero",
@@ -114,7 +130,6 @@
     "تصحيح ربط أوصاف قطع التنين وعنوان الأمانة الأخيرة، مع الحفاظ على الخط وإصلاحات الواجهة المعتمدة."
    ],
    "description_ar": "في فانتوم بليد زيرو، تلعب بسول، مقاتل ما بقي من عمره إلا 66 يومًا. ادخل معه عالم وولين وصراعاته، وواجه الأعداء والزعماء بالسيوف والفنون القتالية، واجمع خيوط القصة من الحوارات والرسائل والكتب بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 3.5 MB",
    "game_version": "1.0304629",
    "includes": [
@@ -141,7 +156,16 @@
    "total_texts": 10856,
    "total_words": 123174,
    "updated_label": "مراعاة الثقافة الصينية + تحديث v1.0304629 | آخر تحديث للتعريب: 28 نوفمبر 2026",
-   "cover_local": "/images/pc/phantom-blade-zero.svg"
+   "cover_local": "/images/pc/phantom-blade-zero.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 3.5 MB",
+     "url": "https://downloads.arabpatch.com/phantom-blade-zero-v3.1.0/ArabPatch-Phantom-Blade-Zero-Arabic-v3.1.0.zip",
+     "file_name": "ArabPatch-Phantom-Blade-Zero-Arabic-v3.1.0.zip",
+     "file_size": "3.5 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/phantom-blade-zero-v3.1.0/ArabPatch-Phantom-Blade-Zero-Arabic-v3.1.0.zip"
   },
   {
    "slug": "songs-of-conquest",
@@ -160,7 +184,6 @@
     "إضافة شريط حقوق متصل إلى الشعارين، وتحديث البوستر ودليل التركيب."
    ],
    "description_ar": "في أناشيد الفتح، تستكشف الخريطة وتبني المستوطنات وتقود جيوشك في معارك على خانات سداسية. طوّر قادتك واجمع الجوهر لاستخدام قدراتهم وتغيير مجرى القتال، مع نصوص الحملات والحوارات وأوصاف الوحدات بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 86.6 MB",
    "game_version": "1.10.0",
    "includes": [
@@ -187,7 +210,16 @@
    "total_texts": 20058,
    "total_words": 161853,
    "updated_label": "تحديث 1.10.0 + الإضافات | آخر تحديث للتعريب: 29 ديسمبر 2026",
-   "cover_local": "/images/pc/songs-of-conquest.svg"
+   "cover_local": "/images/pc/songs-of-conquest.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 86.6 MB",
+     "url": "https://downloads.arabpatch.com/songs-of-conquest-v2.6.0/ArabPatch-Songs-of-Conquest-Arabic-v2.6.0.zip",
+     "file_name": "ArabPatch-Songs-of-Conquest-Arabic-v2.6.0.zip",
+     "file_size": "86.6 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/songs-of-conquest-v2.6.0/ArabPatch-Songs-of-Conquest-Arabic-v2.6.0.zip"
   },
   {
    "slug": "sea-of-stars",
@@ -207,7 +239,6 @@
     "حدّثت تعليمات التركيب والإزالة داخل README لتشمل ملفات اتجاه الكتابة الجديدة."
    ],
    "description_ar": "مغامرة تقمص أدوار برسوم بكسل، ترافق فيها بطلي الشمس والقمر في رحلة لمواجهة وحوش ساحر اللحم. القتال بالأدوار يعتمد على توقيت ضرباتك والهجمات المشتركة، وبين الرحلات تقدر تصيد وتطبخ وتلعب العجلات.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 39.9 MB",
    "game_version": "3.0.60151",
    "includes": [
@@ -231,7 +262,16 @@
    "total_texts": 11531,
    "total_words": 73319,
    "updated_label": "تحديث 3.0.60151 + الإضافات | آخر تحديث للتعريب: 30 ديسمبر 2026",
-   "cover_local": "/images/pc/sea-of-stars.svg"
+   "cover_local": "/images/pc/sea-of-stars.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 39.9 MB",
+     "url": "https://downloads.arabpatch.com/sea-of-stars-v2.0.1/ArabPatch-Sea-of-Stars-Arabic-v2.0.1.zip",
+     "file_name": "ArabPatch-Sea-of-Stars-Arabic-v2.0.1.zip",
+     "file_size": "39.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/sea-of-stars-v2.0.1/ArabPatch-Sea-of-Stars-Arabic-v2.0.1.zip"
   },
   {
    "slug": "a-hat-in-time",
@@ -251,7 +291,6 @@
     "اعتماد البوستر العربي المصحح بنسبة 2:3. ملفات التعريب داخل اللعبة مطابقة للبناء السابق المقبول."
    ],
    "description_ar": "مغامرة منصات ثلاثية الأبعاد مع هات كيد، طفلة تسافر بسفينتها وتبحث عن قطع الزمن التي فقدتها. تستكشف عوالم غريبة، وتحيك قبعات تمنحها قدرات تساعدها على تجاوز العقبات وإكمال رحلتها.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 264 MB",
    "game_version": "Steam Build 27202116",
    "includes": [
@@ -277,7 +316,16 @@
    "total_texts": 3907,
    "total_words": 29855,
    "updated_label": "اخر تحديث | آخر تحديث للتعريب: 13 ديسمبر 2026",
-   "cover_local": "/images/pc/a-hat-in-time.svg"
+   "cover_local": "/images/pc/a-hat-in-time.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 264 MB",
+     "url": "https://downloads.arabpatch.com/a-hat-in-time-v1.0.2/ArabPatch-A-Hat-in-Time-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-A-Hat-in-Time-Arabic-v1.0.2.zip",
+     "file_size": "264 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/a-hat-in-time-v1.0.2/ArabPatch-A-Hat-in-Time-Arabic-v1.0.2.zip"
   },
   {
    "slug": "tabletop-tavern",
@@ -297,7 +345,6 @@
     "أضفت صورًا جديدة للقوائم والأحداث والمتجر والمعارك."
    ],
    "description_ar": "في حانة ألعاب الطاولة، تقود جيشًا من المجسّمات وتختار وحداتك وتشكيلاتها. خض المعارك وزُر البلدات، وتابع أحداثًا تغيّر مسار حملتك، مع أوصاف الوحدات والمعدات ودليل اللعب بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 187.2 MB",
    "game_version": "1.11.7",
    "includes": [
@@ -320,7 +367,16 @@
    "total_texts": 4016,
    "total_words": 25757,
    "updated_label": "تحديث 1.11.7 | آخر تحديث للتعريب: 16 نوفمبر 2026",
-   "cover_local": "/images/pc/tabletop-tavern.svg"
+   "cover_local": "/images/pc/tabletop-tavern.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 187.2 MB",
+     "url": "https://downloads.arabpatch.com/tabletop-tavern-v2.0.0/ArabPatch-Tabletop-Tavern-Arabic-v2.0.0.zip",
+     "file_name": "ArabPatch-Tabletop-Tavern-Arabic-v2.0.0.zip",
+     "file_size": "187.2 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/tabletop-tavern-v2.0.0/ArabPatch-Tabletop-Tavern-Arabic-v2.0.0.zip"
   },
   {
    "slug": "cuphead",
@@ -340,7 +396,6 @@
     "إدراج شعار رأس الكوب وخط عربي داخل ملفات اللعبة، مع تعليمات تركيب واستعادة الملفات الأصلية."
    ],
    "description_ar": "رأس الكوب لعبة جري وإطلاق نار تركز على مواجهات الزعماء، برسوم يدوية تستلهم أفلام الثلاثينيات. العب وحدك أو مع صديق محليًا، واستكشف جزيرة جديدة مع الآنسة تشاليس في الإضافة. التعريب لنسخة Windows من Steam، إصدار 1.3.4 مع The Delicious Last Course، ويشمل الحوارات والقوائم والتدريب وأوصاف التجهيز. تبقى بعض الكتابات داخل الرسومات بالإنجليزية، ولم تُراجع جميع المشاهد بصريًا.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 8 MB",
    "game_version": "1.3.4",
    "includes": [
@@ -367,7 +422,16 @@
    "total_texts": 1305,
    "total_words": 6756,
    "updated_label": "تحديث 1.3.4 + الإضافة | آخر تحديث للتعريب: 29 نوفمبر 2026",
-   "cover_local": "/images/pc/cuphead.svg"
+   "cover_local": "/images/pc/cuphead.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 8 MB",
+     "url": "https://downloads.arabpatch.com/cuphead-v0.1.7/ArabPatch-Cuphead-Arabic-v0.1.7.zip",
+     "file_name": "ArabPatch-Cuphead-Arabic-v0.1.7.zip",
+     "file_size": "8 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/cuphead-v0.1.7/ArabPatch-Cuphead-Arabic-v0.1.7.zip"
   },
   {
    "slug": "total-war-shogun-2-complete-edition",
@@ -387,7 +451,6 @@
     "تثبيت يدوي بنسخ الملفات إلى مجلد اللعبة، دون أوامر أو مثبت."
    ],
    "description_ar": "في توتال وار: شوغن 2 — النسخة الكاملة، تقود عشيرتك في اليابان وتنافس على حكمها. أدر الأقاليم والاقتصاد والدبلوماسية بالأدوار، وقد جيوشك في معارك كبيرة، مع واجهة الحملة والموسوعة بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 22.3 MB",
    "game_version": "Complete Edition · Windows x64 · 1.0.0.0",
    "includes": [
@@ -414,7 +477,16 @@
    "total_texts": 47654,
    "total_words": 508075,
    "updated_label": "دققت منها شوي | آخر تحديث للتعريب: 23 أكتوبر 2026",
-   "cover_local": "/images/pc/total-war-shogun-2-complete-edition.svg"
+   "cover_local": "/images/pc/total-war-shogun-2-complete-edition.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 22.3 MB",
+     "url": "https://downloads.arabpatch.com/total-war-shogun-2-complete-edition-v1.0.2/ArabPatch-Total-War-Shogun-2-Complete-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-Total-War-Shogun-2-Complete-Arabic-v1.0.2.zip",
+     "file_size": "22.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/total-war-shogun-2-complete-edition-v1.0.2/ArabPatch-Total-War-Shogun-2-Complete-Arabic-v1.0.2.zip"
   },
   {
    "slug": "monster-train-2",
@@ -434,7 +506,6 @@
     "عرّبت شعار شاشة البداية وشعار الإضافة «مصير مصوغي السكة» ونصوص اللوحات في فيديو المقدمة."
    ],
    "description_ar": "في قطار الوحوش 2، تبني مجموعة بطاقاتك وتوزّع وحداتك على قطار من ثلاثة طوابق. كل محطة تعطيك اختيارات تغيّر خطتك للمعركة الجاية؛ اقرأ تأثيرات البطاقات والقدرات بالعربي واختر اللي يناسب مجموعتك.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 207.3 MB",
    "game_version": "بناء 16171",
    "includes": [
@@ -457,7 +528,16 @@
    "total_texts": 11866,
    "total_words": 82487,
    "updated_label": "تحديث 16171 | آخر تحديث للتعريب: 16 نوفمبر 2026",
-   "cover_local": "/images/pc/monster-train-2.svg"
+   "cover_local": "/images/pc/monster-train-2.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 207.3 MB",
+     "url": "https://downloads.arabpatch.com/monster-train-2-v1.5.0/ArabPatch-Monster-Train-2-Arabic-v1.5.0.zip",
+     "file_name": "ArabPatch-Monster-Train-2-Arabic-v1.5.0.zip",
+     "file_size": "207.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/monster-train-2-v1.5.0/ArabPatch-Monster-Train-2-Arabic-v1.5.0.zip"
   },
   {
    "slug": "super-mario-odyssey",
@@ -475,7 +555,6 @@
     "تضم 5163 نصًا عربيًا؛ يبقى 138 سجلًا بالإنجليزية، وإعدادات F1 خارج النطاق المفعّل."
    ],
    "description_ar": "انطلق مع ماريو وكابي بين ممالك متنوعة، واجمع أقمار الطاقة لملاحقة باوزر وإنقاذ الأميرة بيتش. التعريب لنسخة Windows عبر Super Odyssey PC Recomp 0.8.0. هذه نسخة جزئية؛ يبقى 138 سجلًا بالإنجليزية، وقائمة إعدادات F1 غير معرّبة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 1.9 MB",
    "game_version": "1.4.1",
    "includes": [
@@ -497,7 +576,16 @@
    "total_texts": 5163,
    "total_words": 32199,
    "updated_label": "تحديث 1.4.1 | آخر تحديث للتعريب: 5 ديسمبر 2026",
-   "cover_local": "/images/pc/super-mario-odyssey.svg"
+   "cover_local": "/images/pc/super-mario-odyssey.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 1.9 MB",
+     "url": "https://downloads.arabpatch.com/super-mario-odyssey-v1.0.0/ArabPatch-Super-Mario-Odyssey-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Super-Mario-Odyssey-Arabic-v1.0.0.zip",
+     "file_size": "1.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/super-mario-odyssey-v1.0.0/ArabPatch-Super-Mario-Odyssey-Arabic-v1.0.0.zip"
   },
   {
    "slug": "song-of-horror",
@@ -516,7 +604,6 @@
     "تصحيح اسم حزمة التعريب حتى تحملها اللعبة مع اختيار English."
    ],
    "description_ar": "اختفى الكاتب سيباستيان ب. هاشر مع عائلته، ثم اختفى المساعد الذي أُرسل للبحث عنه. استكشف الأماكن، واجمع الأدلة، وأنصت قبل فتح الأبواب في مغامرة رعب بكاميرات ثابتة وخطر ما تقدر تواجهه بالقتال.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 1.2 MB",
    "game_version": "1.25",
    "includes": [
@@ -538,7 +625,16 @@
    "total_texts": 13149,
    "total_words": 111790,
    "updated_label": "آخر تحديث + جميع الإضافات | آخر تحديث للتعريب: 29 نوفمبر 2026",
-   "cover_local": "/images/pc/song-of-horror.svg"
+   "cover_local": "/images/pc/song-of-horror.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 1.2 MB",
+     "url": "https://downloads.arabpatch.com/song-of-horror-v1.0.2/ArabPatch-Song-of-Horror-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-Song-of-Horror-Arabic-v1.0.2.zip",
+     "file_size": "1.2 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/song-of-horror-v1.0.2/ArabPatch-Song-of-Horror-Arabic-v1.0.2.zip"
   },
   {
    "slug": "heroes-of-might-and-magic-olden-era",
@@ -557,7 +653,6 @@
     "مطابقة معلومات الصفحة والصور والشروحات مع الحزمة الجديدة."
    ],
    "description_ar": "في هيروز أوف مايت أند ماجيك: العصر القديم، تعود لعالم جادام في استراتيجية بالأدوار. استكشف الخرائط المصنوعة يدويًا والعشوائية، وابنِ المدن وأدر الأبطال والجيوش في معارك تكتيكية، مع القوائم وشاشات الأبطال والمباني بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 405.1 MB",
    "game_version": "0.80.02 (Unity 6000.0.66f1)",
    "includes": [
@@ -582,7 +677,16 @@
    "total_texts": 12313,
    "total_words": 109810,
    "updated_label": "دققت شيء بسيط منها | آخر تحديث للتعريب: 28 أكتوبر 2026",
-   "cover_local": "/images/pc/heroes-of-might-and-magic-olden-era.svg"
+   "cover_local": "/images/pc/heroes-of-might-and-magic-olden-era.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 405.1 MB",
+     "url": "https://downloads.arabpatch.com/heroes-of-might-and-magic-olden-era-v1.0.2/ArabPatch-Heroes-of-Might-and-Magic-Olden-Era-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-Heroes-of-Might-and-Magic-Olden-Era-Arabic-v1.0.2.zip",
+     "file_size": "405.1 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/heroes-of-might-and-magic-olden-era-v1.0.2/ArabPatch-Heroes-of-Might-and-Magic-Olden-Era-Arabic-v1.0.2.zip"
   },
   {
    "slug": "shinobi-art-of-vengeance",
@@ -600,7 +704,6 @@
     "يتضمن خط المسيري والشعار العربي، وحروف المقدمة المتصلة، وشاشة تحذير الحساسية للضوء بالعربية."
    ],
    "description_ar": "في شينوبي: فن الانتقام، تلعب بجو موساشي في مغامرة أكشن ومنصات برسوم مرسومة يدويًا. قاتل بالكاتانا والكوناي، وطوّر مهارات النينجا، واستكشف طرقًا وأسرارًا ترجع لها بقدراتك الجديدة، مع الحوارات وتعليمات اللعب بالعربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 564.9 MB",
    "game_version": "Steam build 22016198",
    "includes": [
@@ -627,7 +730,16 @@
    "total_texts": 1631,
    "total_words": 10238,
    "updated_label": "إصدار اللعبة أخر تحديث من ستيم 22016198 | آخر تحديث للتعريب: 17 نوفمبر 2026",
-   "cover_local": "/images/pc/shinobi-art-of-vengeance.svg"
+   "cover_local": "/images/pc/shinobi-art-of-vengeance.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 564.9 MB",
+     "url": "https://downloads.arabpatch.com/shinobi-art-of-vengeance-v1.0.5/ArabPatch-Shinobi-Art-of-Vengeance-Arabic-v1.0.5.zip",
+     "file_name": "ArabPatch-Shinobi-Art-of-Vengeance-Arabic-v1.0.5.zip",
+     "file_size": "564.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/shinobi-art-of-vengeance-v1.0.5/ArabPatch-Shinobi-Art-of-Vengeance-Arabic-v1.0.5.zip"
   },
   {
    "slug": "gravity-rush-2",
@@ -648,9 +760,13 @@
    ],
    "description_ar": "التنزيل يشمل التعريب والمشغّل العربي فقط؛ تحتاج ملفات لعبتك الأصلية بشكل منفصل. العب بكات وتحكّم بالجاذبية للتنقل فوق المدن العائمة ومواجهة الأعداء. تبدأ مغامرتها الجديدة بعيدًا عن هيكسفيل، بين عمال المناجم وعواصف الجاذبية، وتُروى بعض أحداثها بمشاهد القصص المصورة.",
    "download_links": [
-    "https://github.com/junminlee2004/GR2port/releases/tag/v1.25"
+    {
+     "label": "ملفات التركيب اليدوي — 59.8 MB",
+     "url": "https://downloads.arabpatch.com/gravity-rush-2-v2.0.0/ArabPatch-Gravity-Rush-2-Arabic-v2.0.0.zip",
+     "file_name": "ArabPatch-Gravity-Rush-2-Arabic-v2.0.0.zip",
+     "file_size": "59.8 MB"
+    }
    ],
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "ZIP 59.8 MB",
    "game_version": "01.11 · GR2port v1.25",
    "includes": [
@@ -674,7 +790,8 @@
    "total_texts": 20172,
    "total_words": 111549,
    "updated_label": "تحديث 1.11 + رابط البورت | آخر تحديث للتعريب: 28 ديسمبر 2026",
-   "cover_local": "/images/pc/gravity-rush-2.svg"
+   "cover_local": "/images/pc/gravity-rush-2.svg",
+   "download_url": "https://downloads.arabpatch.com/gravity-rush-2-v2.0.0/ArabPatch-Gravity-Rush-2-Arabic-v2.0.0.zip"
   },
   {
    "slug": "heros-hour",
@@ -694,7 +811,6 @@
     "الإبقاء على تركيب التعريب باستبدال ملف data.win واحد فقط."
    ],
    "description_ar": "لعبة استراتيجية في عالم خيالي برسوم بكسلية. تستكشف الخريطة وتطور مدينتك وجيشك بنظام الأدوار، ثم تقود جيشك وتستخدم التعويذات في معارك تجري في الوقت الحقيقي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "114.8 MB",
    "game_version": "2.8.3",
    "includes": [
@@ -733,7 +849,16 @@
    "total_texts": 6331,
    "total_words": 41555,
    "updated_label": "تحديث 2.8.3",
-   "cover_local": "/images/pc/heros-hour.svg"
+   "cover_local": "/images/pc/heros-hour.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 114.8 MB",
+     "url": "https://downloads.arabpatch.com/heros-hour-v1.0.4/ArabPatch-Heros-Hour-Arabic-v1.0.4.zip",
+     "file_name": "ArabPatch-Heros-Hour-Arabic-v1.0.4.zip",
+     "file_size": "114.8 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/heros-hour-v1.0.4/ArabPatch-Heros-Hour-Arabic-v1.0.4.zip"
   },
   {
    "slug": "burning-sword-death-sun",
@@ -752,7 +877,6 @@
     "ضبط ترتيب تعليمات القفز والعدو والمراوغة، وتكبير أنماط الأوصاف والنصوص المشتركة."
    ],
    "description_ar": "لعبة أكشن وفنون قتالية تقاتل فيها بالسيف والتشي، وتتعلم الصد والمراوغة وتطور تقنياتك. تتبع قصة تشانغ يي شيان وسط صراعات الطوائف وسم الشمس الميتة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "77.8 MB",
    "game_version": "الوصول المبكر 0.11.1.611869742",
    "includes": [
@@ -799,7 +923,16 @@
    "total_texts": 2033,
    "total_words": 15165,
    "updated_label": "تحديث 0.11.1",
-   "cover_local": "/images/pc/burning-sword-death-sun.svg"
+   "cover_local": "/images/pc/burning-sword-death-sun.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 77.8 MB",
+     "url": "https://downloads.arabpatch.com/burning-sword-death-sun-v1.0.0/ArabPatch-Burning-Sword-Death-Sun-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Burning-Sword-Death-Sun-Arabic-v1.0.0.zip",
+     "file_size": "77.8 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/burning-sword-death-sun-v1.0.0/ArabPatch-Burning-Sword-Death-Sun-Arabic-v1.0.0.zip"
   },
   {
    "slug": "syberia-the-world-before",
@@ -818,7 +951,6 @@
     "إصلاح التفاف ملخصات الانتقال داخل الورقة مع الحفاظ على العناوين والتواريخ."
    ],
    "description_ar": "تتنقل بين دانا روز في فاغن عام 1937 وكيت ووكر في رحلتها للبحث عن هويتها. مغامرة قصصية تجمع الاستكشاف والألغاز والمذكرات والموسيقى في عالم سيبيريا.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "1,094.3 MB",
    "game_version": "نسخة Windows المختبرة",
    "includes": [
@@ -869,7 +1001,16 @@
    "total_texts": 7428,
    "total_words": 67158,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-the-world-before.svg"
+   "cover_local": "/images/pc/syberia-the-world-before.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 1,094.3 MB",
+     "url": "https://downloads.arabpatch.com/syberia-the-world-before-v1.0.0/ArabPatch-Syberia-The-World-Before-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Syberia-The-World-Before-Arabic-v1.0.0.zip",
+     "file_size": "1,094.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/syberia-the-world-before-v1.0.0/ArabPatch-Syberia-The-World-Before-Arabic-v1.0.0.zip"
   },
   {
    "slug": "marlow-briggs",
@@ -891,7 +1032,6 @@
     "قد تتداخل بعض تلميحات الأزرار أسفل شاشة الترقيات."
    ],
    "description_ar": "مارلو بريغز يجد نفسه في مواجهة هينغ لونغ لإنقاذ إيفا، بصحبة قناع مايا قديم كثير التعليقات. مغامرة أكشن تجمع قتال المرتزقة والوحوش بالأسلحة والقدرات، وسط المعابد وآلات التعدين العملاقة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "919.1 MB",
    "game_version": "2013_09_17.001",
    "includes": [
@@ -923,7 +1063,16 @@
    "total_texts": 3029,
    "total_words": 12877,
    "updated_label": "تحديث آخر اصدار من ستيم",
-   "cover_local": "/images/pc/marlow-briggs.svg"
+   "cover_local": "/images/pc/marlow-briggs.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 919.1 MB",
+     "url": "https://downloads.arabpatch.com/marlow-briggs-v1.0.0/ArabPatch-Marlow-Briggs-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Marlow-Briggs-Arabic-v1.0.0.zip",
+     "file_size": "919.1 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/marlow-briggs-v1.0.0/ArabPatch-Marlow-Briggs-Arabic-v1.0.0.zip"
   },
   {
    "slug": "hyper-light-drifter",
@@ -943,7 +1092,6 @@
     "ضبط ترتيب العربية مع رموز الأزرار في تعليمات اللعب، وتعريب شعار اللعبة."
    ],
    "description_ar": "مغامرة أكشن في عالم محطم، بين آثار حضارات قديمة وتقنيات منسية. تستكشف طرقه وأسراره، وتقاتل بالسيف والأسلحة النارية، بينما يبحث الرحال عن سبيل يخفف المرض الذي يطارده.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "203.1 MB",
    "game_version": "2023-4-4",
    "includes": [
@@ -974,7 +1122,16 @@
    "total_texts": 221,
    "total_words": 668,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/hyper-light-drifter.svg"
+   "cover_local": "/images/pc/hyper-light-drifter.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 203.1 MB",
+     "url": "https://downloads.arabpatch.com/hyper-light-drifter-v1.0.1/ArabPatch-Hyper-Light-Drifter-Arabic-v1.0.1.zip",
+     "file_name": "ArabPatch-Hyper-Light-Drifter-Arabic-v1.0.1.zip",
+     "file_size": "203.1 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/hyper-light-drifter-v1.0.1/ArabPatch-Hyper-Light-Drifter-Arabic-v1.0.1.zip"
   },
   {
    "slug": "the-sinking-city-remastered",
@@ -994,7 +1151,6 @@
     "صغّرت التبويبات العلوية إلى الحجم المعتمد، وأبقيت اسم زر Space كما يظهر على لوحة المفاتيح."
    ],
    "description_ar": "في المدينة الغارقة، يصل المحقق الخاص تشارلز ريد إلى أوكمونت في عشرينيات القرن الماضي، ويحقق في مدينة تغمرها قوى خارقة وأسرار لا تظهر دفعة واحدة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "6.7 MB",
    "game_version": "2143",
    "includes": [
@@ -1028,7 +1184,16 @@
    "total_texts": 13213,
    "total_words": 116882,
    "updated_label": "آخر تحديث + جميع الإضافات",
-   "cover_local": "/images/pc/the-sinking-city-remastered.svg"
+   "cover_local": "/images/pc/the-sinking-city-remastered.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 6.7 MB",
+     "url": "https://downloads.arabpatch.com/the-sinking-city-remastered-v1.0.0/ArabPatch-The-Sinking-City-Remastered-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-The-Sinking-City-Remastered-Arabic-v1.0.0.zip",
+     "file_size": "6.7 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/the-sinking-city-remastered-v1.0.0/ArabPatch-The-Sinking-City-Remastered-Arabic-v1.0.0.zip"
   },
   {
    "slug": "queens-domain",
@@ -1047,7 +1212,6 @@
     "شعار عربي يظهر ضمن تسلسل شاشة العنوان."
    ],
    "description_ar": "مغامرة أكشن وتقمص أدوار من منظور الشخص الأول. تتبع أثر الملك الذي دخل ضريح ديمبو ولم يعد، وتستكشف جزيرة تعج بالوحوش والأسرار.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "31.9 MB",
    "game_version": "1.01.07",
    "includes": [
@@ -1086,7 +1250,16 @@
    "total_texts": 2265,
    "total_words": 25128,
    "updated_label": "تحديث 1.01.07",
-   "cover_local": "/images/pc/queens-domain.svg"
+   "cover_local": "/images/pc/queens-domain.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 31.9 MB",
+     "url": "https://downloads.arabpatch.com/queens-domain-v1.0.0/ArabPatch-Queens-Domain-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Queens-Domain-Arabic-v1.0.0.zip",
+     "file_size": "31.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/queens-domain-v1.0.0/ArabPatch-Queens-Domain-Arabic-v1.0.0.zip"
   },
   {
    "slug": "paperhead",
@@ -1105,7 +1278,6 @@
     "إصلاح التفاف رسالة لعبة جديدة وتكدّس كلماتها، وضبط الجمل القصيرة مع الحفاظ على فواصل الفقرات."
    ],
    "description_ar": "تصويب سريع ورعب مغامرات في عالم مصنوع من الكرتون. تستكشف منشأة أبحاث مهجورة، وتستخدم القلم والأسلحة والركلات عشان تكشف سر الدم اللي يسيل من الورق.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "114.9 MB",
    "game_version": "52.1",
    "includes": [
@@ -1141,7 +1313,16 @@
    "total_texts": 2099,
    "total_words": 12170,
    "updated_label": "تحديث 52.1",
-   "cover_local": "/images/pc/paperhead.svg"
+   "cover_local": "/images/pc/paperhead.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 114.9 MB",
+     "url": "https://downloads.arabpatch.com/paperhead-v1.0.0/ArabPatch-PAPERHEAD-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-PAPERHEAD-Arabic-v1.0.0.zip",
+     "file_size": "114.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/paperhead-v1.0.0/ArabPatch-PAPERHEAD-Arabic-v1.0.0.zip"
   },
   {
    "slug": "two-point-museum",
@@ -1159,7 +1340,6 @@
     "العربية مدمجة داخل ملفات اللعبة بخط بالو بهاجيان 2، مع ضبط اتجاه القراءة ومحاذاة متن الرسائل والأهداف والتلميحات."
    ],
    "description_ar": "في تو بوينت ميوزيوم، ابنِ متحفك وأرسل فرقك في بعثات تجمع المعروضات الغريبة. رتّب القاعات، واهتم بالموظفين والزوار، ووازن بين التبرعات والمصاريف وسط مواقف اللعبة الطريفة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "209.8 MB",
    "game_version": "12.1.249096",
    "includes": [
@@ -1205,7 +1385,16 @@
    "total_texts": 26124,
    "total_words": 179585,
    "updated_label": "تحديث 12.1.249096",
-   "cover_local": "/images/pc/two-point-museum.svg"
+   "cover_local": "/images/pc/two-point-museum.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 209.8 MB",
+     "url": "https://downloads.arabpatch.com/two-point-museum-v1.0.0/ArabPatch-Two-Point-Museum-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Two-Point-Museum-Arabic-v1.0.0.zip",
+     "file_size": "209.8 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/two-point-museum-v1.0.0/ArabPatch-Two-Point-Museum-Arabic-v1.0.0.zip"
   },
   {
    "slug": "beyond-hanwell",
@@ -1224,7 +1413,6 @@
     "تضمين إصلاحات تحميل النصوص والحروف العربية مع ملفات الإصلاح المجربة."
    ],
    "description_ar": "لعبة رعب وبقاء من منظور الشخص الأول. تستكشف وستمنستر وتبحث عن الإمدادات، وتقرأ الرسائل وتتعامل مع الحواسيب وسط أسرار الوزارة والكائنات الشاذة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "109.5 MB",
    "game_version": "1.1",
    "includes": [
@@ -1263,7 +1451,16 @@
    "total_texts": 1992,
    "total_words": 17990,
    "updated_label": "تحديث 1.1",
-   "cover_local": "/images/pc/beyond-hanwell.svg"
+   "cover_local": "/images/pc/beyond-hanwell.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 109.5 MB",
+     "url": "https://downloads.arabpatch.com/beyond-hanwell-v1.0.0/ArabPatch-Beyond-Hanwell-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Beyond-Hanwell-Arabic-v1.0.0.zip",
+     "file_size": "109.5 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/beyond-hanwell-v1.0.0/ArabPatch-Beyond-Hanwell-Arabic-v1.0.0.zip"
   },
   {
    "slug": "final-fantasy-xv",
@@ -1282,7 +1479,6 @@
     "يتضمن ضبط اتجاه النصوص والرموز وترتيب أسطر الأوصاف والتعليمات وشاشات التحميل في النسخة المعتمدة."
    ],
    "description_ar": "انطلق مع الأمير نوكتس ورفاقه الثلاثة في رحلة عبر عالم مفتوح يجمع الطرق الطويلة والمدن والوحوش الضخمة. تتغير وجهة الرحلة بعد سقوط موطنهم، ويبدأ سعيهم لاستعادة المملكة ومواجهة إمبراطورية نيفلهايم.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "190 MB",
    "game_version": "1.1.605.2 · Windows UWP",
    "includes": [
@@ -1313,7 +1509,16 @@
    "total_texts": 52226,
    "total_words": 331126,
    "updated_label": "تحديث 1.1.605.2 + نسخة ويندوز",
-   "cover_local": "/images/pc/final-fantasy-xv.svg"
+   "cover_local": "/images/pc/final-fantasy-xv.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 190 MB",
+     "url": "https://downloads.arabpatch.com/final-fantasy-xv-v1.0.0/ArabPatch-Final-Fantasy-XV-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Final-Fantasy-XV-Arabic-v1.0.0.zip",
+     "file_size": "190 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/final-fantasy-xv-v1.0.0/ArabPatch-Final-Fantasy-XV-Arabic-v1.0.0.zip"
   },
   {
    "slug": "syberia-remastered",
@@ -1333,7 +1538,6 @@
     "إزالة المسافة الزائدة من بدايات الفقرات في 45 وثيقة، ومعالجة 25 حالة إضافية في القوائم والحفظ والتحميل والتعليمات."
    ],
    "description_ar": "تبدأ رحلة المحامية كيت ووكر في بلدة فالديلين لإنهاء صفقة مصنع ألعاب، ثم تقودها أسرار عائلة فورالبرغ إلى رحلة عبر أوروبا بحثًا عن هانز. مغامرة قصصية من عالم بينوا سوكال، تجمع الألغاز والآلات العجيبة والشخصيات الغريبة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "90.3 MB",
    "game_version": "النسخة المحسّنة — بناء 4 نوفمبر 2025",
    "includes": [
@@ -1383,7 +1587,16 @@
    "total_texts": 3838,
    "total_words": 45490,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-remastered.svg"
+   "cover_local": "/images/pc/syberia-remastered.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 90.3 MB",
+     "url": "https://downloads.arabpatch.com/syberia-remastered-v0.1.4/ArabPatch-Syberia-Remastered-Arabic-v0.1.4.zip",
+     "file_name": "ArabPatch-Syberia-Remastered-Arabic-v0.1.4.zip",
+     "file_size": "90.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/syberia-remastered-v0.1.4/ArabPatch-Syberia-Remastered-Arabic-v0.1.4.zip"
   },
   {
    "slug": "syberia-2",
@@ -1402,7 +1615,6 @@
     "دمج خط المسيري والشعار العربي وحقوق التعريب، مع توسيط الحوار والاستكشاف."
    ],
    "description_ar": "تواصل كيت ووكر رحلتها مع المخترع هانس فورالبرغ وأوسكار نحو سايبيريا، عبر بلدات معزولة وبرارٍ جليدية. تستكشف الأماكن، وتحاور أهلها، وتجمع الأغراض لحل الألغاز ومتابعة الرحلة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "182 MB",
    "game_version": "1.0 — النسخة الأصلية",
    "includes": [
@@ -1437,7 +1649,16 @@
    "total_texts": 2594,
    "total_words": 18133,
    "updated_label": "اخر تحديث",
-   "cover_local": "/images/pc/syberia-2.svg"
+   "cover_local": "/images/pc/syberia-2.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 182 MB",
+     "url": "https://downloads.arabpatch.com/syberia-2-v1.0.0/ArabPatch-Syberia-2-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Syberia-2-Arabic-v1.0.0.zip",
+     "file_size": "182 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/syberia-2-v1.0.0/ArabPatch-Syberia-2-Arabic-v1.0.0.zip"
   },
   {
    "slug": "fallen-tear-the-ascension",
@@ -1456,7 +1677,6 @@
     "ضبط اتجاه العربية المتغيرة وعناوين اختيار الحفظ وخيار الخروج إلى القائمة الرئيسية."
    ],
    "description_ar": "استكشف عالم راوا مع هيرا، وتجاوز أطلاله وممراته بقدرات تتعلمها خلال الرحلة. واجه الأعداء، وافتح طرقًا جديدة، وتعرّف على الشخصيات التي تشاركك المغامرة.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
    "file_size": "187.9 MB",
    "game_version": "1.0.4",
    "includes": [
@@ -1507,7 +1727,16 @@
    "total_texts": 4239,
    "total_words": 41681,
    "updated_label": "تحديث 1.0.4",
-   "cover_local": "/images/pc/fallen-tear-the-ascension.svg"
+   "cover_local": "/images/pc/fallen-tear-the-ascension.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 187.9 MB",
+     "url": "https://downloads.arabpatch.com/fallen-tear-the-ascension-v1.0.0/ArabPatch-Fallen-Tear-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Fallen-Tear-Arabic-v1.0.0.zip",
+     "file_size": "187.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/fallen-tear-the-ascension-v1.0.0/ArabPatch-Fallen-Tear-Arabic-v1.0.0.zip"
   },
   {
    "slug": "gravity-rush-remastered",
@@ -1565,8 +1794,16 @@
     "إصلاح أحرف شاشة الحفظ وإظهار حقوق عرب باتش بوضوح."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق عرب باتش",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/gravity-rush-remastered.svg"
+   "cover_local": "/images/pc/gravity-rush-remastered.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 6,187.6 MB",
+     "url": "https://downloads.arabpatch.com/gravity-rush-remastered-v1.0.2/ArabPatch-Gravity-Rush-Remastered-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-Gravity-Rush-Remastered-Arabic-v1.0.2.zip",
+     "file_size": "6,187.6 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/gravity-rush-remastered-v1.0.2/ArabPatch-Gravity-Rush-Remastered-Arabic-v1.0.2.zip"
   },
   {
    "slug": "never-grave",
@@ -1615,8 +1852,16 @@
     "اعتماد خط Mirza Medium والشعار العربي داخل اللعبة."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي بلا قبر.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/never-grave.svg"
+   "cover_local": "/images/pc/never-grave.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 364.1 MB",
+     "url": "https://downloads.arabpatch.com/never-grave-v1.0.0/ArabPatch-Never-Grave-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Never-Grave-Arabic-v1.0.0.zip",
+     "file_size": "364.1 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/never-grave-v1.0.0/ArabPatch-Never-Grave-Arabic-v1.0.0.zip"
   },
   {
    "slug": "slay-the-spire",
@@ -1681,8 +1926,16 @@
     "إضافة شعار «اقهر البرج» العربي إلى القائمة الرئيسية وشاشة الشكر."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي «اقهر البرج».",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/slay-the-spire.svg"
+   "cover_local": "/images/pc/slay-the-spire.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 347.4 MB",
+     "url": "https://downloads.arabpatch.com/slay-the-spire-v1.0.2/ArabPatch-Slay-the-Spire-Arabic-v1.0.2.zip",
+     "file_name": "ArabPatch-Slay-the-Spire-Arabic-v1.0.2.zip",
+     "file_size": "347.4 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/slay-the-spire-v1.0.2/ArabPatch-Slay-the-Spire-Arabic-v1.0.2.zip"
   },
   {
    "slug": "shin-chan-summer-vacation",
@@ -1755,8 +2008,16 @@
     "إضافة اسم عرب باتش والرابط في سطر مستقل بالقائمة الرئيسية، مع حفظ رقم إصدار اللعبة وأزرارها."
    ],
    "screenshot_caption": "القائمة الرئيسية العربية ونسبة التعريب",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/shin-chan-summer-vacation.svg"
+   "cover_local": "/images/pc/shin-chan-summer-vacation.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 314.7 MB",
+     "url": "https://downloads.arabpatch.com/shin-chan-summer-vacation-v0.1.5/ArabPatch-Shin-Chan-Summer-Arabic-v0.1.5.zip",
+     "file_name": "ArabPatch-Shin-Chan-Summer-Arabic-v0.1.5.zip",
+     "file_size": "314.7 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/shin-chan-summer-vacation-v0.1.5/ArabPatch-Shin-Chan-Summer-Arabic-v0.1.5.zip"
   },
   {
    "slug": "kingdom-rush",
@@ -1819,8 +2080,16 @@
     "الإبقاء على الخط Baloo Bhaijaan 2 والشعار العربي ضمن الحزمة."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة وأزرارها العربية.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush.svg"
+   "cover_local": "/images/pc/kingdom-rush.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 345.9 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-v1.0.1/ArabPatch-Kingdom-Rush-Arabic-v1.0.1.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Arabic-v1.0.1.zip",
+     "file_size": "345.9 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-v1.0.1/ArabPatch-Kingdom-Rush-Arabic-v1.0.1.zip"
   },
   {
    "slug": "back-to-the-dawn",
@@ -1871,8 +2140,16 @@
     "إصلاح اتجاه العربية وترتيب الأسطر والرموز وظهور عناوين البداية والإعدادات."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/back-to-the-dawn.svg"
+   "cover_local": "/images/pc/back-to-the-dawn.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 178.5 MB",
+     "url": "https://downloads.arabpatch.com/back-to-the-dawn-v1.0.0/ArabPatch-Back-To-The-Dawn-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Back-To-The-Dawn-Arabic-v1.0.0.zip",
+     "file_size": "178.5 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/back-to-the-dawn-v1.0.0/ArabPatch-Back-To-The-Dawn-Arabic-v1.0.0.zip"
   },
   {
    "slug": "iron-marines-invasion",
@@ -1933,8 +2210,16 @@
     "تضمين 29 صياغة منقحة إضافية مع المحافظة على شروط اللعب والأرقام."
    ],
    "screenshot_caption": "القائمة الرئيسية بالشعار العربي ونسبة التعريب.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/iron-marines-invasion.svg"
+   "cover_local": "/images/pc/iron-marines-invasion.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 75.3 MB",
+     "url": "https://downloads.arabpatch.com/iron-marines-invasion-v1.0.0/ArabPatch-Iron-Marines-Invasion-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Iron-Marines-Invasion-Arabic-v1.0.0.zip",
+     "file_size": "75.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/iron-marines-invasion-v1.0.0/ArabPatch-Iron-Marines-Invasion-Arabic-v1.0.0.zip"
   },
   {
    "slug": "iron-marines",
@@ -2003,8 +2288,16 @@
     "يتضمن 27 تعديلًا نصيًا من التنقيح العميق، مع بقاء وظائف اللعب وقيمه وشروطه."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/iron-marines.svg"
+   "cover_local": "/images/pc/iron-marines.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 17.5 MB",
+     "url": "https://downloads.arabpatch.com/iron-marines-v1.0.0/ArabPatch-Iron-Marines-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Iron-Marines-Arabic-v1.0.0.zip",
+     "file_size": "17.5 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/iron-marines-v1.0.0/ArabPatch-Iron-Marines-Arabic-v1.0.0.zip"
   },
   {
    "slug": "kingdom-rush-alliance",
@@ -2066,8 +2359,16 @@
     "تجهيز ملف التركيب اليدوي وتعليماته وصفحة التعريب؛ ملفات التشغيل مطابقة للنسخة 1.1.2 المعتمدة."
    ],
    "screenshot_caption": "وصف الرماة الملكيين وقيم الضرر والمدى بالعربية.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush-alliance.svg"
+   "cover_local": "/images/pc/kingdom-rush-alliance.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 1,545.3 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-alliance-v1.1.3/ArabPatch-Kingdom-Rush-Alliance-Arabic-v1.1.3.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Alliance-Arabic-v1.1.3.zip",
+     "file_size": "1,545.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-alliance-v1.1.3/ArabPatch-Kingdom-Rush-Alliance-Arabic-v1.1.3.zip"
   },
   {
    "slug": "legends-of-kingdom-rush",
@@ -2117,8 +2418,16 @@
     "إصلاح اتصال الحروف العربية وحدود رسمها في النصوص."
    ],
    "screenshot_caption": "القائمة الرئيسية بالشعار العربي وأزرار البدء وفريق العمل.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/legends-of-kingdom-rush.svg"
+   "cover_local": "/images/pc/legends-of-kingdom-rush.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 507 MB",
+     "url": "https://downloads.arabpatch.com/legends-of-kingdom-rush-v1.0.0/ArabPatch-Legends-of-Kingdom-Rush-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Legends-of-Kingdom-Rush-Arabic-v1.0.0.zip",
+     "file_size": "507 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/legends-of-kingdom-rush-v1.0.0/ArabPatch-Legends-of-Kingdom-Rush-Arabic-v1.0.0.zip"
   },
   {
    "slug": "kingdom-rush-vengeance",
@@ -2177,8 +2486,16 @@
     "تضمين التنقيح النصي المعتمد وخط Baloo Bhaijaan 2 والشعار العربي."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة: الانتقام والأزرار العربية.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush-vengeance.svg"
+   "cover_local": "/images/pc/kingdom-rush-vengeance.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 95.7 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-vengeance-v1.0.4/ArabPatch-Kingdom-Rush-Vengeance-Arabic-v1.0.4.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Vengeance-Arabic-v1.0.4.zip",
+     "file_size": "95.7 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-vengeance-v1.0.4/ArabPatch-Kingdom-Rush-Vengeance-Arabic-v1.0.4.zip"
   },
   {
    "slug": "kingdom-rush-genesis",
@@ -2245,8 +2562,16 @@
     "تقليل تباعد الأسطر العربية إلى فراغ خفيف محسوب بين كل سطر والذي يليه، مع حفظ فواصل الفقرات."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي وحقوق التعريب.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush-genesis.svg"
+   "cover_local": "/images/pc/kingdom-rush-genesis.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 1,257.7 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-genesis-v1.0.1/ArabPatch-Kingdom-Rush-Genesis-Arabic-v1.0.1.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Genesis-Arabic-v1.0.1.zip",
+     "file_size": "1,257.7 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-genesis-v1.0.1/ArabPatch-Kingdom-Rush-Genesis-Arabic-v1.0.1.zip"
   },
   {
    "slug": "kingdom-rush-origins",
@@ -2308,8 +2633,16 @@
     "حزمة تركيب مختصرة تضم ملفات التعريب المطلوبة وتعليمات التركيب والإزالة."
    ],
    "screenshot_caption": "القائمة الرئيسية والشعار العربي",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush-origins.svg"
+   "cover_local": "/images/pc/kingdom-rush-origins.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 492.3 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-origins-v1.0.0/ArabPatch-Kingdom-Rush-Origins-Arabic-v1.0.0.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Origins-Arabic-v1.0.0.zip",
+     "file_size": "492.3 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-origins-v1.0.0/ArabPatch-Kingdom-Rush-Origins-Arabic-v1.0.0.zip"
   },
   {
    "slug": "kingdom-rush-frontiers",
@@ -2370,8 +2703,18 @@
     "تجهيز بيانات البحث الكاملة وصفحة اللعبة والصور وملفات التركيب اليدوي في ملف نشر واحد."
    ],
    "screenshot_caption": "القائمة الرئيسية بشعار اندفاع المملكة: التخوم العربي.",
-   "download_note": "بيرجع قريبًا. تقدر تحمّل ملفات التركيب اليدوي الآن.",
-   "cover_local": "/images/pc/kingdom-rush-frontiers.svg"
+   "cover_local": "/images/pc/kingdom-rush-frontiers.svg",
+   "download_links": [
+    {
+     "label": "ملفات التركيب اليدوي — 436.8 MB",
+     "url": "https://downloads.arabpatch.com/kingdom-rush-frontiers-v1.0.1/ArabPatch-Kingdom-Rush-Frontiers-Arabic-v1.0.1.zip",
+     "file_name": "ArabPatch-Kingdom-Rush-Frontiers-Arabic-v1.0.1.zip",
+     "file_size": "436.8 MB"
+    }
+   ],
+   "download_url": "https://downloads.arabpatch.com/kingdom-rush-frontiers-v1.0.1/ArabPatch-Kingdom-Rush-Frontiers-Arabic-v1.0.1.zip"
   }
- ]
+ ],
+ "download_links_fetched_at": "2026-12-30",
+ "download_links_count": 43
 }

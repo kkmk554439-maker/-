@@ -560,7 +560,7 @@ function patchPageHtml(g, catalogIds, allGames) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230j" />
+  <link rel="stylesheet" href="/style.css?v=20261230k" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -622,8 +622,8 @@ function patchPageHtml(g, catalogIds, allGames) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230j" defer></script>
-  <script src="/ad-collapse.js?v=20261230j" defer></script>
+  <script src="/static-header.js?v=20261230k" defer></script>
+  <script src="/ad-collapse.js?v=20261230k" defer></script>
 </body>
 </html>`;
 }
@@ -685,7 +685,7 @@ function pcDetailHtml(g, all) {
   ].filter(([, v]) => v !== undefined && v !== null && String(v).trim() !== "");
   const links = (Array.isArray(g.download_links) ? g.download_links : [])
     .map((l) => typeof l === "string" ? { label: "تنزيل باتش التعريب", url: safeHttpsUrl(l) } : { label: l.label || "تنزيل باتش التعريب", url: safeHttpsUrl(l.url || l.href) })
-    .filter((l) => l.url && !/arabpatch\.com/i.test(l.url));
+    .filter((l) => l.url);
   const list = (arr) => Array.isArray(arr) && arr.length
     ? `<ul>${arr.map((x) => `<li>${escHtml(typeof x === "object" && x ? (x.label || "") + (x.count ? " — " + Number(x.count).toLocaleString("en-US") + " نص" : "") : x)}</li>`).join("")}</ul>` : "";
   const steps = (arr) => Array.isArray(arr) && arr.length
@@ -721,7 +721,7 @@ function pcDetailHtml(g, all) {
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" /><noscript><link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;800;900&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" /></noscript>
-  <link rel="stylesheet" href="/style.css?v=20261230j" />
+  <link rel="stylesheet" href="/style.css?v=20261230k" />
   <script type="application/ld+json">${jsonLd}</script>
 </head>
 <body>
@@ -783,8 +783,8 @@ function pcDetailHtml(g, all) {
       <a href="/about">من نحن</a><a href="/privacy">سياسة الخصوصية</a><a href="/terms">الشروط وإخلاء المسؤولية</a><a href="/guides">دليل التركيب</a><a href="/pc">تعريبات PC</a>
     </nav>
   </div></footer>
-  <script src="/static-header.js?v=20261230j" defer></script>
-  <script src="/ad-collapse.js?v=20261230j" defer></script>
+  <script src="/static-header.js?v=20261230k" defer></script>
+  <script src="/ad-collapse.js?v=20261230k" defer></script>
 </body>
 </html>`;
 }
